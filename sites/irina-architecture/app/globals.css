@@ -1560,6 +1560,8 @@ p {text-wrap:pretty}
 .p-take p{margin:14px 0 0;max-width:28em;font-size:18px;line-height:1.5}
 .p-take img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;filter:saturate(.72)}
 .p-take video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#fff}
+.p-take-media{margin:0}
+.p-take-media figcaption{margin:10px 0 0;font-size:13px;font-weight:400;letter-spacing:.01em;line-height:1.35;color:var(--muted)}
 .p-take-wide img{aspect-ratio:3/2;max-height:440px}
 .p-take-wide video{max-height:440px}
 .p-take-note img{width:320px;aspect-ratio:1;justify-self:end}

@@ -86,10 +86,15 @@ function TakeBlock({ take }: { take: ProductTake }) {
       {take.text ? <p>{take.text}</p> : null}
     </div>
   );
-  const image = take.image?.endsWith(".mp4") ? (
-    <video src={sitePath(take.image)} autoPlay muted loop playsInline />
-  ) : take.image ? (
-    <img src={sitePath(take.image)} alt="" />
+  const image = take.image ? (
+    <figure className="p-take-media">
+      {take.image.endsWith(".mp4") ? (
+        <video src={sitePath(take.image)} autoPlay muted loop playsInline />
+      ) : (
+        <img src={sitePath(take.image)} alt="" />
+      )}
+      {take.caption ? <figcaption>{take.caption}</figcaption> : null}
+    </figure>
   ) : null;
 
   return (

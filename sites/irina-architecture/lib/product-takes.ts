@@ -7,6 +7,7 @@ export type ProductTake = {
   text: string;
   kind: TakeKind;
   image?: string;
+  caption?: string;
   logo?: string;
   frames?: TakeFrame[];
   sign?: string;
@@ -155,6 +156,7 @@ export const productTakes: Record<string, { takes: ProductTake[]; works: string[
         title: "Техническая вооружённость.",
         text: "Используем широкий парк современного диагностического оборудования и технологий — под любую задачу. Если результаты разнятся, удобную цифру не выбираем: измеряем ещё раз, другим способом, результаты фиксируем в заключении. Особо сложные или узкие вопросы с удовольствием отдаём проверенным экспертам на субподряд. Тогда в дело ложится его протокол, а не наш пересказ.",
         image: "/assets/survey-orbit.mp4",
+        caption: "3D-сканирование зданий и сооружений",
       },
       {
         kind: "review",
