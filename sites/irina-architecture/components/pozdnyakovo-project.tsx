@@ -13,7 +13,12 @@ export function PozdnyakovoProject({ project, next }: { project: Project; next: 
   return (
     <main id="content" className={`inner-page pp ${styles.project}`}>
       <section className={`pp-hero ${styles.hero}`}>
-        <img src={image("hero-facade-terrace")} alt="Симметричный кирпичный фасад дома в Поздняково" fetchPriority="high" />
+        <ProjectMotionVideo
+          source="/assets/portfolio/pozdnyakovo/hero-approach.mp4"
+          poster="/assets/portfolio/pozdnyakovo/hero-approach-poster.jpg"
+          label="Плавный пролёт по фасаду дома в Поздняково"
+          controls={false}
+        />
         <div className="pp-hero-copy">
           <p className="section-label">Частный дом · Новая Рига</p>
           <h1>Классический дом с ризалитами</h1>

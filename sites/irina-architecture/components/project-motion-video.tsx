@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { sitePath } from "@/lib/site-path";
 import styles from "./project-motion-video.module.css";
 
-export function ProjectMotionVideo({ source, poster, label }: { source: string; poster: string; label: string }) {
+export function ProjectMotionVideo({ source, poster, label, controls = true }: { source: string; poster: string; label: string; controls?: boolean }) {
   const video = useRef<HTMLVideoElement>(null);
   const [motionAllowed, setMotionAllowed] = useState(false);
   const [near, setNear] = useState(false);
@@ -73,7 +73,7 @@ export function ProjectMotionVideo({ source, poster, label }: { source: string; 
       onPlay={() => setPlaying(true)}
       onPause={() => setPlaying(false)}
     />
-    {ready && motionAllowed && !failed && <button className={styles.toggle} type="button" onClick={toggle} aria-label={playing ? "Остановить видео" : "Продолжить видео"}>
+    {controls && ready && motionAllowed && !failed && <button className={styles.toggle} type="button" onClick={toggle} aria-label={playing ? "Остановить видео" : "Продолжить видео"}>
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d={playing ? "M8 6v12M16 6v12" : "M9 6l9 6-9 6V6Z"} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
     </button>}
   </>;

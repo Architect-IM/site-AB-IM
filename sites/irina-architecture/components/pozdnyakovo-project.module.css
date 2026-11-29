@@ -13,15 +13,17 @@
 
 .hero:global(.pp-hero)::after { display: none; }
 
-.hero:global(.pp-hero) > img {
+.hero:global(.pp-hero) > img,
+.hero:global(.pp-hero) video {
   position: static;
   inset: auto;
   z-index: auto;
   display: block;
   width: 100%;
-  height: auto;
-  object-fit: contain;
+  height: calc(100svh - var(--header-h));
+  object-fit: cover;
   object-position: center center;
+  background: #9aafc0;
 }
 
 .hero h1 {
@@ -171,6 +173,11 @@
 .videoDuration { margin-left: .65rem; font-variant-numeric: tabular-nums; font-size: .875rem; color: var(--muted); white-space: nowrap; }
 
 @media (max-width: 800px) {
+  .hero:global(.pp-hero) video,
+  .hero:global(.pp-hero) > img {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
   .hero :global(.pp-hero-copy) { padding: 1.5rem var(--side) 2.25rem; }
   .hero h1 { font-size: clamp(2.55rem, 8.4vw, 4.5rem); }
   .hero :global(.pp-hero-quote) { font-size: 1.25rem; }
