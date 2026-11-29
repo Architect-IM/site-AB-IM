@@ -13,12 +13,12 @@ export function PozdnyakovoProject({ project, next }: { project: Project; next: 
   return (
     <main id="content" className={`inner-page pp ${styles.project}`}>
       <section className={`pp-hero ${styles.hero}`}>
-        <img src={image("hero-cover")} alt="Симметричный кирпичный фасад дома в Поздняково" fetchPriority="high" />
         <div className="pp-hero-copy">
           <p className="section-label">Частный дом · Новая Рига</p>
           <h1>Классический дом с ризалитами</h1>
           <p className="pp-hero-quote">Симметрия с четырёх сторон</p>
         </div>
+        <img src={image("facade")} alt="Симметричный кирпичный фасад дома в Поздняково целиком" fetchPriority="high" />
       </section>
 
       <section className={`pp-open ${styles.intro}`}>
