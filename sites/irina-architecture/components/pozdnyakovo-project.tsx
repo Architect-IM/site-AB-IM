@@ -1,4 +1,5 @@
 import { NextProject } from "@/components/next-project";
+import { ProjectMotionVideo } from "@/components/project-motion-video";
 import type { projects } from "@/lib/projects";
 import { sitePath } from "@/lib/site-path";
 import styles from "./pozdnyakovo-project.module.css";
@@ -8,21 +9,14 @@ type Project = (typeof projects)[number];
 const image = (name: string) => sitePath(`/assets/portfolio/pozdnyakovo/${name}.jpg`);
 const video = "https://www.youtube.com/watch?v=X7I8UtJviHY";
 
-const facts = [
-  ["500 м²", "Площадь дома"],
-  ["3 этажа", "Включая мансарду"],
-  ["6 комнат", "Для постоянного проживания"],
-  ["2017", "Год проектирования"],
-] as const;
-
 export function PozdnyakovoProject({ project, next }: { project: Project; next: Project }) {
   return (
     <main id="content" className={`inner-page pp ${styles.project}`}>
       <section className={`pp-hero ${styles.hero}`}>
-        <img src={image("facade")} alt="Симметричный кирпичный фасад дома в Поздняково" fetchPriority="high" />
+        <img src={image("hero-facade-terrace")} alt="Симметричный кирпичный фасад дома в Поздняково" fetchPriority="high" />
         <div className="pp-hero-copy">
           <p className="section-label">Частный дом · Новая Рига</p>
-          <h1>{project.name}</h1>
+          <h1>Классический дом с ризалитами</h1>
           <p className="pp-hero-quote">Классический кирпичный дом с ризалитами</p>
         </div>
       </section>
@@ -33,21 +27,14 @@ export function PozdnyakovoProject({ project, next }: { project: Project; next: 
         <div className="pp-open-grid">
           <p>В основе дома для постоянного проживания — прямоугольный объём 16 × 18 метров. На центральной оси каждого фасада выступает ризалит, увенчанный треугольным фронтоном. Этот приём связывает четыре фасада в единую композицию.</p>
           <p>Над двумя полноценными этажами устроена мансарда под вальмовой кровлей. Широкие каменные ступени подчёркивают оба входа в дом, парадный и со стороны сада.</p>
+          <p>Парадная лестница и квадратный холл образуют центр каждого этажа. Комнаты расположены вокруг холла. Так в доме меньше коридоров и больше места для жилых помещений.</p>
+          <p>Высота потолков на первом и втором этажах — 3,5 метра. Планировка связывает парадный вход, жилые комнаты и выход на террасу.</p>
         </div>
-        <dl className={styles.facts}>
-          {facts.map(([value, label]) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
       </section>
 
       <section className={`pp-path ${styles.facades}`}>
         <figure>
-          <img src={image("garden-render")} alt="Визуализация дома со стороны сада с выходом на террасу" loading="lazy" />
-          <figcaption>Проектная визуализация · вид со стороны сада</figcaption>
+          <img src={image("facade-porch-photo-v4")} alt="Кирпичный фасад дома в Поздняково с парадным крыльцом и светлым декором" loading="lazy" />
         </figure>
         <div>
           <p className="pp-kicker">Фасады</p>
@@ -60,42 +47,57 @@ export function PozdnyakovoProject({ project, next }: { project: Project; next: 
       <div className={`pp-pair ${styles.details}`}>
         <figure>
           <img src={image("risalit")} alt="Кирпичный ризалит с треугольным фронтоном и круглым медальоном" loading="lazy" />
-          <figcaption>Треугольный фронтон и светлые наличники</figcaption>
         </figure>
         <figure>
-          <img src={image("entrance-detail")} alt="Вход в дом в светлом обрамлении на фоне красного кирпича" loading="lazy" />
-          <figcaption>Светлое обрамление входа</figcaption>
+          <img src={image("entrance-terrace-detail-v3")} alt="Вход и окна в светлом обрамлении на кирпичном фасаде, каменные ступени и ветви берёзы" loading="lazy" />
         </figure>
       </div>
 
-      <section className={styles.plans}>
-        <div className="pp-open">
-          <p className="pp-kicker">Планировка</p>
-          <h2>Лестница в центре дома</h2>
-          <div className="pp-open-grid">
-            <p>Парадная лестница и квадратный холл образуют центр каждого этажа. Комнаты расположены вокруг холла. Так в доме меньше коридоров и больше места для жилых помещений.</p>
-            <p>Высота потолков на первом и втором этажах — 3,5 метра. Планировка связывает парадный вход, жилые комнаты и выход на террасу.</p>
-          </div>
-        </div>
-        <figure>
-          <img src={image("floor-plans")} alt="Планы первого и второго этажей с центральным холлом и лестницей" loading="lazy" />
-          <figcaption>
-            <span>Планы первого и второго этажей</span>
-            <a href={image("floor-plans")} target="_blank" rel="noreferrer">Открыть чертежи крупнее</a>
-          </figcaption>
-        </figure>
-      </section>
-
       <section className={`pp-path ${styles.video}`}>
-        <figure>
-          <img src={image("entrance-render")} alt="Проектный вид дома с парадным входом" loading="lazy" />
-          <figcaption>Проектная визуализация · парадный вход</figcaption>
+        <figure className={styles.videoFrame}>
+          <ProjectMotionVideo
+            source="/assets/portfolio/pozdnyakovo/walkthrough-silent-from-5s.mp4"
+            poster="/assets/portfolio/pozdnyakovo/walkthrough-silent-poster.jpg"
+            label="Видеообзор дома в Поздняково без звука"
+          />
         </figure>
         <div>
           <p className="pp-kicker">Рассказ архитектора</p>
           <h2>Дом в деталях</h2>
           <p>В видеообзоре Ирина Михейкина показывает фасады, кирпичную кладку, гостиную и террасу, а затем разбирает планировку дома.</p>
-          <a className={styles.videoLink} href={video} target="_blank" rel="noreferrer">Смотреть видеообзор <span>9:41</span></a>
+          <a className={`hero-action ${styles.videoLink}`} href={video} target="_blank" rel="noreferrer">
+            <span className="hero-action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                <path d="M4 12h16m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+            <span>Смотреть видеообзор <span className={styles.videoDuration}>9:41</span></span>
+          </a>
+        </div>
+      </section>
+
+      <section className="pp-two">
+        <div>
+          <p className="pp-kicker">Архитектор</p>
+          <p>Архитектурное решение частного дома.</p>
+        </div>
+        <div>
+          <p className="pp-kicker">Сейчас</p>
+          <p>Дом построен.</p>
+        </div>
+      </section>
+
+      <section className={`pp-products ${styles.products}`}>
+        <p className="pp-kicker">Из чего собрана эта работа</p>
+        <div>
+          <a href={sitePath("/napravleniya/houses/estate-concept")}>
+            <span>Архитектор</span>
+            <strong>Идеологическое и концептуальное проектирование частных владений</strong>
+          </a>
+          <a href={sitePath("/bureau/uslugi/stage-r")}>
+            <span>Бюро</span>
+            <strong>Рабочая документация — стадия Р</strong>
+          </a>
         </div>
       </section>
 
