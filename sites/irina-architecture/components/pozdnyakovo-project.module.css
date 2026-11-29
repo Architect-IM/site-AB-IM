@@ -4,26 +4,8 @@
   --photo-gap: 18px;
 }
 
-.hero:global(.pp-hero) {
-  display: block;
-  min-height: 0;
-  background: var(--stone);
-  color: var(--ink);
-}
-
-.hero:global(.pp-hero)::after { display: none; }
-
-.hero:global(.pp-hero) > img,
-.hero:global(.pp-hero) video {
-  position: static;
-  inset: auto;
-  z-index: auto;
-  display: block;
-  width: 100%;
-  height: calc(100svh - var(--header-h));
-  object-fit: cover;
+.hero > img {
   object-position: center center;
-  background: #9aafc0;
 }
 
 .hero h1 {
@@ -44,6 +26,13 @@
 
 .intro h2 {
   max-width: 12ch;
+}
+
+.lead {
+  max-width: 40em;
+  margin: 36px 0 0;
+  font-size: 18px;
+  line-height: 1.55;
 }
 
 .project :global(.pp-kicker),
