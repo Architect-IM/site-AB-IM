@@ -4,8 +4,17 @@
   --photo-gap: 18px;
 }
 
-.hero > img {
-  object-position: center 8%;
+.hero:global(.pp-hero) {
+  height: calc(100svh - var(--header-h));
+  min-height: 0;
+  max-height: calc(100svh - var(--header-h));
+  background: #c5d0d8;
+}
+
+.hero:global(.pp-hero) img {
+  object-fit: contain;
+  object-position: center center;
+  background: #c5d0d8;
 }
 
 .hero h1 {
@@ -26,6 +35,13 @@
 
 .intro h2 {
   max-width: 12ch;
+}
+
+.lead {
+  max-width: 40em;
+  margin: 36px 0 0;
+  font-size: 18px;
+  line-height: 1.55;
 }
 
 .project :global(.pp-kicker),
@@ -155,6 +171,11 @@
 .videoDuration { margin-left: .65rem; font-variant-numeric: tabular-nums; font-size: .875rem; color: var(--muted); white-space: nowrap; }
 
 @media (max-width: 800px) {
+  .hero:global(.pp-hero) video,
+  .hero:global(.pp-hero) > img {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
   .hero :global(.pp-hero-copy) { padding: 1.5rem var(--side) 2.25rem; }
   .hero h1 { font-size: clamp(2.55rem, 8.4vw, 4.5rem); }
   .hero :global(.pp-hero-quote) { font-size: 1.25rem; }
