@@ -86,7 +86,16 @@ function TakeBlock({ take }: { take: ProductTake }) {
       {take.text ? <p>{take.text}</p> : null}
     </div>
   );
-  const image = take.image ? <img src={sitePath(take.image)} alt="" /> : null;
+  const image = take.image ? (
+    <figure className="p-take-media">
+      {take.image.endsWith(".mp4") ? (
+        <video src={sitePath(take.image)} autoPlay muted loop playsInline />
+      ) : (
+        <img src={sitePath(take.image)} alt="" />
+      )}
+      {take.caption ? <figcaption>{take.caption}</figcaption> : null}
+    </figure>
+  ) : null;
 
   return (
     <section className={takeClass(take)}>
@@ -114,6 +123,23 @@ export function StageStandard({ product }: { product: BureauProduct }) {
       }
       nodes.push({ key: `take-${index}`, take });
       if (take.kind !== "review" && take.title !== "Нормативная экспертиза." && earlyIndex < early.length) {
+        nodes.push({ key: `quiet-${earlyIndex}`, ...early[earlyIndex] });
+        earlyIndex += 1;
+      }
+    });
+    nodes.push({ key: "quiet-next", label: "Формат и следующий шаг", text: product.next });
+  } else if (product.slug === "spatial") {
+    const early = [
+      { label: "Для кого и когда", text: product.who },
+      { label: "Что в результате?", text: product.gets },
+    ];
+    let earlyIndex = 0;
+    story.takes.forEach((take, index) => {
+      if (take.title === "Связка с АГО.") {
+        nodes.push({ key: "quiet-why", label: "Почему это важно", text: product.why });
+      }
+      nodes.push({ key: `take-${index}`, take });
+      if (take.kind !== "review" && take.title !== "Связка с АГО." && earlyIndex < early.length) {
         nodes.push({ key: `quiet-${earlyIndex}`, ...early[earlyIndex] });
         earlyIndex += 1;
       }
