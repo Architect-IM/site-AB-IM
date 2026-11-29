@@ -4,8 +4,24 @@
   --photo-gap: 18px;
 }
 
-.hero > img {
-  object-position: center 8%;
+.hero:global(.pp-hero) {
+  display: block;
+  min-height: 0;
+  background: var(--stone);
+  color: var(--ink);
+}
+
+.hero:global(.pp-hero)::after { display: none; }
+
+.hero:global(.pp-hero) > img {
+  position: static;
+  inset: auto;
+  z-index: auto;
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center center;
 }
 
 .hero h1 {
