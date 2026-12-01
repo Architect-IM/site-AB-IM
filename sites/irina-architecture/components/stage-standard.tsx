@@ -145,6 +145,33 @@ export function StageStandard({ product }: { product: BureauProduct }) {
       }
     });
     nodes.push({ key: "quiet-next", label: "Формат и следующий шаг", text: product.next });
+  } else if (product.slug === "feasibility") {
+    const quiets = [
+      { label: "Для кого и когда", text: product.who },
+      { label: "Что в результате?", text: product.gets },
+      { label: "Формат и следующий шаг", text: product.next },
+    ];
+    let quietIndex = 0;
+    let getsAfterReview = false;
+    story.takes.forEach((take, index) => {
+      nodes.push({ key: `take-${index}`, take });
+      if (take.kind === "review") {
+        if (getsAfterReview) {
+          nodes.push({ key: "quiet-gets", label: "Что в результате?", text: product.gets });
+          getsAfterReview = false;
+        }
+        return;
+      }
+      if (quietIndex >= quiets.length) return;
+      if (quietIndex === 1) getsAfterReview = true;
+      else nodes.push({ key: `quiet-${quietIndex}`, ...quiets[quietIndex] });
+      quietIndex += 1;
+    });
+    if (getsAfterReview) nodes.push({ key: "quiet-gets", label: "Что в результате?", text: product.gets });
+    while (quietIndex < quiets.length) {
+      nodes.push({ key: `quiet-${quietIndex}`, ...quiets[quietIndex] });
+      quietIndex += 1;
+    }
   } else {
     const quiets = [product.who, product.gets, product.how, product.why, product.next];
     let quietIndex = 0;

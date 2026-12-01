@@ -42,7 +42,7 @@
 .hero:global(.pp-hero) :global(.pp-hero-copy) {
   position: relative;
   z-index: 1;
-  flex: 0 0 clamp(17rem, 28vw, 26rem);
+  flex: 0 0 clamp(22rem, 38vw, 36rem);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -53,7 +53,7 @@
 
 .hero h1 {
   font-family: "Source Serif 4", Georgia, serif;
-  font-size: clamp(2.4rem, 3.6vw, 4.4rem);
+  font-size: clamp(52px, 5vw, 80px);
   line-height: .98;
   letter-spacing: -.035em;
   text-wrap: balance;
@@ -68,8 +68,11 @@
   padding-bottom: clamp(3rem, 7vw, 6.5rem);
 }
 
-.intro h2 {
-  max-width: 12ch;
+.intro:global(.pp-open) h2 {
+  max-width: 16ch;
+  font-size: clamp(36px, 3.4vw, 52px);
+  letter-spacing: -.04em;
+  line-height: 1.02;
 }
 
 .lead {
@@ -220,10 +223,10 @@
     aspect-ratio: 4 / 3;
   }
   .hero :global(.pp-hero-copy) { padding: 1.5rem var(--side) 2.25rem; }
-  .hero h1 { font-size: clamp(2.55rem, 8.4vw, 4.5rem); }
+  .hero h1 { font-size: clamp(44px, 11vw, 64px); }
   .hero :global(.pp-hero-quote) { font-size: 1.25rem; }
   .intro { padding-top: 3.5rem; }
-  .intro h2 { font-size: clamp(2.25rem, 10.5vw, 3.5rem); }
+  .intro:global(.pp-open) h2 { font-size: clamp(32px, 8vw, 44px); }
   .project .facades > div { max-width: none; padding: 80px var(--side) 32px; }
   .facades::after { background: linear-gradient(0deg, rgba(251,251,249,.98) 0%, rgba(251,251,249,.94) calc(100% - 80px), rgba(251,251,249,0) 100%); }
   .details { grid-template-columns: minmax(0, 1fr); }
