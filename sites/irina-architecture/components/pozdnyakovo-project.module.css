@@ -5,8 +5,8 @@
 }
 
 .hero:global(.pp-hero) {
-  display: grid;
-  grid-template-columns: minmax(17rem, 34vw) minmax(0, 1fr);
+  display: flex;
+  flex-direction: row;
   align-items: stretch;
   height: calc(100svh - var(--header-h));
   min-height: 0;
@@ -20,9 +20,10 @@
 
 .shot {
   position: relative;
+  flex: 1 1 auto;
   min-width: 0;
   min-height: 0;
-  height: 100%;
+  align-self: stretch;
   background: #f3f1ec;
 }
 
@@ -35,17 +36,18 @@
   height: 100%;
   max-width: none;
   object-fit: contain;
-  object-position: right center;
+  object-position: center center;
 }
 
 .hero:global(.pp-hero) :global(.pp-hero-copy) {
   position: relative;
   z-index: 1;
+  flex: 0 0 clamp(17rem, 28vw, 26rem);
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: center;
   max-width: none;
-  padding: 32px var(--side) 40px;
+  padding: 32px var(--side);
   color: var(--ink);
 }
 
