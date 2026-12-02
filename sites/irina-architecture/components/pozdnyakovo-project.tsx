@@ -18,7 +18,9 @@ export function PozdnyakovoProject({ project, next }: { project: Project; next: 
           <h1>Классический дом с ризалитами</h1>
           <p className="pp-hero-quote">Симметрия с четырёх сторон</p>
         </div>
-        <img src={image("facade")} alt="Симметричный кирпичный фасад дома в Поздняково целиком" fetchPriority="high" />
+        <div className={styles.shot}>
+          <img src={image("facade")} alt="Симметричный кирпичный фасад дома в Поздняково целиком" fetchPriority="high" />
+        </div>
       </section>
 
       <section className={`pp-open ${styles.intro}`}>
