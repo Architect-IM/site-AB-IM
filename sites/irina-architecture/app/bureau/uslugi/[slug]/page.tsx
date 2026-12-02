@@ -147,7 +147,14 @@ export default async function BureauService({ params }: Props) {
       <section className="page-intro">
         <p className="section-label crumb-levels"><a href={sitePath("/bureau")}>← Бюро</a><a href={sitePath(`/bureau#${product.groupId}`)}>← {product.groupTitle}</a></p>
       </section>
-      <ProductLead title={product.title} quote={product.essence} name="Ирина Михейкина" role="руководитель бюро" featured={Boolean(story)} />
+      <ProductLead
+        title={product.title}
+        quote={product.essence}
+        name={product.groupId === "engineering" ? "Иван Иванов" : "Ирина Михейкина"}
+        role={product.groupId === "engineering" ? "Главный конструктор бюро" : "руководитель бюро"}
+        image={product.groupId === "engineering" ? "/assets/constructor-ivan.jpg" : "/assets/portrait.jpg"}
+        featured={Boolean(story)}
+      />
       {story ? <StagePlace title={product.title} /> : null}
       {story ? <StageStandard product={product} /> : (
         <>

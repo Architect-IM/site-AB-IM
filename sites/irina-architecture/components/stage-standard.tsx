@@ -29,6 +29,25 @@ function takeClass(take: ProductTake) {
 }
 
 function TakeBlock({ take }: { take: ProductTake }) {
+  if (take.kind === "moves" && take.steps) {
+    return (
+      <section className="p-moves" aria-label={take.title}>
+        <div>
+          <h2>{take.title}</h2>
+          {take.text ? <p className="p-moves-lead">{take.text}</p> : null}
+        </div>
+        <ol>
+          {take.steps.map((step) => (
+            <li key={step.name}>
+              <strong>{step.name}</strong>
+              <span>{step.line}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    );
+  }
+
   if (take.kind === "reel") {
     return (
       <section className="p-reel" aria-label={take.title}>
@@ -145,7 +164,7 @@ export function StageStandard({ product }: { product: BureauProduct }) {
       }
     });
     nodes.push({ key: "quiet-next", label: "Формат и следующий шаг", text: product.next });
-  } else if (product.slug === "feasibility") {
+  } else if (product.slug === "feasibility" || product.slug === "sketch") {
     const quiets = [
       { label: "Для кого и когда", text: product.who },
       { label: "Что в результате?", text: product.gets },
