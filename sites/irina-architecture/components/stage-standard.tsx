@@ -29,6 +29,32 @@ function takeClass(take: ProductTake) {
 }
 
 function TakeBlock({ take }: { take: ProductTake }) {
+  if ((take.kind === "route" || take.kind === "pairs" || take.kind === "sheets" || take.kind === "forks") && take.steps) {
+    return (
+      <section className={`p-city p-${take.kind}`} aria-label={take.title}>
+        <div>
+          <h2>{take.title}</h2>
+          {take.text ? <p>{take.text}</p> : null}
+        </div>
+        <ol>
+          {take.steps.map((step) =>
+            take.kind === "pairs" ? (
+              <li key={step.name}>
+                <p><em>Сказано</em>{step.name}</p>
+                <p><em>Записано</em>{step.line}</p>
+              </li>
+            ) : (
+              <li key={step.name}>
+                <strong>{step.name}</strong>
+                <span>{step.line}</span>
+              </li>
+            ),
+          )}
+        </ol>
+      </section>
+    );
+  }
+
   if (take.kind === "moves" && take.steps) {
     return (
       <section className="p-moves" aria-label={take.title}>
@@ -164,7 +190,7 @@ export function StageStandard({ product }: { product: BureauProduct }) {
       }
     });
     nodes.push({ key: "quiet-next", label: "Формат и следующий шаг", text: product.next });
-  } else if (product.slug === "feasibility" || product.slug === "sketch") {
+  } else if (product.slug === "feasibility" || product.slug === "sketch" || product.slug === "analysis" || product.slug === "brief" || product.slug === "ago" || product.slug === "consulting") {
     const quiets = [
       { label: "Для кого и когда", text: product.who },
       { label: "Что в результате?", text: product.gets },
