@@ -55,6 +55,22 @@ function TakeBlock({ take }: { take: ProductTake }) {
     );
   }
 
+  if (take.kind === "duo" && take.frames) {
+    return (
+      <section className="p-duo" aria-label={take.title}>
+        <div className="p-duo-copy">
+          <h2>{take.title}</h2>
+          {take.text ? <p>{take.text}</p> : null}
+        </div>
+        <div className="p-duo-pics">
+          {take.frames.map((frame) => (
+            <img key={frame.src} src={sitePath(frame.src)} alt="" className={frame.wide ? "is-desk" : "is-air"} />
+          ))}
+        </div>
+      </section>
+    );
+  }
+
   if (take.kind === "moves" && take.steps) {
     return (
       <section className="p-moves" aria-label={take.title}>

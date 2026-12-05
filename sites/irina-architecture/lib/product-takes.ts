@@ -1,4 +1,4 @@
-export type TakeKind = "right" | "left" | "wide" | "note" | "reel" | "review" | "moves" | "route" | "pairs" | "sheets" | "forks";
+export type TakeKind = "right" | "left" | "wide" | "note" | "reel" | "review" | "moves" | "route" | "pairs" | "sheets" | "forks" | "duo";
 
 export type TakeFrame = { src: string; wide?: boolean; narrow?: boolean };
 
@@ -268,14 +268,8 @@ export const productTakes: Record<string, { takes: ProductTake[]; works: string[
     works: works.analysis,
     takes: [
       {
-        kind: "right",
-        title: "Участок ещё не проект.",
-        text: "Сначала границы, подъезд, сети и то, что уже стоит. Потом правила этого места. Только после этого имеет смысл говорить, какой объём здесь вообще возможен.",
-        image: "/assets/territory.jpg",
-      },
-      {
         kind: "route",
-        title: "Где путь проверяем.",
+        title: "Участок ещё не проект.",
         text: "Четыре точки. Если одна не проходит, маршрут ещё можно собрать. Если не проходят две — задачу меняем здесь, а не на градсовете.",
         steps: [
           { name: "01  Участок", line: "Границы, подъезд, сети, то, что уже стоит." },
@@ -285,16 +279,13 @@ export const productTakes: Record<string, { takes: ProductTake[]; works: string[
         ],
       },
       {
-        kind: "left",
-        title: "Чужой комплект тоже читаем.",
-        text: "Часто анализ начинается не с пустого участка, а с папки, которую уже собрал кто-то другой. Смотрим, проходит ли она это место, или это ответ на другую задачу.",
-        image: "/assets/home-consulting-drawings.jpg",
-      },
-      {
-        kind: "note",
+        kind: "duo",
         title: "Ранняя ясность.",
-        text: "На этой стадии видно, какой ход имеет шанс пройти город, а какой застрянет. Концепцию предлагаем только после этого, не вместо этого.",
-        image: "/assets/vladimir-concept-aerial.jpg",
+        text: "Часто анализ начинается не с пустого участка, а с папки, которую уже собрал кто-то другой. Смотрим, проходит ли она это место или это ответ на другую задачу. Здесь видно, какой ход имеет шанс пройти город, а какой застрянет. Концепцию предлагаем только после этого, не вместо этого.",
+        frames: [
+          { src: "/assets/home-consulting-drawings.jpg", wide: true },
+          { src: "/assets/vladimir-concept-aerial.jpg" },
+        ],
       },
     ],
   },
