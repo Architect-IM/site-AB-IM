@@ -22,7 +22,10 @@ export function MarketingNavOffset() {
       for (const chapter of chapters) {
         if (chapter.getBoundingClientRect().top <= line) current = chapter.id;
       }
-      links.forEach((link) => link.toggleAttribute("aria-current", link.getAttribute("href") === `#${current}`));
+      links.forEach((link) => {
+        if (link.getAttribute("href") === `#${current}`) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
     };
     apply();
     mark();

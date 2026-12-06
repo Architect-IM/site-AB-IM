@@ -75,7 +75,7 @@ function MarketingObject() {
 
       <nav className="marketing-nav" aria-label="Три продукта">
         <MarketingNavOffset />
-        <a href="#brand"><span>01</span>{brand.title}</a>
+        <a href="#brand" aria-current="true"><span>01</span>{brand.title}</a>
         <a href="#finance"><span>02</span>{finance.title}</a>
         <a href="#comms"><span>03</span>{comms.title}</a>
       </nav>
