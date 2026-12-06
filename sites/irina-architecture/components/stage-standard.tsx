@@ -40,7 +40,7 @@ function TakeBlock({ take }: { take: ProductTake }) {
           {take.steps.map((step) =>
             take.kind === "pairs" ? (
               <li key={step.name}>
-                <p><em>Сказано</em>{step.name}</p>
+                <p><em>Сказано</em>{step.name}{step.note ? <small>{step.note}</small> : null}</p>
                 <p><em>Записано</em>{step.line}</p>
               </li>
             ) : (

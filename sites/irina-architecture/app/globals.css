@@ -1588,6 +1588,7 @@ p {text-wrap:pretty}
 .p-pairs li{display:grid;grid-template-columns:1fr 1fr;gap:18px 32px;padding:18px 0;border-bottom:1px solid rgba(22,23,27,.12)}
 .p-pairs em{display:block;margin-bottom:6px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;font-style:normal;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
 .p-pairs p{margin:0;font-size:16px;line-height:1.45}
+.p-pairs small{display:block;margin-top:6px;font-size:12px;line-height:1.35;color:#686963}
 .p-sheets ol{display:grid;gap:0;border-top:1px solid rgba(22,23,27,.2)}
 .p-sheets li{display:grid;grid-template-columns:9rem minmax(0,36rem);gap:12px 28px;align-items:baseline;padding:16px 0;border-bottom:1px solid rgba(22,23,27,.12)}
 .p-sheets li strong{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
