@@ -249,13 +249,14 @@ export function StageStandard({ product }: { product: BureauProduct }) {
     }
   }
 
+  const visible = product.slug === "brief" ? nodes.filter((node) => node.label !== "Что в результате?") : nodes;
   const shown = story.works
     .map((slug) => projects.find((item) => item.slug === slug))
     .filter((item) => item !== undefined);
 
   return (
     <>
-      {nodes.map((node) =>
+      {visible.map((node) =>
         node.take ? (
           <TakeBlock key={node.key} take={node.take} />
         ) : (
