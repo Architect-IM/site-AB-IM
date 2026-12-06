@@ -40,8 +40,8 @@ function TakeBlock({ take }: { take: ProductTake }) {
           {take.steps.map((step) =>
             take.kind === "pairs" ? (
               <li key={step.name}>
-                <p><em>Сказано</em>{step.name}{step.note ? <small>{step.note}</small> : null}</p>
-                <p><em>Записано</em>{step.line}</p>
+                <p><em>Запрос заказчика</em>{step.name}{step.note ? <small>{step.href ? <a href={sitePath(step.href)}>{step.note}</a> : step.note}</small> : null}</p>
+                <p><em>Задача в ТЗ</em>{step.line}</p>
               </li>
             ) : (
               <li key={step.name}>
@@ -250,6 +250,10 @@ export function StageStandard({ product }: { product: BureauProduct }) {
   }
 
   const visible = product.slug === "brief" ? nodes.filter((node) => node.label !== "Что в результате?") : nodes;
+  if (product.slug === "brief") {
+    const whoAt = visible.findIndex((node) => node.label === "Для кого и когда");
+    if (whoAt > 0) visible.unshift(visible.splice(whoAt, 1)[0]);
+  }
   const shown = story.works
     .map((slug) => projects.find((item) => item.slug === slug))
     .filter((item) => item !== undefined);
