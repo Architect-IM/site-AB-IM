@@ -2493,12 +2493,12 @@ textarea.form-input {resize:vertical;min-height:135px}
 .brand-num{padding-top:3px;font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;line-height:1.4;color:#686963}
 .brand-step h3{margin:0;font-size:20px;font-weight:500;letter-spacing:-.02em;line-height:1.3}
 .brand-step p{margin:8px 0 0;max-width:40em;font-size:17px;line-height:1.55}
-.brand-close{display:grid;grid-template-columns:minmax(0,36em) minmax(180px,280px);gap:24px 72px;align-items:center;margin:48px var(--side) 0;padding-top:28px;border-top:1px solid var(--line)}
-.brand-close h2{margin:0;max-width:12em;font-size:clamp(28px,2.6vw,36px);font-weight:500;letter-spacing:-.03em;line-height:1.15}
-.brand-close p{margin:28px 0 0;max-width:36em;font-size:18px;line-height:1.55}
-.brand-close a{color:inherit}
-.brand-close-sign{font-size:15px;line-height:1.35}
-.brand-close-sign span{display:block;color:var(--ink-soft)}
+.brand-close{display:grid;grid-template-columns:minmax(0,36em) minmax(180px,280px);gap:24px 72px;align-items:start;margin:48px 0 0;padding:32px var(--side);background:#16171b;color:#fbfbf9}
+.brand-close h2{margin:0;max-width:12em;font-size:clamp(28px,2.6vw,36px);font-weight:500;letter-spacing:-.03em;line-height:1.2}
+.brand-close p{margin:22px 0 0;max-width:36em;font-size:18px;line-height:1.65}
+.brand-close a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.brand-close-sign{margin-top:28px;font-size:15px;line-height:1.45}
+.brand-close-sign span{display:block;margin-top:4px;color:#b9b9b6;line-height:1.45}
 .brand-close-portrait{margin:0}
 .brand-close-portrait img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:center 18%}
 .product-clients{padding:72px var(--side) 64px}
