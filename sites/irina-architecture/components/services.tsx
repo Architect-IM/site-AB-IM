@@ -13,9 +13,17 @@ export function Services() {
             <h3>{group.title}</h3>
             {group.description ? <p>{group.description}</p> : null}
           </div>
-          {group.prose ? (
+          {group.prose || group.links ? (
             <div className="service-prose">
-              <p>{group.prose}</p>
+              {group.prose ? <p>{group.prose}</p> : null}
+              {group.more ? <p>{group.more}</p> : null}
+              {group.links ? (
+                <ul className="service-links">
+                  {group.links.map((link) => (
+                    <li key={link.href}><a href={sitePath(link.href)}>{link.title}</a></li>
+                  ))}
+                </ul>
+              ) : null}
               {group.href ? <a href={sitePath(group.href)}>Подробнее</a> : null}
             </div>
           ) : (

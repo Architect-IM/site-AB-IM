@@ -11,10 +11,6 @@ const steps = [
 export function BrandPath() {
   return (
     <div className="brand-path">
-      <p className="brand-creed">
-        <span>Вы творите.</span>
-        <span>Мы изучаем, ограняем, укрепляем, воспеваем и продвигаем.</span>
-      </p>
       <ol className="brand-steps">
         {steps.map(([num, title, text]) => (
           <li className="brand-step" key={num}>

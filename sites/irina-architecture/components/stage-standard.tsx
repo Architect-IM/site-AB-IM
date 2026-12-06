@@ -29,6 +29,67 @@ function takeClass(take: ProductTake) {
 }
 
 function TakeBlock({ take }: { take: ProductTake }) {
+  if ((take.kind === "route" || take.kind === "pairs" || take.kind === "sheets" || take.kind === "forks") && take.steps) {
+    return (
+      <section className={`p-city p-${take.kind}`} aria-label={take.title}>
+        <div>
+          <h2>{take.title}</h2>
+          {take.text ? <p>{take.text}</p> : null}
+        </div>
+        <ol>
+          {take.steps.map((step) =>
+            take.kind === "pairs" ? (
+              <li key={step.name}>
+                <p><em>Сказано</em>{step.name}{step.note ? <small>{step.note}</small> : null}</p>
+                <p><em>Записано</em>{step.line}</p>
+              </li>
+            ) : (
+              <li key={step.name}>
+                <strong>{step.name}</strong>
+                <span>{step.line}</span>
+              </li>
+            ),
+          )}
+        </ol>
+      </section>
+    );
+  }
+
+  if (take.kind === "duo" && take.frames) {
+    return (
+      <section className="p-duo" aria-label={take.title}>
+        <div className="p-duo-copy">
+          <h2>{take.title}</h2>
+          {take.text ? <p>{take.text}</p> : null}
+        </div>
+        <div className="p-duo-pics">
+          {take.frames.map((frame) => (
+            <img key={frame.src} src={sitePath(frame.src)} alt="" className={frame.wide ? "is-desk" : "is-air"} />
+          ))}
+        </div>
+      </section>
+    );
+  }
+
+  if (take.kind === "moves" && take.steps) {
+    return (
+      <section className="p-moves" aria-label={take.title}>
+        <div>
+          <h2>{take.title}</h2>
+          {take.text ? <p className="p-moves-lead">{take.text}</p> : null}
+        </div>
+        <ol>
+          {take.steps.map((step) => (
+            <li key={step.name}>
+              <strong>{step.name}</strong>
+              <span>{step.line}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    );
+  }
+
   if (take.kind === "reel") {
     return (
       <section className="p-reel" aria-label={take.title}>
@@ -145,7 +206,7 @@ export function StageStandard({ product }: { product: BureauProduct }) {
       }
     });
     nodes.push({ key: "quiet-next", label: "Формат и следующий шаг", text: product.next });
-  } else if (product.slug === "feasibility") {
+  } else if (product.slug === "feasibility" || product.slug === "sketch" || product.slug === "analysis" || product.slug === "brief" || product.slug === "ago" || product.slug === "consulting") {
     const quiets = [
       { label: "Для кого и когда", text: product.who },
       { label: "Что в результате?", text: product.gets },
@@ -188,13 +249,14 @@ export function StageStandard({ product }: { product: BureauProduct }) {
     }
   }
 
+  const visible = product.slug === "brief" ? nodes.filter((node) => node.label !== "Что в результате?") : nodes;
   const shown = story.works
     .map((slug) => projects.find((item) => item.slug === slug))
     .filter((item) => item !== undefined);
 
   return (
     <>
-      {nodes.map((node) =>
+      {visible.map((node) =>
         node.take ? (
           <TakeBlock key={node.key} take={node.take} />
         ) : (

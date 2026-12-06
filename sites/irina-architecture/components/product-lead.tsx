@@ -27,7 +27,7 @@ export function ProductLead({
       <div className="product-talk-copy">
         {kicker ? <p className="product-talk-kicker">{kicker}</p> : null}
         {title ? <h1 id="product-lead-title">{title}</h1> : null}
-        <p>{quote}</p>
+        {quote.split("\n\n").map((part) => <p key={part}>{part}</p>)}
       </div>
       <figure>
         {video ? (

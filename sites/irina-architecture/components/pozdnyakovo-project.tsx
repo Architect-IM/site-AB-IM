@@ -59,7 +59,7 @@ export function PozdnyakovoProject({ project, next }: { project: Project; next: 
           />
         </figure>
         <div>
-          <p className="pp-kicker">Рассказ архитектора</p>
+          <p className="pp-kicker">От первого лица</p>
           <h2>Дом в деталях</h2>
           <p>В видеообзоре Ирина Михейкина показывает фасады, кирпичную кладку, гостиную и террасу, а затем разбирает планировку дома.</p>
           <a className={`hero-action ${styles.videoLink}`} href={video} target="_blank" rel="noreferrer">
