@@ -1481,7 +1481,7 @@ p {text-wrap:pretty}
 .service-links a{display:block;padding:16px 0;border-bottom:1px solid var(--line);color:var(--ink);font-size:16px;line-height:1.45;text-decoration:none}
 .service-links a:hover{color:var(--muted)}
 .service-prose>a{display:inline-block;margin-top:22px;color:var(--ink);text-decoration:underline;text-underline-offset:5px;font-size:14px}
-.marketing-nav{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:10px 36px;position:sticky;top:var(--header-h);z-index:40;margin-top:36px;padding:22px var(--side) 8px;border-top:1px solid var(--line);background:var(--paper);align-items:end}
+.marketing-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 36px;position:sticky;top:var(--header-h);z-index:40;margin-top:36px;padding:22px var(--side) 8px;border-top:1px solid var(--line);background:var(--paper);align-items:end}
 .marketing-rank{margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#686963}
 .marketing-rank-main{justify-self:start;padding:4px 8px 3px;background:var(--ink);color:var(--paper)}
 .marketing-rank-extra{grid-column:2 / -1;display:flex;align-items:center;gap:14px}
@@ -1490,10 +1490,7 @@ p {text-wrap:pretty}
 .section-label .marketing-rank-main{display:inline-block}
 .marketing-nav a{display:flex;flex-direction:column;gap:10px;padding-bottom:18px;border-bottom:1px solid var(--line);color:var(--muted);text-decoration:none;font-size:18px;line-height:1.35}
 .marketing-nav a span{font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em}
-.service-page:not(:has(.marketing-chapter:target)) .marketing-nav a[href="#brand"],
-.service-page:has(#finance:target) .marketing-nav a[href="#finance"],
-.service-page:has(#brand:target) .marketing-nav a[href="#brand"],
-.service-page:has(#comms:target) .marketing-nav a[href="#comms"]{color:var(--ink);border-bottom-color:var(--ink)}
+.marketing-nav a[aria-current=true]{color:var(--ink);border-bottom-color:var(--ink)}
 .marketing-chapter{border-top:1px solid var(--line);scroll-margin-top:var(--marketing-scroll, var(--header-h))}
 .marketing-chapter:first-of-type{border-top:none}
 .marketing-chapter .page-intro{padding-top:48px;padding-bottom:12px}

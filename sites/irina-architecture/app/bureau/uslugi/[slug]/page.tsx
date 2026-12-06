@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { FinanceExample } from "@/components/finance-example";
 import { BrandPath } from "@/components/brand-path";
+import { MarketingNavOffset } from "@/components/marketing-nav-offset";
 import { ProductLead } from "@/components/product-lead";
 import { ProductClients } from "@/components/product-clients";
 import { StagePlace } from "@/components/stage-place";
@@ -71,6 +72,13 @@ function MarketingObject() {
         role="маркетолог бюро"
         image="/assets/finance-voice.jpg"
       />
+
+      <nav className="marketing-nav" aria-label="Три продукта">
+        <MarketingNavOffset />
+        <a href="#brand"><span>01</span>{brand.title}</a>
+        <a href="#finance"><span>02</span>{finance.title}</a>
+        <a href="#comms"><span>03</span>{comms.title}</a>
+      </nav>
 
       <article className="marketing-chapter" id="brand">
         <section className="page-intro">
