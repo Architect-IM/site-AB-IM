@@ -1,4 +1,4 @@
-export type TakeKind = "right" | "left" | "wide" | "note" | "reel" | "review";
+export type TakeKind = "right" | "left" | "wide" | "note" | "reel" | "review" | "moves" | "route" | "pairs" | "sheets" | "forks" | "duo";
 
 export type TakeFrame = { src: string; wide?: boolean; narrow?: boolean };
 
@@ -12,6 +12,7 @@ export type ProductTake = {
   frames?: TakeFrame[];
   sign?: string;
   signMeta?: string;
+  steps?: { name: string; line: string; note?: string; href?: string }[];
 };
 
 const works = {
@@ -21,10 +22,10 @@ const works = {
   spatial: ["zagoryansky", "novoe", "dobrograd", "kabardinka"],
   feasibility: ["pokrovskiy-pryanik", "altai", "gostec", "hatminki", "dobrograd"],
   sketch: ["barmino", "ivan-zaitsev", "agalarov", "novoe"],
-  analysis: ["lomonosova", "monastyr", "balyaga", "kadala"],
-  brief: ["saburovo", "dobrograd", "kabardinka", "pokrovskiy-pryanik"],
-  ago: ["monastyr", "balyaga", "darasun", "kadala", "kalga"],
-  consulting: ["pokrovskiy-pryanik", "saburovo", "dobrograd", "lomonosova", "kabardinka"],
+  analysis: ["dobrograd", "pokrovskiy-pryanik", "gostec", "monastyr"],
+  brief: ["dobrograd", "kabardinka", "gostec", "pokrovskiy-pryanik"],
+  ago: ["dobrograd", "kabardinka", "gostec", "monastyr", "sokol"],
+  consulting: ["pokrovskiy-pryanik", "dobrograd", "kabardinka", "monastyr"],
   client: ["pokrovskiy-pryanik", "dobrograd", "saburovo", "kabardinka", "monastyr"],
   cm: ["saburovo", "dobrograd", "ksk", "lomonosova", "pokrovskiy-pryanik"],
   supervision: ["saburovo", "dobrograd", "lomonosova", "ivan-zaitsev", "pokrovskiy-pryanik"],
@@ -235,21 +236,31 @@ export const productTakes: Record<string, { takes: ProductTake[]; works: string[
     takes: [
       {
         kind: "right",
-        title: "Открытость.",
-        text: "Консультация — бесплатная.",
+        title: "Сначала разговор.",
+        text: "Консультация ничего не стоит и ни к чему не обязывает. Уже на первой встрече всем станет понятно о чём проект и может ли наше бюро оказаться ему полезным. Если смысл есть, собираем концепцию: куда встаёт объём, как выглядит, из чего будет строиться и о каком порядке денег идёт речь.",
         image: "/assets/consulting-meeting.jpg",
       },
       {
-        kind: "wide",
-        title: "Свобода.",
-        text: "Эскизируем что хочешь.",
-        image: "/assets/houses-concept.jpg",
+        kind: "moves",
+        title: "От нескольких ходов к одному.",
+        text: "Концепция — не меню вариантов и стилей. Мы проводим брифинг, снимаем задачу и уходим на эскизирование. Внутри мы можем рассматривать десятки вариантов и способов решения вашей задачи, но в итоге на стол перед вами ляжет только один, тот — который прошёл все фильтры.",
+        steps: [
+          { name: "01  Внутренние", line: "Проверяем то, что зависит от нас: стиль, культура места, конструкция, технология, стройка." },
+          { name: "02  Внешние", line: "Проверяем то, что от нас не зависит: градостроительство, право, земля, экономика, согласования." },
+          { name: "03  Личные", line: "Проверяем, его ли это отражение: характер, привычки, мера, вкус и то, в чём он узнаёт себя. Это наша главная ставка." },
+        ],
       },
       {
         kind: "review",
-        title: "Забота.",
-        text: "Памятка, чек-лист.",
-        image: "/assets/home-private-meadow-life.jpg",
+        title: "Красивое, которое не живёт, не берём.",
+        text: "Образ на концепции уже сверяем с нормой, технологией и деньгами. Иначе это ещё картинка, и на проекте её всё равно перерисуют.",
+        image: "/assets/houses-concept.jpg",
+      },
+      {
+        kind: "left",
+        title: "Вся команда в сборе.",
+        text: "Конструктор, технолог, сметчик и градостроитель у бюро свои, а не «потом посчитают». Выбранный ход не разваливается, когда появляются чертежи или законы: его не переделывают под смету, не откладывают и не отменяют потому что не работает. У нас работает всё.",
+        image: "/assets/home-consulting-drawings.jpg",
       },
     ],
   },
@@ -257,16 +268,24 @@ export const productTakes: Record<string, { takes: ProductTake[]; works: string[
     works: works.analysis,
     takes: [
       {
-        kind: "wide",
-        title: "Ранняя оценка рисков.",
-        text: "Оцениваем риски прохождения согласований и экспертизы.",
-        image: "/assets/territory.jpg",
+        kind: "route",
+        title: "Участок ещё не проект.",
+        text: "Четыре точки. Если одна не проходит, маршрут ещё можно собрать. Если не проходят две — задачу меняем здесь, а не на градсовете.",
+        steps: [
+          { name: "01  Участок", line: "Границы, подъезд, сети, то, что уже стоит." },
+          { name: "02  Правила", line: "Зона, высотность, охранные линии, то, что написано для этого места." },
+          { name: "03  Город", line: "Кто согласовывает, какой у градсовета порядок, что уже отказывали рядом." },
+          { name: "04  Чужое", line: "Если комплект принесли: что в нём живое, а что придётся делать заново." },
+        ],
       },
       {
-        kind: "review",
+        kind: "duo",
         title: "Ранняя ясность.",
-        text: "На самых ранних стадиях видим, какие решения имеют потенциал пройти согласования и экспертизы, а какие будут проблемными, и на основании этого можем довольно быстро предложить концептуальное видение будущего проекта.",
-        image: "/assets/vladimir-concept-aerial.jpg",
+        text: "Часто анализ начинается не с пустого участка, а с папки, которую уже собрал кто-то другой. Смотрим, что решено до нас: проходят ли эти решения или это ответ на другую задачу. В любом случае ищем ход, который решает задачу и соединяет уже сделанное с нашей экспертизой и видением.",
+        frames: [
+          { src: "/assets/home-consulting-drawings.jpg", wide: true },
+          { src: "/assets/vladimir-concept-aerial.jpg" },
+        ],
       },
     ],
   },
@@ -274,10 +293,14 @@ export const productTakes: Record<string, { takes: ProductTake[]; works: string[
     works: works.brief,
     takes: [
       {
-        kind: "review",
-        title: "Независимость.",
-        text: "Разрабатываем ТЗ не под себя, а делаем универсальный документ, с которым заказчик может пойти в любое другое бюро или в частную практику.",
-        image: "/assets/home-consulting-drawings.jpg",
+        kind: "pairs",
+        title: "Как сказано и как записано.",
+        text: "На встрече любая задача может звучать очень по-разному. Однако в ТЗ она становится пунктом, который можно проверить, но нельзя обойти.",
+        steps: [
+          { name: "Не «похоже на классику», а канон. И симметрия.", note: "Дом в Поздняково", href: "/portfolio/pozdnyakovo", line: "Симметрия с четырёх сторон, золотое сечение. Планировка и отделка этой фигуре не противоречат." },
+          { name: "Вторая очередь как первая, но участок — петля и пять метров перепада.", note: "Доброград, улица Цветочная", href: "/portfolio/dobrograd", line: "Образ первой очереди сохраняем, конструкции сборные. Шаг выступов сажается на петлю, прямой ряд здесь не проходит." },
+          { name: "Цех, по которому можно водить гостей.", note: "Покровский пряник", href: "/portfolio/pokrovskiy-pryanik", line: "Производство и экскурсионный маршрут — один объём. Путь гостя задан, с потоком цеха он не смешивается." },
+        ],
       },
     ],
   },
@@ -285,15 +308,27 @@ export const productTakes: Record<string, { takes: ProductTake[]; works: string[
     works: works.ago,
     takes: [
       {
+        kind: "sheets",
+        title: "Что лежит на столе градсовета.",
+        text: "Пять листов, без которых разговор с городом не начинается. Остальное — по регламенту конкретной территории.",
+        steps: [
+          { name: "01  Посадка", line: "Как объём встаёт к улице и к соседним домам." },
+          { name: "02  Виды", line: "Откуда объект читается и что он закрывает." },
+          { name: "03  Фасады", line: "Материалы и членение, которые совет будет смотреть, а не общий образ." },
+          { name: "04  Регламент", line: "Каким пунктом правил это закрыто." },
+          { name: "05  Пояснение", line: "Зачем так, на одном языке с городом." },
+        ],
+      },
+      {
         kind: "right",
-        title: "По стандартам градсовета.",
-        text: "Подготовим по стандартам градсовета и территории.",
+        title: "Посадка раньше картинки.",
+        text: "Город смотрит, как объём встаёт в улицу. Красивый фасад, который спорит с местом, комплект не спасает.",
         image: "/assets/vladimir-ago-temple.jpg",
       },
       {
-        kind: "review",
-        title: "Согласование со всеми заинтересованными.",
-        text: "Можем согласовать со всеми заинтересованными сторонами.",
+        kind: "note",
+        title: "Можем довести до решения.",
+        text: "Комплект собираем так, чтобы его можно было подать. Если нужно, ведём согласование сами: замечания, правка, повторный выход. Альбом на пороге совета не оставляем.",
         image: "/assets/vladimir-assumption-context.jpg",
       },
     ],
@@ -302,21 +337,25 @@ export const productTakes: Record<string, { takes: ProductTake[]; works: string[
     works: works.consulting,
     takes: [
       {
-        kind: "right",
-        title: "Предпроектный аудит исходных данных.",
-        text: "Аудит перед стартом работ и гарантия позитивного инвестирования в проектирование.",
-        image: "/assets/consulting-meeting.jpg",
+        kind: "forks",
+        title: "Из одного перекрёстка три выхода.",
+        text: "На входе почти всегда одна и та же папка. Расходятся не советы, а следующий шаг.",
+        steps: [
+          { name: "01  Доработать", line: "Комплект живой. Не хватает листов и ответов городу." },
+          { name: "02  Согласовать", line: "Решение годное. Спорит подача, а не суть." },
+          { name: "03  Не идти", line: "Задача на этом месте не встаёт. Дальше тратить не на что." },
+        ],
       },
       {
         kind: "wide",
-        title: "Понимание действий.",
-        text: "Дорожная карта и понимание стоимостей по проектным услугам: что и куда идти, какие требования по согласованиям.",
-        image: "/assets/home-consulting-drawings.jpg",
+        title: "Чужие чертежи читаем как свои.",
+        text: "Проверяем папку с правовой, градостроительной и инженерной стороны. Не ищем, кому сделать замечание. Ищем, что из этого ещё можно донести до города.",
+        image: "/assets/consulting-meeting.jpg",
       },
       {
-        kind: "review",
-        title: "Глубокий аудит проектной документации.",
-        text: "Многоступенчатая проверка с правовой, инженерной и финансовой стороны.",
+        kind: "left",
+        title: "Следующий шаг, не новый проект.",
+        text: "В записке одна рекомендация, не три равных. Если путей несколько, называем, какой берём и почему остальные дороже.",
         image: "/assets/lab.jpg",
       },
     ],

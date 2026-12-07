@@ -35,8 +35,8 @@ export default function Consulting() {
             <img src={sitePath("/assets/house.jpg")} alt="Частный дом и участок в природном окружении" loading="lazy" />
           </figure>
           <div className={styles.copy}>
-            <p className={styles.eyebrow}>01 / Первая консультация</p>
-            <h2 id="conversation-title">Сначала —<br />понять задачу</h2>
+            <p className={styles.eyebrow}>01 / Сначала — понять задачу</p>
+            <h2 id="conversation-title">Первая консультация</h2>
             <p>Можно прийти с идеей, участком, готовыми материалами или вопросом. Разберём, что уже известно, чего не хватает и какие решения стоит принять до начала проектирования.</p>
             <p>Опираюсь на практику и местный контекст. Помогаю увидеть связи между архитектурой, экономикой и будущей жизнью объекта.</p>
             <div className={styles.outcome}>
@@ -52,8 +52,8 @@ export default function Consulting() {
         <img className={styles.panoramaImage} src={sitePath("/assets/territory.jpg")} alt="Территория у реки: застройка, рельеф и ландшафт" loading="lazy" />
         <div className={styles.panoramaInner}>
           <div className={styles.copy}>
-            <p className={styles.eyebrow}>02 / Контекстный аудит</p>
-            <h2 id="audit-title">Увидеть риски.<br />Найти возможности.</h2>
+            <p className={styles.eyebrow}>02 / Увидеть риски. Найти возможности.</p>
+            <h2 id="audit-title">Контекстный аудит</h2>
             <p>Спокойная оценка проекта, участка или идеи. Разбираю контекст, ограничения и развилки: где могут возникнуть сложности, а где есть пространство для сильного решения.</p>
             <p>Объём аудита зависит от этапа и вашей задачи. Выводы помогают определить, что делать сейчас, а что можно отложить.</p>
             <div className={styles.outcome}>
@@ -68,8 +68,8 @@ export default function Consulting() {
       <section className={styles.format} aria-labelledby="adaptation-title">
         <div className={`${styles.row} ${styles.reversed}`}>
           <div className={styles.copy}>
-            <p className={styles.eyebrow}>03 / Адаптация проекта</p>
-            <h2 id="adaptation-title">Привести проект<br />к рабочему стандарту</h2>
+            <p className={styles.eyebrow}>03 / Привести проект к рабочему стандарту</p>
+            <h2 id="adaptation-title">Адаптация проекта</h2>
             <p>Когда проект уже есть, но его нужно подготовить к защите, согласованию или строительству. Начинаю с аудита материалов, определяю недостающее и выстраиваю последовательность доработки.</p>
             <p>Задача — сохранить сильные решения и привести документацию к требованиям следующего этапа.</p>
             <div className={styles.outcome}>
@@ -89,8 +89,8 @@ export default function Consulting() {
           <img src={sitePath("/assets/lab.jpg")} alt="Архитектурные чертежи и образцы материалов" loading="lazy" />
         </div>
         <div className={`${styles.copy} ${styles.splitCopy}`}>
-          <p className={styles.eyebrow}>04 / Сопровождение</p>
-          <h2 id="approvals-title">Согласования<br />и экспертизы</h2>
+          <p className={styles.eyebrow}>04 / Согласования и экспертизы</p>
+          <h2 id="approvals-title">Сопровождение</h2>
           <p>Для проектов, которым предстоит градсовет, экспертиза или другие согласования. Особенно если уже есть замечания, сложная история или ограниченные сроки.</p>
           <p>Разбираю исходные данные и требования, оцениваю готовность материалов и предлагаю маршрут прохождения. При необходимости подключаем сопровождение процесса.</p>
           <div className={styles.outcome}>

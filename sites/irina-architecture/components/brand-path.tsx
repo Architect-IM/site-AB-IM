@@ -11,10 +11,6 @@ const steps = [
 export function BrandPath() {
   return (
     <div className="brand-path">
-      <p className="brand-creed">
-        <span>Вы творите.</span>
-        <span>Мы изучаем, ограняем, укрепляем, воспеваем и продвигаем.</span>
-      </p>
       <ol className="brand-steps">
         {steps.map(([num, title, text]) => (
           <li className="brand-step" key={num}>
@@ -27,9 +23,14 @@ export function BrandPath() {
         ))}
       </ol>
       <section className="brand-close">
-        <h2>Сначала место.</h2>
-        <p>Прежде всего — мы архитектурное бюро. Обычно мы берёмся за маркетинг тогда, когда проектируем или ведём какую-то стройку: опыт начинается с места, а не с объявления. Чаще всего это <a href={sitePath("/napravleniya/hospitality")}>живое гостеприимство</a>, хотя бывает и другое. Если вам нужна помощь — приходите, договоримся.</p>
-        <p className="brand-close-sign">Ирина Михейкина<span>архитектор</span></p>
+        <div>
+          <h2>Сначала место.</h2>
+          <p>Прежде всего — мы архитектурное бюро. Обычно мы берёмся за маркетинг тогда, когда проектируем или ведём какую-то стройку: опыт начинается с места, а не с объявления. Чаще всего это <a href={sitePath("/napravleniya/hospitality")}>живое гостеприимство</a>, хотя бывает и другое. Если вам нужна помощь — приходите, договоримся.</p>
+          <p className="brand-close-sign">Ирина Михейкина<span>архитектор</span></p>
+        </div>
+        <figure className="brand-close-portrait">
+          <img src={sitePath("/assets/portrait.jpg")} alt="Ирина Михейкина" />
+        </figure>
       </section>
     </div>
   );

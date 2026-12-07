@@ -66,18 +66,16 @@ function MarketingObject() {
         <p className="section-label crumb-levels"><a href={sitePath("/")}>← На главную</a><a href={sitePath("/bureau#marketing")}>← Бюро</a></p>
       </section>
       <ProductLead
-        title="Маркетинг"
-        quote="Если вы находитесь на этапе формирования, уточнения или даже пересмотра маркетинговой стратегии - мы можем помочь её собрать и увязать с проектными решениями будущего строительства. Только для клиентов бюро."
+        title="Маркетинговая стратегия"
+        quote="Для объекта, который должен работать как бизнес. На стыке архитектуры и экономики собираем брендинг, позиционирование и коммуникации, связываем их с проектными решениями и бюджетом."
         name="Михаил Лункин"
         role="маркетолог бюро"
         image="/assets/finance-voice.jpg"
       />
 
-      <nav className="marketing-nav" aria-label="Разделы">
+      <nav className="marketing-nav" aria-label="Три продукта">
         <MarketingNavOffset />
-        <p className="marketing-rank marketing-rank-main">Главное</p>
-        <p className="marketing-rank marketing-rank-extra">Дополнительно</p>
-        <a href="#brand"><span>01</span>{brand.title}</a>
+        <a href="#brand" aria-current="true"><span>01</span>{brand.title}</a>
         <a href="#finance"><span>02</span>{finance.title}</a>
         <a href="#comms"><span>03</span>{comms.title}</a>
       </nav>
@@ -127,7 +125,7 @@ function MarketingObject() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   if (marketingSlugs.has(slug)) {
-    return { title: "Маркетинг — бюро", description: "Финансовая модель, бренд и коммуникации объекта — одним материалом." };
+    return { title: "Маркетинговая стратегия — бюро", description: "Финансовая модель, бренд и коммуникации объекта — одним материалом." };
   }
   const product = bureauProduct(slug);
   return { title: product ? `${product.title} — бюро` : "Страница не найдена", description: product?.essence };
@@ -147,7 +145,14 @@ export default async function BureauService({ params }: Props) {
       <section className="page-intro">
         <p className="section-label crumb-levels"><a href={sitePath("/bureau")}>← Бюро</a><a href={sitePath(`/bureau#${product.groupId}`)}>← {product.groupTitle}</a></p>
       </section>
-      <ProductLead title={product.title} quote={product.essence} name="Ирина Михейкина" role="руководитель бюро" featured={Boolean(story)} />
+      <ProductLead
+        title={product.title}
+        quote={product.essence}
+        name={product.groupId === "engineering" ? "Иван Иванов" : product.groupId === "city" ? "Пётр Петров" : "Ирина Михейкина"}
+        role={product.groupId === "engineering" ? "Главный конструктор бюро" : product.groupId === "city" ? "Главный градостроитель бюро" : "руководитель бюро"}
+        image={product.groupId === "engineering" ? "/assets/constructor-ivan.jpg" : product.groupId === "city" ? "/assets/planner-pyotr.jpg" : "/assets/portrait.jpg"}
+        featured={Boolean(story)}
+      />
       {story ? <StagePlace title={product.title} /> : null}
       {story ? <StageStandard product={product} /> : (
         <>
