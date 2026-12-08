@@ -1528,6 +1528,7 @@ main:has(.marketing-nav){overflow:visible}
 .service-lead-stack .lead-video video{aspect-ratio:1/1;object-position:50% 28%}
 .service-lead-stack .lead-video img,.talk-still{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center;filter:saturate(.5) contrast(1.04);background:#d8d6d1}
 .talk-slot .lead-play{cursor:default}
+.talk-slot .lead-video video{object-fit:contain;object-position:center;filter:none;background:var(--ink)}
 .talk-band{padding:40px var(--side) 12px}
 .product-talk{display:grid;grid-template-columns:minmax(0,42rem) minmax(220px,360px);gap:32px 64px;align-items:center;padding:12px var(--side) clamp(48px,6vw,88px)}
 .product-talk figure{margin:0}
