@@ -1529,6 +1529,12 @@ main:has(.marketing-nav){overflow:visible}
 .service-lead-stack .lead-video img,.talk-still{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center;filter:saturate(.5) contrast(1.04);background:#d8d6d1}
 .talk-slot .lead-play{cursor:default}
 .talk-slot .lead-video video{object-fit:contain;object-position:center;filter:none;background:var(--ink)}
+.talk-slot .lead-video-centered .lead-play{display:grid;width:72px;height:72px;margin:-36px 0 0 -36px;background:rgba(22,23,27,.48);cursor:pointer}
+.talk-slot .lead-video-centered .lead-play svg{width:28px;height:28px;margin:0;fill:#fff}
+.talk-slot .lead-video-centered .lead-play:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.talk-slot .lead-video-centered.is-playing .lead-play{opacity:0}
+.talk-slot .lead-video-centered.is-playing .lead-play:focus-visible{opacity:1}
+@media(hover:hover){.talk-slot .lead-video-centered.is-playing:hover .lead-play{opacity:1}}
 .talk-band{padding:40px var(--side) 12px}
 .product-talk{display:grid;grid-template-columns:minmax(0,42rem) minmax(220px,360px);gap:32px 64px;align-items:center;padding:12px var(--side) clamp(48px,6vw,88px)}
 .product-talk figure{margin:0}
