@@ -32,7 +32,7 @@ export function NovoeProject({ project, next }: { project: Project; next: Projec
 
       <ProjectTalk
         project={project}
-        image={shot("presentation-poster")}
+        image={shot("presentation-poster-side")}
         video="/assets/portfolio/novoe/presentation.mp4"
       />
 
