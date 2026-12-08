@@ -30,7 +30,11 @@ export function NovoeProject({ project, next }: { project: Project; next: Projec
         </div>
       </section>
 
-      <ProjectTalk project={project} video="/assets/portfolio/novoe/presentation.mp4" />
+      <ProjectTalk
+        project={project}
+        image={shot("presentation-poster")}
+        video="/assets/portfolio/novoe/presentation.mp4"
+      />
 
       <section className="pp-path">
         <img src={shot("04z")} alt="Фасад усадьбы со стороны сада: голубой дом с белой верандой, лестница и гараж справа" style={{ objectPosition: "center" }} />
