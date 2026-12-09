@@ -21,8 +21,8 @@ export function MarketingStage({ items, notes }: { items: Item[]; notes: Record<
     };
   }, [open]);
 
-  const strip = (current: string | null) => (
-    <nav className="marketing-nav" aria-label="Три продукта">
+  const strip = (current: string | null, dock = false) => (
+    <nav className={dock ? "marketing-nav marketing-nav-dock" : "marketing-nav"} aria-label="Три продукта">
       {items.map((item) => (
         <button
           key={item.id}
@@ -39,7 +39,7 @@ export function MarketingStage({ items, notes }: { items: Item[]; notes: Record<
 
   return (
     <>
-      {strip(null)}
+      {strip(null, true)}
       {open ? (
         <div className="marketing-note" role="dialog" aria-modal="true">
           <div className="marketing-note-bar">
