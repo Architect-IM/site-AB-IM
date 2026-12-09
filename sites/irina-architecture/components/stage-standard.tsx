@@ -250,7 +250,7 @@ export function StageStandard({ product }: { product: BureauProduct }) {
   }
 
   const visible = product.slug === "brief" ? nodes.filter((node) => node.label !== "Что в результате?") : nodes;
-  if (product.slug === "brief") {
+  if (product.slug === "brief" || product.slug === "client") {
     const whoAt = visible.findIndex((node) => node.label === "Для кого и когда");
     if (whoAt > 0) visible.unshift(visible.splice(whoAt, 1)[0]);
   }
