@@ -17,13 +17,19 @@ const spoken: Record<string, string> = {
   novoe: "К нам обратился заказчик с видовым участком в селе Новое, в районе Боголюбова. С него видно пойму и все окрестные красоты: храм Покрова на Нерли, Боголюбский монастырь, сёла по горизонту. К участку вела только грунтовая дорога, у дороги стояли старые большие дубы. Нужно было спроектировать и построить вместительный дом, чтобы там могла собираться большая семья — и чтобы всем было удобно, и чтобы было красиво. Согласовать представления о красоте оказалось совсем несложно. Мы договорились и отправились вперёд.",
 };
 
-export function ProjectTalk({ project, quote, image }: { project: Project; quote?: string; image?: string }) {
+export function ProjectTalk({ project, quote, image, video }: {
+  project: Project;
+  quote?: string;
+  image?: string;
+  video?: string;
+}) {
   const essay = essays[project.slug];
   const line = quote ?? spoken[project.slug] ?? essay?.voice ?? project.caption;
   return (
     <section className="talk-band">
       <TalkSlot
         image={image ?? sitePath(`/assets/${project.image}.jpg`)}
+        video={video ? { src: sitePath(video), label: `Презентация проекта ${project.name}` } : undefined}
         name="Ирина Михейкина"
         role="архитектор"
         quote={line}
