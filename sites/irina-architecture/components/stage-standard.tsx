@@ -163,9 +163,15 @@ function TakeBlock({ take }: { take: ProductTake }) {
   ) : null;
 
   return (
-    <section className={takeClass(take)}>
+    <section className={`${takeClass(take)}${take.caseStudy ? " p-take-case-study" : ""}`}>
       {imageFirst ? image : copy}
       {imageFirst ? copy : image}
+      {take.caseStudy ? (
+        <div className="p-take-case-note">
+          <h3>{take.caseStudy.title}</h3>
+          {take.caseStudy.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+        </div>
+      ) : null}
     </section>
   );
 }
