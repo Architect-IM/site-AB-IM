@@ -7,6 +7,8 @@ export type ProductTake = {
   text: string;
   kind: TakeKind;
   image?: string;
+  imageAlt?: string;
+  imagePresentation?: "calculation" | "calculation-full";
   caption?: string;
   logo?: string;
   frames?: TakeFrame[];
@@ -91,7 +93,10 @@ export const productTakes: Record<string, { takes: ProductTake[]; works: string[
         kind: "right",
         title: "Расчётное обоснование решений.",
         text: "Каждое сечение и узел приняты расчётом. Нормы уже держат свой запас — сверх него не перезакладываем: лишняя прочность не делает объект надёжнее, она делает его тяжелее и дороже. Спецификация полная, на площадке ставят то, что посчитано.",
-        image: "/assets/house.jpg",
+        image: "/assets/bureau/stage-r/central-vaults.gif",
+        imageAlt: "Анимация расчётной модели центральных сводов",
+        imagePresentation: "calculation",
+        caption: "Центральные своды · расчётная модель",
       },
       {
         kind: "reel",
@@ -133,7 +138,9 @@ export const productTakes: Record<string, { takes: ProductTake[]; works: string[
         kind: "right",
         title: "Готовность к вызовам.",
         text: "Новым материалам и технологиям мы не противимся. Возражаем только тогда, когда практика уже показала, чего они не могут. Норму, протокол испытаний и инструкцию производителя читаем сами, а не только в пересказах коллег. Чего ещё не знаем, не изображаем знакомым: разбираем по первоисточнику и доводим до узла, по которому можно строить. Ответ «мы так не делаем» у нас не принимается.",
-        image: "/assets/portfolio/ksk/01.jpg",
+        image: "/assets/bureau/stage-r/temple-frame.png",
+        imageAlt: "Расчётная модель каркаса храма",
+        imagePresentation: "calculation-full",
       },
       {
         kind: "left",
