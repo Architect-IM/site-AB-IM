@@ -249,6 +249,7 @@ export function StageStandard({ product }: { product: BureauProduct }) {
 
   const visible = nodes
     .filter((node) => !(product.slug === "client" && node.label === "Формат и следующий шаг"))
+    .filter((node) => !(product.slug === "roadmap" && node.label === "Формат и следующий шаг"))
     .filter((node) => !(product.slug === "cm" && (node.label === "Как работаем" || node.label === "Формат и следующий шаг")));
   if (product.slug === "client") {
     const whoAt = visible.findIndex((node) => node.label === "Для кого и когда");
