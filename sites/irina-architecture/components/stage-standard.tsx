@@ -1,7 +1,26 @@
 import { sitePath } from "@/lib/site-path";
 import { projects } from "@/lib/projects";
+import type { ReactNode } from "react";
 import type { BureauProduct } from "@/lib/bureau-products";
 import { productStory, type ProductTake } from "@/lib/product-takes";
+
+function linkedText(paragraph: string, links: { phrase: string; href: string }[]): ReactNode {
+  const hits = links
+    .map((link) => ({ link, at: paragraph.indexOf(link.phrase) }))
+    .filter((hit) => hit.at >= 0)
+    .sort((a, b) => a.at - b.at);
+  if (!hits.length) return paragraph;
+  const nodes: ReactNode[] = [];
+  let cursor = 0;
+  hits.forEach(({ link, at }) => {
+    if (at < cursor) return;
+    nodes.push(paragraph.slice(cursor, at));
+    nodes.push(<a key={`${link.phrase}-${at}`} href={sitePath(link.href)}>{link.phrase}</a>);
+    cursor = at + link.phrase.length;
+  });
+  nodes.push(paragraph.slice(cursor));
+  return nodes;
+}
 
 const worksFor: Record<string, string> = {
   "stage-p": "Стадия П",
@@ -138,27 +157,34 @@ function TakeBlock({ take }: { take: ProductTake }) {
     );
   }
 
+  const links = take.links ?? (take.link ? [take.link] : []);
   const imageFirst = take.kind === "left" || take.kind === "wide";
   const copy = (
     <div>
       <h2>{take.title}</h2>
-      {take.text.split(/\n\n+/).filter(Boolean).map((paragraph) => {
-        const phrase = take.link?.phrase;
-        if (phrase && paragraph.includes(phrase)) {
-          const [before, after] = paragraph.split(phrase);
-          return (
-            <p key={paragraph}>
-              {before}
-              <a href={sitePath(take.link!.href)}>{phrase}</a>
-              {after}
-            </p>
-          );
-        }
-        return <p key={paragraph}>{paragraph}</p>;
-      })}
+      {take.text.split(/\n\n+/).filter(Boolean).map((paragraph) => (
+        <p key={paragraph}>{linkedText(paragraph, links)}</p>
+      ))}
     </div>
   );
-  const image = take.image ? (
+  const image = take.board ? (
+    <aside className="chita-board">
+      <img src={sitePath(take.board.image)} alt={take.board.alt} />
+      <dl>
+        {take.board.stats.map((stat) => (
+          <div key={stat.value}>
+            <dt>{stat.value}</dt>
+            <dd>{stat.label}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="chita-legend"><i />{take.board.legend}</p>
+      <div className="chita-modes">
+        <span>{take.board.modesLabel}</span>
+        <p>{take.board.modes[0]}<i>→</i>{take.board.modes[1]}</p>
+      </div>
+    </aside>
+  ) : take.image ? (
     <figure className="p-take-media">
       {take.image.endsWith(".mp4") ? (
         <video src={sitePath(take.image)} autoPlay muted loop playsInline />
@@ -170,7 +196,7 @@ function TakeBlock({ take }: { take: ProductTake }) {
   ) : null;
 
   return (
-    <section className={`${takeClass(take)}${take.caseStudy ? " p-take-case-study" : ""}${take.link ? " p-take-exhibit" : ""}`}>
+    <section className={`${takeClass(take)}${take.caseStudy ? " p-take-case-study" : ""}${take.board || take.link || take.links ? " p-take-exhibit" : ""}`}>
       {imageFirst ? image : copy}
       {imageFirst ? copy : image}
       {take.caseStudy ? (

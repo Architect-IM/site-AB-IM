@@ -12,6 +12,15 @@ export type ProductTake = {
   caseStudy?: { title: string; paragraphs: string[]; href?: string; hrefLabel?: string };
   quote?: { text: string; name: string; role: string; image: string };
   link?: { phrase: string; href: string };
+  links?: { phrase: string; href: string }[];
+  board?: {
+    image: string;
+    alt: string;
+    stats: { value: string; label: string }[];
+    legend: string;
+    modesLabel: string;
+    modes: [string, string];
+  };
   logo?: string;
   frames?: TakeFrame[];
   sign?: string;
@@ -136,8 +145,21 @@ export const productTakes: Record<string, { takes: ProductTake[]; works: string[
         title: "Готовность к вызовам.",
         text: "Новым или неизвестным материалам и технологиям мы не противимся. Возражаем только тогда, когда практика уже показала, чего они не могут. Норму, протокол испытаний и инструкцию производителя читаем сами, а не только в пересказах коллег. Чего ещё не знаем, не изображаем знакомым: разбираем по первоисточнику и доводим до узла, по которому можно строить. Ответ «мы так не делаем» у нас не принимается.\n\nОдин из последних примеров - Успенский храм в Чите. Там льдистый грунт на площадке храма при оттаивании мог осесть неравномерно. В расчётном разделе предложено оттаять и уплотнить основание до устройства фундамента.\n\nСхема показывает расстановку 87 электродов-нагревателей. Сначала они прогревают грунт вокруг себя, затем пропускают ток через грунт в электродном режиме. Абсолютно новая для нас задача, потребовавшая серьёзной мобилизации экспертизы, в том числе внешней. Однако на выходе - результат, см. страницу в портфолио.",
         image: "/assets/bureau/stage-r/stage-r-chita-thawing.webp",
-        imageAlt: "Схема предпостроечного оттаивания грунта под Успенским храмом в Чите: контур фундамента и электроды-нагреватели.",
-        link: { phrase: "страницу в портфолио", href: "/portfolio/uspenskiy-chita" },
+        links: [
+          { phrase: "Успенский храм в Чите", href: "/portfolio/uspenskiy-chita" },
+          { phrase: "страницу в портфолио", href: "/portfolio/uspenskiy-chita" },
+        ],
+        board: {
+          image: "/assets/bureau/stage-r/stage-r-chita-thawing.webp",
+          alt: "Схема предпостроечного оттаивания грунта: контур фундамента и электроды-нагреватели.",
+          stats: [
+            { value: "87", label: "электродов-нагревателей" },
+            { value: "23 м", label: "средняя толщина оттаиваемого слоя" },
+          ],
+          legend: "Контур фундамента",
+          modesLabel: "Два режима одного оборудования",
+          modes: ["Прогрев грунта", "Ток через грунт"],
+        },
       },
       {
         kind: "left",
