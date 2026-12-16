@@ -12,7 +12,7 @@ export function RoadmapRedirect() {
   }, [router, href]);
   return (
     <main id="content" className="inner-page">
-      <p className="section"><a href={href}>Дорожная карта проекта</a></p>
+      <h1><a href={href}>Дорожная карта проекта</a></h1>
     </main>
   );
 }
