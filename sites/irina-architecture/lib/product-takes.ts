@@ -7,7 +7,10 @@ export type ProductTake = {
   text: string;
   kind: TakeKind;
   image?: string;
+  imageAlt?: string;
   caption?: string;
+  caseStudy?: { title: string; paragraphs: string[]; href?: string; hrefLabel?: string };
+  quote?: { text: string; name: string; role: string; image: string };
   logo?: string;
   frames?: TakeFrame[];
   sign?: string;
@@ -17,7 +20,7 @@ export type ProductTake = {
 
 const works = {
   stageP: ["pokrovskiy-pryanik", "dobrograd", "saburovo", "kabardinka"],
-  stageR: ["dobrograd", "saburovo", "pokrovskiy-pryanik", "lomonosova", "ksk", "novoe"],
+  stageR: ["uspenskiy-chita", "dobrograd", "saburovo", "pokrovskiy-pryanik", "lomonosova", "ksk", "novoe"],
   survey: ["lomonosova", "monastyr", "dobrograd", "saburovo", "pokrovskiy-pryanik"],
   spatial: ["zagoryansky", "novoe", "dobrograd", "kabardinka"],
   feasibility: ["pokrovskiy-pryanik", "altai", "gostec", "hatminki", "dobrograd"],
@@ -131,7 +134,24 @@ export const productTakes: Record<string, { takes: ProductTake[]; works: string[
         kind: "right",
         title: "Готовность к вызовам.",
         text: "Новым материалам и технологиям мы не противимся. Возражаем только тогда, когда практика уже показала, чего они не могут. Норму, протокол испытаний и инструкцию производителя читаем сами, а не только в пересказах коллег. Чего ещё не знаем, не изображаем знакомым: разбираем по первоисточнику и доводим до узла, по которому можно строить. Ответ «мы так не делаем» у нас не принимается.",
-        image: "/assets/portfolio/ksk/01.jpg",
+        image: "/assets/bureau/stage-r/stage-r-chita-thawing.webp",
+        imageAlt: "Схема предпостроечного оттаивания грунта под Успенским храмом в Чите: контур фундамента и электроды-нагреватели.",
+        caption: "Схема по материалам расчётного раздела",
+        caseStudy: {
+          title: "Успенский храм в Чите",
+          paragraphs: [
+            "Льдистый грунт на площадке храма при оттаивании мог осесть неравномерно. В расчётном разделе предложено оттаять и уплотнить основание до устройства фундамента.",
+            "Схема показывает расстановку 87 электродов-нагревателей. Сначала они прогревают грунт вокруг себя, затем пропускают ток через грунт в электродном режиме.",
+          ],
+          href: "/portfolio/uspenskiy-chita",
+          hrefLabel: "Весь расчёт — на странице храма",
+        },
+        quote: {
+          text: "В Чите, на Успенском храме, площадка третьей категории: льдистая мерзлота. Оттаивание уже под зданием дало бы неровную осадку от 10 до 54 сантиметров — так делать нельзя. Мы сняли её заранее. 87 электродов сначала греют грунт вокруг себя, потом пропускают ток через него: слой в среднем 23 метра оттаивает до фундамента. Сваи уплотняют эту толщу и забирают нагрузку ниже. Жёсткий каркас держит остаток. Площадку не обошли стороной.",
+          name: "Андрей Стрельцов",
+          role: "Главный конструктор бюро",
+          image: "/assets/andrey-streltsov.jpg",
+        },
       },
       {
         kind: "left",

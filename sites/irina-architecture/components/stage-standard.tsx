@@ -150,16 +150,34 @@ function TakeBlock({ take }: { take: ProductTake }) {
       {take.image.endsWith(".mp4") ? (
         <video src={sitePath(take.image)} autoPlay muted loop playsInline />
       ) : (
-        <img src={sitePath(take.image)} alt="" />
+        <img src={sitePath(take.image)} alt={take.imageAlt ?? ""} />
       )}
       {take.caption ? <figcaption>{take.caption}</figcaption> : null}
     </figure>
   ) : null;
 
   return (
-    <section className={takeClass(take)}>
+    <section className={`${takeClass(take)}${take.caseStudy ? " p-take-case-study" : ""}`}>
       {imageFirst ? image : copy}
       {imageFirst ? copy : image}
+      {take.caseStudy ? (
+        <div className="p-take-case-note">
+          <h3>{take.caseStudy.title}</h3>
+          {take.caseStudy.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          {take.caseStudy.href ? (
+            <a className="p-take-case-link" href={sitePath(take.caseStudy.href)}>{take.caseStudy.hrefLabel}</a>
+          ) : null}
+        </div>
+      ) : null}
+      {take.quote ? (
+        <figure className="p-take-case-quote">
+          <img src={sitePath(take.quote.image)} alt="" />
+          <figcaption>
+            <blockquote>{take.quote.text}</blockquote>
+            <p>{take.quote.name}<span>{take.quote.role}</span></p>
+          </figcaption>
+        </figure>
+      ) : null}
     </section>
   );
 }
