@@ -142,7 +142,20 @@ function TakeBlock({ take }: { take: ProductTake }) {
   const copy = (
     <div>
       <h2>{take.title}</h2>
-      {take.text ? <p>{take.text}</p> : null}
+      {take.text.split(/\n\n+/).filter(Boolean).map((paragraph) => {
+        const phrase = take.link?.phrase;
+        if (phrase && paragraph.includes(phrase)) {
+          const [before, after] = paragraph.split(phrase);
+          return (
+            <p key={paragraph}>
+              {before}
+              <a href={sitePath(take.link!.href)}>{phrase}</a>
+              {after}
+            </p>
+          );
+        }
+        return <p key={paragraph}>{paragraph}</p>;
+      })}
     </div>
   );
   const image = take.image ? (
@@ -157,7 +170,7 @@ function TakeBlock({ take }: { take: ProductTake }) {
   ) : null;
 
   return (
-    <section className={`${takeClass(take)}${take.caseStudy ? " p-take-case-study" : ""}`}>
+    <section className={`${takeClass(take)}${take.caseStudy ? " p-take-case-study" : ""}${take.link ? " p-take-exhibit" : ""}`}>
       {imageFirst ? image : copy}
       {imageFirst ? copy : image}
       {take.caseStudy ? (

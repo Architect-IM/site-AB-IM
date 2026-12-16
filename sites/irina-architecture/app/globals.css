@@ -1579,6 +1579,10 @@ main:has(.marketing-nav){overflow:visible}
 .p-take p{margin:14px 0 0;max-width:28em;font-size:18px;line-height:1.5}
 .p-take img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;filter:saturate(.72)}
 .p-take-case-study{grid-template-columns:minmax(0,1.04fr) minmax(0,1.16fr) minmax(0,.72fr);gap:28px clamp(24px,3vw,56px);align-items:start}
+.p-take-exhibit{align-items:start;grid-template-columns:minmax(0,36rem) minmax(280px,520px);padding-bottom:clamp(28px,4vw,48px)}
+.p-take-exhibit .p-take-media img{object-fit:contain;filter:none;background:#f6f3ee}
+.p-take-exhibit p{max-width:38em}
+.p-take-exhibit a{text-underline-offset:3px}
 .p-take-case-study .p-take-media img{object-fit:contain;filter:none;background:#f7f4ef}
 .p-take-case-note h3{margin:0;max-width:12em;font-size:clamp(23px,2vw,30px);font-weight:500;letter-spacing:-.035em;line-height:1.15}
 .p-take .p-take-case-note p{font-size:17px}
