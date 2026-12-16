@@ -170,18 +170,20 @@ function TakeBlock({ take }: { take: ProductTake }) {
   const image = take.board ? (
     <aside className="chita-board">
       <img src={sitePath(take.board.image)} alt={take.board.alt} />
-      <dl>
-        {take.board.stats.map((stat) => (
-          <div key={stat.value}>
-            <dt>{stat.value}</dt>
-            <dd>{stat.label}</dd>
-          </div>
-        ))}
-      </dl>
-      <p className="chita-legend"><i />{take.board.legend}</p>
-      <div className="chita-modes">
-        <span>{take.board.modesLabel}</span>
-        <p>{take.board.modes[0]}<i>→</i>{take.board.modes[1]}</p>
+      <div className="chita-notes">
+        <dl>
+          {take.board.stats.map((stat) => (
+            <div key={stat.value}>
+              <dt>{stat.value}</dt>
+              <dd>{stat.label}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="chita-legend"><i />{take.board.legend}</p>
+        <div className="chita-modes">
+          <span>{take.board.modesLabel}</span>
+          <p>{take.board.modes[0]}<i>→</i>{take.board.modes[1]}</p>
+        </div>
       </div>
     </aside>
   ) : take.image ? (
