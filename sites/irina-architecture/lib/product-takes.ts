@@ -22,10 +22,8 @@ const works = {
   spatial: ["zagoryansky", "novoe", "dobrograd", "kabardinka"],
   feasibility: ["pokrovskiy-pryanik", "altai", "gostec", "hatminki", "dobrograd"],
   sketch: ["barmino", "ivan-zaitsev", "agalarov", "novoe"],
-  analysis: ["dobrograd", "pokrovskiy-pryanik", "gostec", "monastyr"],
-  brief: ["dobrograd", "kabardinka", "gostec", "pokrovskiy-pryanik"],
   ago: ["dobrograd", "kabardinka", "gostec", "monastyr", "sokol"],
-  consulting: ["pokrovskiy-pryanik", "dobrograd", "kabardinka", "monastyr"],
+  roadmap: ["dobrograd", "pokrovskiy-pryanik", "gostec", "monastyr", "kabardinka"],
   client: ["pokrovskiy-pryanik", "dobrograd", "saburovo", "kabardinka", "monastyr"],
   cm: ["saburovo", "dobrograd", "ksk", "lomonosova", "pokrovskiy-pryanik"],
   supervision: ["saburovo", "dobrograd", "lomonosova", "ivan-zaitsev", "pokrovskiy-pryanik"],
@@ -264,13 +262,23 @@ export const productTakes: Record<string, { takes: ProductTake[]; works: string[
       },
     ],
   },
-  analysis: {
-    works: works.analysis,
+  roadmap: {
+    works: works.roadmap,
     takes: [
       {
+        kind: "forks",
+        title: "Один следующий шаг.",
+        text: "На входе участок, папка или отказ. Новый объект не рисуем и трёх равных советов не выдаём. Анализ места и ТЗ делаем, только если без них этот шаг не собрать.",
+        steps: [
+          { name: "01  Доработать", line: "Комплект живой. Не хватает листов и ответов городу." },
+          { name: "02  Согласовать", line: "Решение годное. Спорит подача, а не суть." },
+          { name: "03  Не идти", line: "Задача на этом месте не встаёт. Дальше тратить не на что." },
+        ],
+      },
+      {
         kind: "route",
-        title: "Участок ещё не проект.",
-        text: "Четыре точки. Если одна не проходит, маршрут ещё можно собрать. Если не проходят две — задачу меняем здесь, а не на градсовете.",
+        title: "Если места ещё не читали.",
+        text: "Это не отдельный анализ. Четыре точки карты, когда участка или правил ещё не касались. Если две не проходят, задачу меняем здесь, а не на градсовете.",
         steps: [
           { name: "01  Участок", line: "Границы, подъезд, сети, то, что уже стоит." },
           { name: "02  Правила", line: "Зона, высотность, охранные линии, то, что написано для этого места." },
@@ -279,28 +287,10 @@ export const productTakes: Record<string, { takes: ProductTake[]; works: string[
         ],
       },
       {
-        kind: "duo",
-        title: "Ранняя ясность.",
-        text: "Часто анализ начинается не с пустого участка, а с папки, которую уже собрал кто-то другой. Смотрим, что решено до нас: проходят ли эти решения или это ответ на другую задачу. В любом случае ищем ход, который решает задачу и соединяет уже сделанное с нашей экспертизой и видением.",
-        frames: [
-          { src: "/assets/home-consulting-drawings.jpg", wide: true },
-          { src: "/assets/vladimir-concept-aerial.jpg" },
-        ],
-      },
-    ],
-  },
-  brief: {
-    works: works.brief,
-    takes: [
-      {
-        kind: "pairs",
-        title: "Как сказано и как записано.",
-        text: "На встрече любая задача может звучать очень по-разному. Однако в ТЗ она становится пунктом, который можно проверить, но нельзя обойти.",
-        steps: [
-          { name: "Не «похоже на классику», а канон. И симметрия.", note: "Дом в Поздняково", href: "/portfolio/pozdnyakovo", line: "Симметрия с четырёх сторон, золотое сечение. Планировка и отделка этой фигуре не противоречат." },
-          { name: "Вторая очередь как первая, но участок — петля и пять метров перепада.", note: "Доброград, улица Цветочная", href: "/portfolio/dobrograd", line: "Образ первой очереди сохраняем, конструкции сборные. Шаг выступов сажается на петлю, прямой ряд здесь не проходит." },
-          { name: "Цех, по которому можно водить гостей.", note: "Покровский пряник", href: "/portfolio/pokrovskiy-pryanik", line: "Производство и экскурсионный маршрут — один объём. Путь гостя задан, с потоком цеха он не смешивается." },
-        ],
+        kind: "left",
+        title: "Если маршрут надо записать.",
+        text: "ТЗ появляется, когда ход уже есть. Его должны одинаково понять заказчик и любой исполнитель, не только наше бюро. На встрече задача звучит широко. В задании она становится пунктом, который можно проверить и нельзя обойти. Если хватает записки, отдельный документ не пишем.",
+        image: "/assets/consulting-meeting.jpg",
       },
     ],
   },
@@ -330,33 +320,6 @@ export const productTakes: Record<string, { takes: ProductTake[]; works: string[
         title: "Можем довести до решения.",
         text: "Комплект собираем так, чтобы его можно было подать. Если нужно, ведём согласование сами: замечания, правка, повторный выход. Альбом на пороге совета не оставляем.",
         image: "/assets/vladimir-assumption-context.jpg",
-      },
-    ],
-  },
-  consulting: {
-    works: works.consulting,
-    takes: [
-      {
-        kind: "forks",
-        title: "Из одного перекрёстка три выхода.",
-        text: "На входе почти всегда одна и та же папка. Расходятся не советы, а следующий шаг.",
-        steps: [
-          { name: "01  Доработать", line: "Комплект живой. Не хватает листов и ответов городу." },
-          { name: "02  Согласовать", line: "Решение годное. Спорит подача, а не суть." },
-          { name: "03  Не идти", line: "Задача на этом месте не встаёт. Дальше тратить не на что." },
-        ],
-      },
-      {
-        kind: "wide",
-        title: "Чужие чертежи читаем как свои.",
-        text: "Проверяем папку с правовой, градостроительной и инженерной стороны. Не ищем, кому сделать замечание. Ищем, что из этого ещё можно донести до города.",
-        image: "/assets/consulting-meeting.jpg",
-      },
-      {
-        kind: "left",
-        title: "Следующий шаг, не новый проект.",
-        text: "В записке одна рекомендация, не три равных. Если путей несколько, называем, какой берём и почему остальные дороже.",
-        image: "/assets/lab.jpg",
       },
     ],
   },

@@ -10,10 +10,8 @@ const worksFor: Record<string, string> = {
   spatial: "Объёмно-планировочные решения",
   feasibility: "ТЭО",
   sketch: "Эскизная концепция",
-  analysis: "Предпроектный анализ",
-  brief: "Разработка ТЗ",
   ago: "АГО",
-  consulting: "Консалтинг",
+  roadmap: "Дорожная карта",
   client: "Технический заказчик",
   cm: "Управление строительством",
   supervision: "Авторский надзор",
@@ -206,7 +204,7 @@ export function StageStandard({ product }: { product: BureauProduct }) {
       }
     });
     nodes.push({ key: "quiet-next", label: "Формат и следующий шаг", text: product.next });
-  } else if (product.slug === "feasibility" || product.slug === "sketch" || product.slug === "analysis" || product.slug === "brief" || product.slug === "ago" || product.slug === "consulting") {
+  } else if (product.slug === "feasibility" || product.slug === "sketch" || product.slug === "roadmap" || product.slug === "ago") {
     const quiets = [
       { label: "Для кого и когда", text: product.who },
       { label: "Что в результате?", text: product.gets },
@@ -249,10 +247,10 @@ export function StageStandard({ product }: { product: BureauProduct }) {
     }
   }
 
-  const visible = (product.slug === "brief" ? nodes.filter((node) => node.label !== "Что в результате?") : nodes)
+  const visible = nodes
     .filter((node) => !(product.slug === "client" && node.label === "Формат и следующий шаг"))
     .filter((node) => !(product.slug === "cm" && (node.label === "Как работаем" || node.label === "Формат и следующий шаг")));
-  if (product.slug === "brief" || product.slug === "client") {
+  if (product.slug === "client") {
     const whoAt = visible.findIndex((node) => node.label === "Для кого и когда");
     if (whoAt > 0) visible.unshift(visible.splice(whoAt, 1)[0]);
   }

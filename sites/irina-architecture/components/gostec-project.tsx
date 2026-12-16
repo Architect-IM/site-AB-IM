@@ -11,7 +11,7 @@ const horses = sitePath("/assets/home-hospitality-gostec.jpg");
 
 const products = [
   ["Мастер-план живого туристического объекта", "Архитектор", "/napravleniya/hospitality/tourism"],
-  ["АГО — комплект под градсовет", "Бюро", "/bureau/uslugi/ago"],
+  ["АГО для согласований", "Бюро", "/bureau/uslugi/ago"],
 ] as const;
 
 export function GostecProject({ project, next }: { project: Project; next: Project }) {
