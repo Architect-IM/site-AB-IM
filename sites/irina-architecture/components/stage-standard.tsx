@@ -170,6 +170,13 @@ function TakeBlock({ take }: { take: ProductTake }) {
   const image = take.board ? (
     <aside className="chita-board">
       <img src={sitePath(take.board.image)} alt={take.board.alt} />
+      <div className="chita-key">
+        <p className="chita-legend"><i />{take.board.legend}</p>
+        <div className="chita-modes">
+          <span>{take.board.modesLabel}</span>
+          <p>{take.board.modes[0]}<i>→</i>{take.board.modes[1]}</p>
+        </div>
+      </div>
       <div className="chita-notes">
         <dl>
           {take.board.stats.map((stat) => (
@@ -179,17 +186,16 @@ function TakeBlock({ take }: { take: ProductTake }) {
             </div>
           ))}
         </dl>
-        <p className="chita-legend"><i />{take.board.legend}</p>
-        <div className="chita-modes">
-          <span>{take.board.modesLabel}</span>
-          <p>{take.board.modes[0]}<i>→</i>{take.board.modes[1]}</p>
-        </div>
       </div>
     </aside>
   ) : take.image ? (
     <figure className="p-take-media">
       {take.image.endsWith(".mp4") ? (
         <video src={sitePath(take.image)} autoPlay muted loop playsInline />
+      ) : take.imagePresentation ? (
+        <div className={`p-take-calculation${take.imagePresentation === "calculation-full" ? " p-take-calculation--full" : ""}`}>
+          <img src={sitePath(take.image)} alt={take.imageAlt ?? ""} />
+        </div>
       ) : (
         <img src={sitePath(take.image)} alt={take.imageAlt ?? ""} />
       )}

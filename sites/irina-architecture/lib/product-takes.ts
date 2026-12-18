@@ -8,6 +8,7 @@ export type ProductTake = {
   kind: TakeKind;
   image?: string;
   imageAlt?: string;
+  imagePresentation?: "calculation" | "calculation-full";
   caption?: string;
   caseStudy?: { title: string; paragraphs: string[]; href?: string; hrefLabel?: string };
   quote?: { text: string; name: string; role: string; image: string };
@@ -102,7 +103,10 @@ export const productTakes: Record<string, { takes: ProductTake[]; works: string[
         kind: "right",
         title: "Расчётное обоснование решений.",
         text: "Каждое сечение и узел приняты расчётом. Нормы уже держат свой запас — сверх него не перезакладываем: лишняя прочность не делает объект надёжнее, она делает его тяжелее и дороже. Спецификация полная, на площадке ставят то, что посчитано.",
-        image: "/assets/house.jpg",
+        image: "/assets/bureau/stage-r/central-vaults.gif",
+        imageAlt: "Анимация расчётной модели центральных сводов",
+        imagePresentation: "calculation",
+        caption: "Центральные своды · расчётная модель",
       },
       {
         kind: "reel",
