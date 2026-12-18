@@ -154,7 +154,7 @@ export const productTakes: Record<string, { takes: ProductTake[]; works: string[
           { phrase: "страницу в портфолио", href: "/portfolio/uspenskiy-chita" },
         ],
         board: {
-          image: "/assets/bureau/stage-r/stage-r-chita-diagram.webp",
+          image: "/assets/bureau/stage-r/stage-r-chita-labeled.webp",
           alt: "Схема предпостроечного оттаивания грунта: контур фундамента и электроды-нагреватели.",
           stats: [
             { value: "87", label: "электродов-нагревателей" },
