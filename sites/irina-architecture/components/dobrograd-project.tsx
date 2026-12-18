@@ -9,7 +9,7 @@ type Part = "houses" | "restaurant";
 const photo = (name: string) => sitePath(`/assets/portfolio/dobrograd/${name}.jpg`);
 
 const houseProducts = [
-  ["АГО — комплект под градсовет", "Бюро", "/bureau/uslugi/ago"],
+  ["АГО для согласований", "Бюро", "/bureau/uslugi/ago"],
   ["Проектная документация — стадия П", "Бюро", "/bureau/uslugi/stage-p"],
   ["Рабочая документация — стадия Р", "Бюро", "/bureau/uslugi/stage-r"],
   ["Сопровождение строительства", "Бюро", "/bureau/uslugi/supervision"],

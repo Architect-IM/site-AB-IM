@@ -127,7 +127,7 @@ export function FinanceExample() {
   return (
     <section className="finance-example" aria-label="Сводная панель глемпинга">
       <details className="finance-fold">
-        <summary><span className="when-closed">Открыть</span><span className="when-open">Закрыть</span></summary>
+        <summary><span className="when-closed">Демо</span><span className="when-open">Закрыть</span></summary>
         <p className="finance-kicker">Сводная панель (за каждой цифрой стоит отдельный расчёт)</p>
         <h2>Глемпинг на 20 домов</h2>
       <p className="finance-place">Средняя полоса · круглый год</p>
