@@ -151,17 +151,27 @@ function TakeBlock({ take }: { take: ProductTake }) {
     <figure className="p-take-media">
       {take.image.endsWith(".mp4") ? (
         <video src={sitePath(take.image)} autoPlay muted loop playsInline />
+      ) : take.imagePresentation ? (
+        <div className={`p-take-calculation${take.imagePresentation === "calculation-full" ? " p-take-calculation--full" : ""}`}>
+          <img src={sitePath(take.image)} alt={take.imageAlt ?? ""} />
+        </div>
       ) : (
-        <img src={sitePath(take.image)} alt="" />
+        <img src={sitePath(take.image)} alt={take.imageAlt ?? ""} />
       )}
       {take.caption ? <figcaption>{take.caption}</figcaption> : null}
     </figure>
   ) : null;
 
   return (
-    <section className={takeClass(take)}>
+    <section className={`${takeClass(take)}${take.caseStudy ? " p-take-case-study" : ""}`}>
       {imageFirst ? image : copy}
       {imageFirst ? copy : image}
+      {take.caseStudy ? (
+        <div className="p-take-case-note">
+          <h3>{take.caseStudy.title}</h3>
+          {take.caseStudy.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+        </div>
+      ) : null}
     </section>
   );
 }

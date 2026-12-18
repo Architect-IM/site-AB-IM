@@ -7,7 +7,10 @@ export type ProductTake = {
   text: string;
   kind: TakeKind;
   image?: string;
+  imageAlt?: string;
+  imagePresentation?: "calculation" | "calculation-full";
   caption?: string;
+  caseStudy?: { title: string; paragraphs: string[] };
   logo?: string;
   frames?: TakeFrame[];
   sign?: string;
@@ -91,7 +94,10 @@ export const productTakes: Record<string, { takes: ProductTake[]; works: string[
         kind: "right",
         title: "Расчётное обоснование решений.",
         text: "Каждое сечение и узел приняты расчётом. Нормы уже держат свой запас — сверх него не перезакладываем: лишняя прочность не делает объект надёжнее, она делает его тяжелее и дороже. Спецификация полная, на площадке ставят то, что посчитано.",
-        image: "/assets/house.jpg",
+        image: "/assets/bureau/stage-r/central-vaults.gif",
+        imageAlt: "Анимация расчётной модели центральных сводов",
+        imagePresentation: "calculation",
+        caption: "Центральные своды · расчётная модель",
       },
       {
         kind: "reel",
@@ -133,7 +139,16 @@ export const productTakes: Record<string, { takes: ProductTake[]; works: string[
         kind: "right",
         title: "Готовность к вызовам.",
         text: "Новым материалам и технологиям мы не противимся. Возражаем только тогда, когда практика уже показала, чего они не могут. Норму, протокол испытаний и инструкцию производителя читаем сами, а не только в пересказах коллег. Чего ещё не знаем, не изображаем знакомым: разбираем по первоисточнику и доводим до узла, по которому можно строить. Ответ «мы так не делаем» у нас не принимается.",
-        image: "/assets/portfolio/ksk/01.jpg",
+        image: "/assets/bureau/stage-r/stage-r-chita-thawing.webp",
+        imageAlt: "Контур фундамента Успенского храма в Чите и расстановка 87 электродов-нагревателей. Расчётная средняя толщина оттаиваемого слоя составляет 23 метра.",
+        caption: "Схема по материалам расчётного раздела",
+        caseStudy: {
+          title: "Успенский храм в Чите",
+          paragraphs: [
+            "Льдистый грунт на площадке храма при оттаивании мог осесть неравномерно. В расчётном разделе предложено оттаять и уплотнить основание до устройства фундамента.",
+            "Схема показывает расстановку 87 электродов-нагревателей. Сначала они прогревают грунт вокруг себя, затем пропускают ток через грунт в электродном режиме.",
+          ],
+        },
       },
       {
         kind: "left",
