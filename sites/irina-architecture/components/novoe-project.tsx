@@ -3,6 +3,7 @@ import type { projects } from "@/lib/projects";
 import { ProjectTalk } from "@/components/project-talk";
 import { NextProject } from "@/components/next-project";
 import { NovoeDrawing } from "@/components/novoe-drawing";
+import { NovoeEcology } from "@/components/novoe-ecology";
 
 type Project = (typeof projects)[number];
 
@@ -72,6 +73,8 @@ export function NovoeProject({ project, next }: { project: Project; next: Projec
           <p>Только сухой строганый брус, без клея, без ОСП и фанеры. Состав стены задали по финским каркасным требованиям: от него считают цену, а не от обобщённого предложения.</p>
         </article>
       </section>
+
+      <NovoeEcology />
 
       <section className="pp-two">
         <div>
