@@ -1611,6 +1611,7 @@ main:has(.marketing-nav){overflow:visible}
   .p-take-case-study .p-take-media{width:min(100%,680px)}
 }
 @media(max-width:700px){.p-take-case-quote{grid-template-columns:72px minmax(0,1fr)}}
+.p-take img[src$=".gif"]{object-fit:contain;filter:none}
 .p-take video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#fff}
 .p-take-calculation{position:relative;aspect-ratio:4/3;overflow:hidden;isolation:isolate;background:var(--paper)}
 .p-take .p-take-calculation img{position:absolute;top:-7.5%;left:-7.6923077%;width:115.3846154%;height:auto;max-width:none;max-height:none;aspect-ratio:4/3;clip-path:inset(0 0 17% 0);filter:saturate(.16) hue-rotate(10deg) brightness(.98) contrast(1.1);mix-blend-mode:multiply}
