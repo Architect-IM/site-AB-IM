@@ -32,6 +32,7 @@ const worksFor: Record<string, string> = {
   ago: "АГО",
   roadmap: "Дорожная карта",
   client: "Технический заказчик",
+  "general-designer": "Генеральный проектировщик",
   cm: "Управление строительством",
   supervision: "Авторский надзор",
 };
@@ -313,9 +314,10 @@ export function StageStandard({ product }: { product: BureauProduct }) {
 
   const visible = nodes
     .filter((node) => !(product.slug === "client" && node.label === "Формат и следующий шаг"))
+    .filter((node) => !(product.slug === "general-designer" && node.label === "Формат и следующий шаг"))
     .filter((node) => !(product.slug === "roadmap" && node.label === "Формат и следующий шаг"))
     .filter((node) => !(product.slug === "cm" && (node.label === "Как работаем" || node.label === "Формат и следующий шаг")));
-  if (product.slug === "client") {
+  if (product.slug === "client" || product.slug === "general-designer") {
     const whoAt = visible.findIndex((node) => node.label === "Для кого и когда");
     if (whoAt > 0) visible.unshift(visible.splice(whoAt, 1)[0]);
   }
