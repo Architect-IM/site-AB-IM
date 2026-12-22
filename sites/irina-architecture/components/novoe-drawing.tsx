@@ -23,7 +23,7 @@ export function NovoeDrawing() {
         <blockquote className={styles.quote}>
           Разрез взят по главной оси: через крыльцо, лестницу и фронтон. Треугольник на фасаде — не накладка. Это торец кровли, и в нём настоящее окно. Оба этажа здесь по 3,5 метра: мансарда не подменяет второй этаж, а стоит над ним. Стропила деревянные и опираются на обрез стены, поэтому карниз остаётся таким, каким он нарисован снаружи, и не толстеет ради конструкции.
         </blockquote>
-        <p className={styles.sign}>Ирина Михейкина<span>главный конструктор</span></p>
+        <p className={styles.sign}>Андрей Стрельцов<span>главный конструктор</span></p>
       </div>
       <figure className={styles.frame}>
         <img src={sitePath(`/assets/portfolio/novoe/${frame.file}.jpg`)} alt={frame.alt} />
