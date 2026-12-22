@@ -1,6 +1,6 @@
 .sheet {
   padding: clamp(20px, 2vw, 42px) var(--side) 0;
-  background: #fff;
+  background: var(--paper);
 }
 
 .plate {
@@ -16,6 +16,7 @@
 .plate svg {
   display: block;
   width: 100%;
+  mix-blend-mode: darken;
 }
 .guides path {
   stroke: #5c5c58;

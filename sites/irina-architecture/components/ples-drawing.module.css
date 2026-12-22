@@ -59,7 +59,7 @@
   margin: 0;
   padding: 0;
   border: 0;
-  background: white;
+  background: var(--paper);
   color: var(--ink);
   overflow: hidden;
 }
@@ -85,6 +85,7 @@
 .viewport {
   display: flex;
   flex: 1;
+  background: inherit;
   container-type: size;
   overflow: auto;
   overscroll-behavior: contain;
@@ -93,6 +94,7 @@
 
 .viewport img {
   --fit: min(100%, calc(100cqh * 2000 / 1414));
+  mix-blend-mode: darken;
   flex: none;
   width: var(--fit);
   height: auto;
