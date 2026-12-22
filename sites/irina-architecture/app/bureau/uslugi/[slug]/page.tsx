@@ -71,6 +71,7 @@ function MarketingObject() {
         name="Михаил Лункин"
         role="маркетолог бюро"
         image="/assets/finance-voice.jpg"
+        still
       />
 
       <MarketingStage

@@ -1485,7 +1485,7 @@ main:has(.marketing-nav){overflow:visible}
 .marketing-screen{position:relative;display:flex;flex-direction:column;min-height:100svh;height:auto;overflow:visible}
 .marketing-screen .marketing-intro{flex:none}
 .marketing-screen .product-talk{flex:1 0 auto;min-height:0;align-items:center;padding:8px var(--side) 28px}
-.marketing-screen .product-talk .lead-video{width:min(100%,32vh)}
+.marketing-screen .product-talk .lead-video{width:min(100%,38vh);max-width:420px}
 .marketing-screen .product-talk .lead-video img{width:100%;height:auto}
 .marketing-screen .service-lead-sign{margin-top:16px;line-height:1.5}
 .marketing-screen .service-lead-sign span{display:block;margin-top:4px;line-height:1.45}
