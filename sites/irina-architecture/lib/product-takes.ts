@@ -69,7 +69,7 @@ export const productTakes: Record<string, { takes: ProductTake[]; works: string[
         title: "Глубокое чтение контекста.",
         text: "Учитываем архитектурный код места и культурный код заказчика, сообщества и территории, экономику (если проект коммерческий), а также все культурные, технические и технологические тенденции.",
         frames: [
-          { src: "/assets/territory.jpg", wide: true },
+          { src: "/assets/portfolio/gostec/territory-entrance.jpg", wide: true },
           { src: "/assets/portfolio/dobrograd/street.jpg" },
           { src: "/assets/vladimir-assumption-context.jpg", narrow: true },
           { src: "/assets/portfolio/ples/01.jpg" },
@@ -374,7 +374,7 @@ export const productTakes: Record<string, { takes: ProductTake[]; works: string[
           { src: "/assets/vladimir-ago-temple.jpg" },
           { src: "/assets/chapel.jpg", narrow: true },
           { src: "/assets/portfolio/monastyr/01.jpg" },
-          { src: "/assets/territory.jpg", wide: true },
+          { src: "/assets/portfolio/gostec/territory-entrance.jpg", wide: true },
         ],
       },
       {
@@ -418,7 +418,7 @@ export const productTakes: Record<string, { takes: ProductTake[]; works: string[
         text: "Готовим задание на проектирование и график работ. Инженерные изыскания — геологические, геодезические, экологические и другие — организуем сами.",
         frames: [
           { src: "/assets/home-consulting-drawings.jpg", wide: true },
-          { src: "/assets/territory.jpg" },
+          { src: "/assets/portfolio/ples/01.jpg" },
           { src: "/assets/vladimir-assumption-context.jpg", narrow: true },
           { src: "/assets/portfolio/dobrograd/panels.jpg" },
           { src: "/assets/chapel.jpg", wide: true },
