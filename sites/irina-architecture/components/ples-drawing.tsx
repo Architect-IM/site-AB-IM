@@ -1,11 +1,10 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { type ReactNode, useLayoutEffect, useRef, useState } from "react";
 import { Maximize2, X, ZoomIn, ZoomOut } from "lucide-react";
-import { sitePath } from "@/lib/site-path";
 import styles from "./ples-drawing.module.css";
 
-export function PlesDrawing() {
+export function PlesDrawing({ src, children }: { src: string; children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const drag = useRef({ x: 0, y: 0 });
@@ -24,9 +23,12 @@ export function PlesDrawing() {
 
   return (
     <>
-      <button type="button" className={styles.open} aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
-        <Maximize2 size={18} strokeWidth={1.5} aria-hidden="true" />
-        <span>Чертёж<span className={styles.long}> с подписями</span></span>
+      <button type="button" className={styles.open} aria-haspopup="dialog" aria-label="Открыть полный чертёж с подписями" onClick={() => dialog.current?.showModal()}>
+        {children}
+        <span className={styles.caption}>
+          <span>Аксонометрия плана</span>
+          <span className={styles.expand}>Полный чертёж <Maximize2 size={16} strokeWidth={1.4} aria-hidden="true" /></span>
+        </span>
       </button>
       <dialog
         ref={dialog}
@@ -64,7 +66,7 @@ export function PlesDrawing() {
           }}
         >
           <img
-            src={sitePath("/assets/portfolio/ples/plan.jpg")}
+            src={src}
             alt="Слева четыре спальни с санузлами и переговорная. Из холла можно пройти в гостиную и столовую с террасой. Справа кухня и помещения персонала."
             width={2000}
             height={1414}

@@ -1,135 +1,57 @@
-"use client";
-
-import { useState } from "react";
-import { RotateCcw } from "lucide-react";
 import { sitePath } from "@/lib/site-path";
 import { PlesDrawing } from "./ples-drawing";
 import styles from "./ples-plan.module.css";
 
-// Контуры и маршруты заданы в плоскости этажа, выноски — на листе аксонометрии.
-const projection = "matrix(1 -.397 .615 .648 130 184)";
-const rooms = [
-  {
-    name: "Переговорная",
-    text: "С крыльца со стороны усадьбы можно пройти на встречу в обход гостевых комнат.",
-    color: "#996017",
-    area: "M0 0H36V-45H42V-93H124V-45H132V0H179V185H0Z",
-    route: "M84 -111V17H135V83",
-    marker: [480, 65], leader: "M480 65H400L315 156",
-  },
-  {
-    name: "Четыре спальни",
-    text: "Из холла гости попадают в тихое крыло. У каждой спальни свой санузел.",
-    color: "#3f7357",
-    area: "M-92 185H256V495H111V620V748H-74V727H-118L-192 767V685L-118 642H-74V620H39V495H-92Z",
-    route: "M-211 782L-118 683H79V220M-1 220H164M-1 459H164",
-    marker: [125, 622], leader: "M125 622H190L332 470",
-  },
-  {
-    name: "Гостиная и столовая",
-    text: "К камину и общему столу ведут два пути — из холла и со двора через террасу.",
-    color: "#ae4a2f",
-    area: "M111 620H440V776H385V858H311L285 949H203L229 858H162V776H111Z",
-    route: "M237 967L270 858V755H312V699",
-    marker: [1240, 661], leader: "M1240 661H1155L961 485",
-  },
-  {
-    name: "Служебное крыло",
-    text: "У персонала свой вход. Из кухни блюда подают прямо в столовую, минуя гостиную.",
-    color: "#416781",
-    area: "M440 493H485V445H492V397H574V445H582V493H699V590H755V597H803V679H755V687H699V748H440Z",
-    route: "M824 646H551V686H428",
-    marker: [1236, 111], leader: "M1236 111H1166L1006 312",
-  },
-] as const;
+// Координаты выносок на исходном листе 2000 × 1414.
+// Для обзорного вида оставляем четыре основные подписи, остальные — на полном листе.
+const upper = [[562, 685], [661, 657], [776, 610], [802, 576], [848, 688], [880, 655], [1339, 646], [1497, 609], [1529, 677]];
+const lower = [[736, 735], [838, 854], [884, 943], [920, 835], [978, 795], [1189, 939], [1145, 857], [1436, 733]];
 
 export function PlesPlan() {
-  const [active, setActive] = useState<number | null>(null);
-  const [hover, setHover] = useState<number | null>(null);
-  const selected = active === null ? null : rooms[active];
-  const toggle = (index: number) => setActive(active === index ? null : index);
+  const plan = sitePath("/assets/portfolio/ples/plan.jpg");
 
   return (
-    <section id="plan" className={styles.plan} aria-labelledby="plan-title">
-      <div className={styles.heading}>
-        <p className="pp-kicker">Планировка дома</p>
-        <h2 id="plan-title">У каждого свой вход</h2>
-        <PlesDrawing />
-      </div>
-
-      <div className={styles.spread}>
-        <div className={styles.figure}>
-          <div className={styles.drawing}>
-            <img
-              src={sitePath("/assets/portfolio/ples/layout.svg")}
-              width="1400" height="840"
-              alt="План дома в Плёсе. Слева переговорная и спальни, в центре холл и гостиная с террасой, справа служебные помещения."
-            />
-            <svg viewBox="0 0 1400 840" aria-hidden="true">
-              {selected && (
-                <g key={active} transform={projection} color={selected.color} pointerEvents="none">
-                  <path d={`M-1400 -1400H2000V2000H-1400Z ${selected.area}`} fillRule="evenodd" className={styles.veil} />
-                  <path d={selected.route} className={styles.halo} />
-                  <path d={selected.route} className={styles.route} />
-                </g>
-              )}
-              {rooms.map((room, i) => (
-                <g
-                  key={room.name}
-                  color={room.color}
-                  className={styles.zone}
-                  data-dim={selected !== null && active !== i}
-                  data-hot={hover === i || active === i}
-                  onClick={() => toggle(i)}
-                  onMouseEnter={() => setHover(i)}
-                  onMouseLeave={() => setHover(null)}
-                >
-                  <path transform={projection} d={room.area} fill="transparent" />
-                  <path d={room.leader} className={styles.leader} />
-                  <circle cx={room.marker[0]} cy={room.marker[1]} r="60" fill="transparent" />
-                </g>
-              ))}
-            </svg>
-            {rooms.map((room, i) => (
-              <span
-                key={room.name}
-                className={styles.pin}
-                data-hot={hover === i || active === i}
-                data-dim={selected !== null && active !== i}
-                style={{ backgroundColor: room.color, left: `${room.marker[0] / 14}%`, top: `${room.marker[1] / 8.4}%` }}
-                aria-hidden="true"
-              >0{i + 1}</span>
-            ))}
-          </div>
-          <div className={styles.caption}>
-            {selected ? (
-              <button type="button" onClick={() => setActive(null)}>
-                <RotateCcw size={16} strokeWidth={1.5} aria-hidden="true" />Весь дом
-              </button>
-            ) : (
-              <span>Выберите зону, чтобы увидеть путь от входа</span>
-            )}
-          </div>
-        </div>
-        <div className={styles.key} role="group" aria-label="Пути от входов в дом">
-          {rooms.map((room, i) => (
-            <button
-              key={room.name}
-              type="button"
-              aria-pressed={i === active}
-              data-hot={hover === i || active === i}
-              style={{ color: room.color }}
-              onClick={() => toggle(i)}
-              onMouseEnter={() => setHover(i)}
-              onMouseLeave={() => setHover(null)}
-            >
-              <span className={styles.index} aria-hidden="true"><span>0{i + 1}</span></span>
-              <span className={styles.name}>{room.name}</span>
-              <span className={styles.text}>{room.text}</span>
-            </button>
-          ))}
-        </div>
-      </div>
+    <section id="plan" className={styles.sheet} aria-label="План приёмного дома в Плёсе">
+      <PlesDrawing src={plan}>
+        <span className={styles.plate}>
+          <svg viewBox="300 266 1440 872" aria-hidden="true">
+            <defs>
+              <image id="ples-sheet" href={plan} width="2000" height="1414" />
+              <clipPath id="ples-house">
+                <path d="M350 484L431 439 510 406 553 406 553 391 583 391 607 418 653 403 762 522 844 490 1046 694 1050 718 1121 707 1103 642 1188 610 1164 587 1248 553 1336 534 1336 520 1359 520 1380 550 1471 514 1530 576 1575 555 1678 622 1670 709 1402 819 1402 938 1205 1020 1155 1020 1023 994 851 1047 774 1061 656 1037 627 946 664 891 570 878 360 669 469 625Z"/>
+              </clipPath>
+              <clipPath id="ples-stems">
+                {upper.map(([x, y]) => <rect key={x} x={x - 2} width="4" height={y} />)}
+                {lower.map(([x, y]) => <rect key={x} x={x - 2} y={y} width="4" height="600" />)}
+                <rect x="656" y="881" width="4" height="180" />
+                <rect x="1325" y="964" width="4" height="75" />
+              </clipPath>
+              <clipPath id="ples-upper-dots">
+                {upper.map(([x, y]) => <circle key={x} cx={x} cy={y} r="5" />)}
+              </clipPath>
+              <clipPath id="ples-lower-dots">
+                {lower.map(([x, y]) => <circle key={x} cx={x} cy={y} r="5" />)}
+              </clipPath>
+            </defs>
+            <g clipPath="url(#ples-house)">
+              <use href="#ples-sheet" />
+              {/* Вместо лишних выносок показываем узкие полосы с соседнего
+                  участка листа. При открытии используется исходный JPG. */}
+              <g clipPath="url(#ples-stems)"><use href="#ples-sheet" x="3.6" /></g>
+              <g clipPath="url(#ples-upper-dots)"><use href="#ples-sheet" x="-9" y="-4" /></g>
+              <g clipPath="url(#ples-lower-dots)"><use href="#ples-sheet" x="9" y="4" /></g>
+            </g>
+            <g className={styles.guides}>
+              <path className={styles.wide} d="M595 421V346H334M1438 532V346H1700M658 881V1093H334M1327 964V1093H1700"/>
+              <path className={styles.small} d="M595 421V284M1438 532V284M658 881V1120M1327 964V1120"/>
+            </g>
+          </svg>
+          <span className={styles.office}>Переговорная</span>
+          <span className={styles.bedrooms}>Гостевые комнаты</span>
+          <span className={styles.living}>Гостиная-столовая</span>
+          <span className={styles.service}>Служебное крыло</span>
+        </span>
+      </PlesDrawing>
     </section>
   );
 }

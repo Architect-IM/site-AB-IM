@@ -1,4 +1,31 @@
-.open,
+.open {
+  display: block;
+  background: none;
+  border: 0;
+  padding: 0;
+  width: 100%;
+  text-align: left;
+  cursor: zoom-in;
+}
+
+.caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: clamp(64px, 5.4vw, 92px);
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.caption > :first-child {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.expand,
 .toolbar button {
   display: inline-flex;
   align-items: center;
@@ -13,7 +40,7 @@
   white-space: nowrap;
 }
 
-.open:hover,
+.open:hover .expand,
 .toolbar button:hover {
   color: var(--muted);
 }
@@ -82,6 +109,7 @@
 .viewport .enlarged:active { cursor: grabbing; }
 
 @media (max-width: 600px) {
-  .long { display: none; }
+  .caption > :first-child { font-size: 10px; letter-spacing: .04em; }
+  .expand { font-size: 12px; gap: 6px; }
   .toolbar { padding-inline: 16px; font-size: 14px; }
 }
