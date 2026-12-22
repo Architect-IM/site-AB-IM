@@ -108,13 +108,26 @@ function TakeBlock({ take }: { take: ProductTake }) {
     );
   }
 
+  if (take.columns?.length) {
+    return (
+      <section className="p-take p-take-columns" aria-label={take.title}>
+        <h2>{take.title}</h2>
+        <div>
+          {take.columns.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        </div>
+      </section>
+    );
+  }
+
   if (take.kind === "reel") {
     return (
-      <section className="p-reel" aria-label={take.title}>
-        <div className="p-reel-copy">
-          <h2>{take.title}</h2>
-          {take.text ? <p>{take.text}</p> : null}
-        </div>
+      <section className={`p-reel${take.title || take.text ? "" : " p-reel-bare"}`} aria-label={take.title || "Кадры"}>
+        {take.title || take.text ? (
+          <div className="p-reel-copy">
+            {take.title ? <h2>{take.title}</h2> : null}
+            {take.text ? <p>{take.text}</p> : null}
+          </div>
+        ) : null}
         <div className="p-reel-track">
           {take.frames?.map((frame) => (
             <img
@@ -320,6 +333,18 @@ export function StageStandard({ product }: { product: BureauProduct }) {
   if (product.slug === "client" || product.slug === "general-designer") {
     const whoAt = visible.findIndex((node) => node.label === "Для кого и когда");
     if (whoAt > 0) visible.unshift(visible.splice(whoAt, 1)[0]);
+  }
+  if (product.slug === "client") {
+    const pick = (match: (node: (typeof visible)[number]) => boolean) => visible.find(match);
+    const lead = [
+      pick((node) => node.label === "Для кого и когда"),
+      pick((node) => node.take?.title === "Весь комплект на месте."),
+      pick((node) => node.take?.kind === "reel"),
+      pick((node) => node.label === "Что в результате?"),
+      pick((node) => node.take?.kind === "sheets"),
+    ].filter((node) => node !== undefined);
+    const rest = visible.filter((node) => !lead.includes(node));
+    visible.splice(0, visible.length, ...lead, ...rest);
   }
   const shown = story.works
     .map((slug) => projects.find((item) => item.slug === slug))
