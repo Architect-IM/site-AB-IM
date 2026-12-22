@@ -10,6 +10,7 @@ export type ProductTake = {
   imageAlt?: string;
   imagePresentation?: "calculation" | "calculation-full";
   caption?: string;
+  legend?: { tone: "high" | "low" | "void" | "shift"; label: string }[];
   caseStudy?: { title: string; paragraphs: string[]; href?: string; hrefLabel?: string };
   quote?: { text: string; name: string; role: string; image: string };
   link?: { phrase: string; href: string };
@@ -108,7 +109,13 @@ export const productTakes: Record<string, { takes: ProductTake[]; works: string[
         image: "/assets/bureau/stage-r/central-vaults.gif",
         imageAlt: "Анимация расчётной модели центральных сводов",
         imagePresentation: "calculation",
-        caption: "Центральные своды · расчётная модель",
+        caption: "Центральные своды · расчётная модель (SCAD Office)",
+        legend: [
+          { tone: "low", label: "Светлее — усилие ниже" },
+          { tone: "high", label: "Темнее — усилие выше" },
+          { tone: "void", label: "Белое поле — проём" },
+          { tone: "shift", label: "Смена оттенка — другое сочетание нагрузок" },
+        ],
       },
       {
         kind: "reel",

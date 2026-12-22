@@ -212,7 +212,18 @@ function TakeBlock({ take }: { take: ProductTake }) {
       ) : (
         <img src={sitePath(take.image)} alt={take.imageAlt ?? ""} />
       )}
-      {take.caption ? <figcaption>{take.caption}</figcaption> : null}
+      {take.caption || take.legend ? (
+        <figcaption className={take.legend ? "calc-key" : undefined}>
+          {take.caption ? <strong>{take.caption}</strong> : null}
+          {take.legend ? (
+            <ul>
+              {take.legend.map((item) => (
+                <li key={item.label}><i className={`is-${item.tone}`} /><span>{item.label}</span></li>
+              ))}
+            </ul>
+          ) : null}
+        </figcaption>
+      ) : null}
     </figure>
   ) : null;
 
