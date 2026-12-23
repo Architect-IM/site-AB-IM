@@ -2,7 +2,6 @@ import { sitePath } from "@/lib/site-path";
 import type { projects } from "@/lib/projects";
 import { ProjectTalk } from "@/components/project-talk";
 import { NextProject } from "@/components/next-project";
-import { NovoeDrawing } from "@/components/novoe-drawing";
 import { NovoeEcology } from "@/components/novoe-ecology";
 
 type Project = (typeof projects)[number];
@@ -98,8 +97,6 @@ export function NovoeProject({ project, next }: { project: Project; next: Projec
           ))}
         </div>
       </section>
-
-      <NovoeDrawing />
 
       <NextProject next={next} />
     </main>
