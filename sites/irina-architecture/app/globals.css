@@ -1746,17 +1746,17 @@ main:has(.marketing-nav){overflow:visible}
 .p-cases-nav button:hover,.p-cases-nav button:focus-visible{border-color:#fbfbf9}
 .p-cases-nav svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4}
 .p-cases-stage{display:grid;grid-template-columns:minmax(240px,340px) minmax(0,1fr);gap:28px clamp(40px,6vw,88px);margin-top:36px}
-.p-cases-year{margin:0;font-size:clamp(72px,8vw,112px);font-weight:500;letter-spacing:-.06em;line-height:.85}
-.p-cases-side h2{margin:18px 0 0;max-width:12em;font-size:clamp(26px,2.2vw,34px);font-weight:500;letter-spacing:-.03em;line-height:1.12}
-.p-cases-place{margin:12px 0 0;max-width:22em;font-size:15px;line-height:1.45;color:rgba(251,251,249,.72)}
+.p-cases-year{margin:0;font-size:13px;font-weight:500;letter-spacing:.14em;line-height:1.2;text-transform:uppercase;color:rgba(251,251,249,.62)}
+.p-cases-side h2{margin:10px 0 0;max-width:11em;font-size:clamp(36px,3.6vw,56px);font-weight:500;letter-spacing:-.04em;line-height:1.02}
+.p-cases-place{margin:14px 0 0;max-width:18em;font-size:16px;line-height:1.4;color:rgba(251,251,249,.72)}
 .p-cases-facts{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid rgba(251,251,249,.22)}
 .p-cases-facts li{display:grid;grid-template-columns:6.2rem minmax(0,1fr);gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid rgba(251,251,249,.16)}
 .p-cases-facts strong{font-size:18px;font-weight:500;letter-spacing:-.03em}
 .p-cases-facts span{font-size:14px;line-height:1.35;color:rgba(251,251,249,.72)}
 .p-cases-copy p{margin:0;max-width:42em;font-size:18px;line-height:1.5}
 .p-cases-copy ul{margin:22px 0 0;padding:0;list-style:none;border-top:1px solid rgba(251,251,249,.22)}
-.p-cases-copy li{position:relative;padding:12px 0 12px 18px;border-bottom:1px solid rgba(251,251,249,.16);font-size:16px;line-height:1.45}
-.p-cases-copy li::before{content:"";position:absolute;left:0;top:.85em;width:7px;height:1px;background:rgba(251,251,249,.7)}
+.p-cases-copy li{display:flex;align-items:flex-start;gap:11px;padding:12px 0;border-bottom:1px solid rgba(251,251,249,.16);font-size:16px;line-height:1.45}
+.p-cases-copy li::before{content:"";flex:none;width:7px;height:1px;margin-top:calc((1.45em - 1px) / 2);background:rgba(251,251,249,.7)}
 @media(max-width:900px){
   .p-take,.p-take-left,.p-take-wide,.p-take-note,.p-quiet,.p-review{grid-template-columns:1fr;justify-content:stretch}
   .p-take img,.p-take-note img,.p-review img{width:100%;height:auto;max-height:none;aspect-ratio:4/3}
@@ -1767,7 +1767,7 @@ main:has(.marketing-nav){overflow:visible}
   .p-reel-track img,.p-reel-track img.is-wide,.p-reel-track img.is-narrow{height:240px}
   .p-works a{flex-basis:260px}
   .p-cases-stage{grid-template-columns:1fr}
-  .p-cases-year{font-size:72px}
+  .p-cases-side h2{font-size:36px}
 }
 .finance-method{max-width:740px;padding:28px var(--side) 18px}
 .finance-method h2{margin:0 0 20px;font-size:clamp(32px,3.6vw,48px);font-weight:500;letter-spacing:-.04em}
