@@ -37,7 +37,7 @@ function P(
 }
 
 export const irinaProducts: Product[] = [
-  P("master-plan", "vladimir", "irina", "/images/territory.jpg", {
+  P("master-plan", "vladimir", "irina", "/images/chapel.jpg", {
     title: "Мастер-план раскрытия потенциала территории",
     essence: "Фундаментальная работа с историей, культурой, ландшафтом и тем, что здесь реально возможно. Показываю не только допустимое по бумагам, а то, что будет сильным и уместным именно на этом месте.",
     who: "Для собственников, администраций и инвесторов, у которых есть земля и вопрос, что с ней делать дальше. Особенно когда участок сложный: наследие, рельеф, ограничения, ожидания города.",
@@ -54,7 +54,7 @@ export const irinaProducts: Product[] = [
     why: "Legal and strong are not the same. A good master plan saves years of argument.",
     next: "A master plan with a development logic and next steps. Then concept, appearance pack, or a talk with investors.",
   }),
-  P("concept", "vladimir", "irina", "/images/territory.jpg", {
+  P("concept", "vladimir", "irina", "/images/chapel.jpg", {
     title: "Идеологическое и концептуальное проектирование",
     essence: "Сборка смысловой платформы объекта. Соединяю идеологию, архитектуру и экономику в одно решение, выдержанное по смыслу, контексту и реализуемости.",
     who: "Для тех, у кого есть задача или участок, но ещё нет точной идеи, зачем этот объект здесь. Особенно когда «просто красиво» недостаточно.",
@@ -105,7 +105,7 @@ export const irinaProducts: Product[] = [
     why: "Without it, concept, AGO and adaptation start blind.",
     next: "A research report. Then concept, AGO, approvals or adaptation.",
   }),
-  P("consulting", "consulting", "irina", "/images/territory.jpg", {
+  P("consulting", "consulting", "irina", "/images/chapel.jpg", {
     title: "Консалтинг",
     essence: "Можно консультироваться, не запуская сразу проектирование. Я сама предлагаю этот шаг: быстро разобраться, что делать сейчас, и наметить путь.",
     who: "Для тех, кому нужен целостный взгляд — от смысла и архитектуры до экономики, согласований и жизни объекта после реализации.",
@@ -122,7 +122,7 @@ export const irinaProducts: Product[] = [
     why: "Openness and speed: the fastest way to see what is actually needed.",
     next: "A meeting. Then audit, adaptation, approvals or concept.",
   }, false, "bundle"),
-  P("audit", "consulting", "irina", "/images/territory.jpg", {
+  P("audit", "consulting", "irina", "/images/chapel.jpg", {
     title: "Контекстный аудит проекта",
     essence: "Спокойная оценка, где проект может столкнуться с проблемами, а где есть пространство для сильного решения. Глубину выбираете вы.",
     who: "Для тех, у кого уже есть идея, участок или материалы — и хочется понять положение дел, не запуская тяжёлую проектную машину.",
@@ -156,7 +156,7 @@ export const irinaProducts: Product[] = [
     why: "Adaptation is cheaper than drawing again — if it is not done blind.",
     next: "A document pack. Then approvals or further design.",
   }, false, "product", "consulting"),
-  P("approvals", "consulting", "irina", "/images/territory.jpg", {
+  P("approvals", "consulting", "irina", "/images/chapel.jpg", {
     title: "Согласования и экспертизы",
     essence: "Разбор ситуации, реалистичная стратегия прохождения и ведение процесса до результата. Если берёмся — не оставляем заказчика один на один с инстанциями.",
     who: "Для проектов, которым предстоит градсовет, экспертиза или другие согласования. Особенно когда сроки жёсткие или история уже сложная.",
@@ -190,7 +190,7 @@ export const irinaProducts: Product[] = [
     why: "Not a full-project sale. A low-threshold test of fit.",
     next: "A meeting and a pack. Then a session or a living master plan.",
   }),
-  P("tourism-plan", "hospitality", "irina", "/images/territory.jpg", {
+  P("tourism-plan", "hospitality", "irina", "/images/chapel.jpg", {
     title: "Мастер-план живого туристического объекта",
     essence: "Связывает территорию, экономику, архитектуру и стратегию в один документ. Внутри сразу задаю архитектурный характер.",
     who: "Для тех, кто понял, что объект может жить, и готов собирать его как систему, а не как красивый генплан отдельно от бизнеса.",
@@ -241,7 +241,7 @@ export const irinaProducts: Product[] = [
     why: "A strong master plan can still die in small site decisions.",
     next: "The format follows the stage. Usually after a master plan or session.",
   }),
-  P("estate-analysis", "houses", "irina", "/images/territory.jpg", {
+  P("estate-analysis", "houses", "irina", "/images/chapel.jpg", {
     title: "Предпроектный анализ частных владений",
     essence: "Знакомство с будущим проектом, аудит ситуации и первичный синтез решения. Ищу предпосылки и барьеры, вижу возможности и риски. Смотрю широко и ухожу вглубь ровно настолько, чтобы не проектировать вслепую.",
     who: "Для тех, у кого есть участок или идея, но ещё нет ясности, с чего начинать. Особенно когда территория нетипичная или видение будущего размыто.",

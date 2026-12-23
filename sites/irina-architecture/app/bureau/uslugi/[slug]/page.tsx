@@ -71,6 +71,7 @@ function MarketingObject() {
         name="Михаил Лункин"
         role="маркетолог бюро"
         image="/assets/finance-voice.jpg"
+        still
       />
 
       <MarketingStage
@@ -142,6 +143,14 @@ export default async function BureauService({ params }: Props) {
 
   const story = productStory(product.slug);
 
+  const lead = slug === "client" || slug === "general-designer"
+    ? { name: "Юрий Шелудько", role: "старший менеджер бюро", image: "/assets/yuri-sheludko.jpg" }
+    : product.groupId === "engineering"
+      ? { name: "Андрей Стрельцов", role: "Главный конструктор бюро", image: "/assets/andrey-streltsov.jpg" }
+      : product.groupId === "city"
+        ? { name: "Пётр Петров", role: "Главный градостроитель бюро", image: "/assets/planner-pyotr.jpg" }
+        : { name: "Ирина Михейкина", role: "руководитель бюро", image: "/assets/portrait.jpg" };
+
   return (
     <main id="content" className={`inner-page bureau-page service-page${story ? " stage-page" : ""}`}>
       <section className="page-intro">
@@ -150,9 +159,9 @@ export default async function BureauService({ params }: Props) {
       <ProductLead
         title={product.title}
         quote={product.essence}
-        name={product.groupId === "engineering" ? "Андрей Стрельцов" : product.groupId === "city" ? "Пётр Петров" : "Ирина Михейкина"}
-        role={product.groupId === "engineering" ? "Главный конструктор бюро" : product.groupId === "city" ? "Главный градостроитель бюро" : "руководитель бюро"}
-        image={product.groupId === "engineering" ? "/assets/andrey-streltsov.jpg" : product.groupId === "city" ? "/assets/planner-pyotr.jpg" : "/assets/portrait.jpg"}
+        name={lead.name}
+        role={lead.role}
+        image={lead.image}
         featured={Boolean(story)}
       />
       {story ? <StagePlace title={product.title} /> : null}

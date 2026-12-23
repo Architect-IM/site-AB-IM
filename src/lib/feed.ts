@@ -74,7 +74,7 @@ export const feedDemo: FeedItem[] = [
     brand: "bureau",
     kind: "post",
     channel: "dzen",
-    image: "/images/territory.jpg",
+    image: "/images/chapel.jpg",
     href: "https://dzen.ru/",
     ru: { title: "Мастер-план территории: что внутри пакета" },
     en: { title: "Territory master plan: what is in the pack" },

@@ -310,7 +310,7 @@ export const labCopy: Record<
 export const directions = [
   {
     slug: "vladimir",
-    image: "/images/territory.jpg",
+    image: "/images/chapel.jpg",
     ru: {
       group: "Владимирский контекст",
       title: "Мастер-план территории, идеология, облик",
@@ -326,7 +326,7 @@ export const directions = [
   },
   {
     slug: "consulting",
-    image: "/images/territory.jpg",
+    image: "/images/chapel.jpg",
     ru: {
       group: "Консалтинг",
       title: "Взгляд до проекта",

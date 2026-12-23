@@ -1485,7 +1485,7 @@ main:has(.marketing-nav){overflow:visible}
 .marketing-screen{position:relative;display:flex;flex-direction:column;min-height:100svh;height:auto;overflow:visible}
 .marketing-screen .marketing-intro{flex:none}
 .marketing-screen .product-talk{flex:1 0 auto;min-height:0;align-items:center;padding:8px var(--side) 28px}
-.marketing-screen .product-talk .lead-video{width:min(100%,32vh)}
+.marketing-screen .product-talk .lead-video{width:min(100%,38vh);max-width:420px}
 .marketing-screen .product-talk .lead-video img{width:100%;height:auto}
 .marketing-screen .service-lead-sign{margin-top:16px;line-height:1.5}
 .marketing-screen .service-lead-sign span{display:block;margin-top:4px;line-height:1.45}
@@ -1614,11 +1614,21 @@ main:has(.marketing-nav){overflow:visible}
 .p-take img[src$=".gif"]{object-fit:contain;filter:none}
 .p-take video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#fff}
 .p-take-calculation{position:relative;aspect-ratio:4/3;overflow:hidden;isolation:isolate;background:var(--paper)}
-.p-take .p-take-calculation img{position:absolute;top:-7.5%;left:-7.6923077%;width:115.3846154%;height:auto;max-width:none;max-height:none;aspect-ratio:4/3;clip-path:inset(0 0 17% 0);filter:saturate(.16) hue-rotate(10deg) brightness(.98) contrast(1.1);mix-blend-mode:multiply}
+.p-take .p-take-calculation img{position:absolute;top:-7.5%;left:-7.6923077%;width:115.3846154%;height:auto;max-width:none;max-height:none;aspect-ratio:4/3;clip-path:inset(0 0 17% 0);filter:none;mix-blend-mode:normal}
 .p-take .p-take-calculation--full img{inset:0;width:100%;height:100%;object-fit:contain;clip-path:none;filter:saturate(.32) hue-rotate(40deg) contrast(.72) brightness(1.5)}
 .p-take-media figcaption{margin:10px 0 0;font-size:13px;font-weight:400;letter-spacing:.01em;line-height:1.35;color:var(--muted)}
 .p-take-media{margin:0}
 .p-take-media figcaption{margin:10px 0 0;font-size:13px;font-weight:400;letter-spacing:.01em;line-height:1.35;color:var(--muted)}
+.calc-key{margin-top:14px}
+.calc-key strong{display:block;margin:0 0 12px;color:var(--ink);font-size:15px;font-weight:500;letter-spacing:-.02em;line-height:1.3}
+.calc-key ul{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin:0;padding:0;list-style:none}
+.calc-key li{display:flex;align-items:center;gap:8px;min-width:0;font-size:12px;line-height:1.3;color:var(--muted)}
+.calc-key i{width:18px;height:10px;flex:none;border:1px solid rgba(22,23,27,.28)}
+.calc-key i.is-high{background:#4a312b}
+.calc-key i.is-low{background:#c5d7b4}
+.calc-key i.is-void{background:#fff}
+.calc-key i.is-shift{background:linear-gradient(90deg,#8eae78,#6d86b0 52%,#b57368)}
+@media(max-width:520px){.calc-key ul{grid-template-columns:1fr}}
 .p-take-wide img{aspect-ratio:3/2;max-height:440px}
 .p-take-wide video{max-height:440px}
 .chita-case .page-intro{padding-bottom:12px}
@@ -1682,7 +1692,13 @@ main:has(.marketing-nav){overflow:visible}
 .stage-place{position:fixed;z-index:90;top:calc(var(--header-h) + 14px);left:var(--side);max-width:min(26rem,calc(100% - 2 * var(--side)));margin:0;padding:9px 14px;background:rgba(251,251,249,.72);border:1px solid rgba(22,23,27,.1);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--ink);font-size:14px;font-weight:500;letter-spacing:-.02em;line-height:1.3;pointer-events:none;opacity:0;transform:translateY(-8px);transition:opacity 180ms ease,transform 180ms ease}
 .stage-place.is-on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.stage-place{transition:none}}
+.p-take-columns{display:block;padding:clamp(56px,7vw,88px) var(--side) 8px}
+.p-take-columns h2{margin:0 0 22px}
+.p-take-columns>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px clamp(36px,5vw,72px)}
+.p-take-columns p{margin:0;max-width:none}
+@media(max-width:800px){.p-take-columns>div{grid-template-columns:1fr;gap:18px}}
 .p-reel{padding:clamp(48px,6vw,80px) 0 8px}
+.p-reel-bare{padding-top:28px}
 .p-reel-copy{max-width:36rem;padding:0 var(--side) 22px}
 .p-reel h2{margin:0;max-width:16em;font-size:clamp(34px,3.1vw,46px);font-weight:500;letter-spacing:-.04em;line-height:1.08}
 .p-reel p{margin:14px 0 0;max-width:28em;font-size:18px;line-height:1.5}
