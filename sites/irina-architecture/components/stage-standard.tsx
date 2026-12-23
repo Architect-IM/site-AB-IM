@@ -374,6 +374,7 @@ export function StageStandard({ product }: { product: BureauProduct }) {
           </section>
         ),
       )}
+      {shown.length > 0 ? (
       <section className="p-works" aria-label="Проекты">
         <h2>{worksFor[product.slug] ?? product.title} для:</h2>
         <div>
@@ -387,6 +388,7 @@ export function StageStandard({ product }: { product: BureauProduct }) {
           ))}
         </div>
       </section>
+      ) : null}
       {product.slug === "client" ? <ClientCases /> : null}
     </>
   );

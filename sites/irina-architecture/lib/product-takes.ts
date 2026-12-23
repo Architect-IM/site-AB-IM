@@ -40,7 +40,7 @@ const works = {
   sketch: ["barmino", "ivan-zaitsev", "agalarov", "novoe"],
   ago: ["dobrograd", "kabardinka", "gostec", "monastyr", "sokol"],
   roadmap: ["dobrograd", "pokrovskiy-pryanik", "gostec", "monastyr", "kabardinka"],
-  client: ["pokrovskiy-pryanik", "dobrograd", "saburovo", "kabardinka", "monastyr"],
+  client: [],
   general: ["dobrograd", "saburovo", "pokrovskiy-pryanik", "kabardinka", "novoe"],
   cm: ["saburovo", "dobrograd", "ksk", "lomonosova", "pokrovskiy-pryanik"],
   supervision: ["saburovo", "dobrograd", "lomonosova", "ivan-zaitsev", "pokrovskiy-pryanik"],
