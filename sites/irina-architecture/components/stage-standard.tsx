@@ -3,6 +3,7 @@ import { projects } from "@/lib/projects";
 import type { ReactNode } from "react";
 import type { BureauProduct } from "@/lib/bureau-products";
 import { productStory, type ProductTake } from "@/lib/product-takes";
+import { ClientCases } from "@/components/client-cases";
 
 function linkedText(paragraph: string, links: { phrase: string; href: string }[]): ReactNode {
   const hits = links
@@ -373,6 +374,7 @@ export function StageStandard({ product }: { product: BureauProduct }) {
           </section>
         ),
       )}
+      {shown.length > 0 ? (
       <section className="p-works" aria-label="Проекты">
         <h2>{worksFor[product.slug] ?? product.title} для:</h2>
         <div>
@@ -386,6 +388,8 @@ export function StageStandard({ product }: { product: BureauProduct }) {
           ))}
         </div>
       </section>
+      ) : null}
+      {product.slug === "client" ? <ClientCases /> : null}
     </>
   );
 }

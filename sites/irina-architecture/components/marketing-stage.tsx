@@ -30,8 +30,9 @@ export function MarketingStage({ items, notes }: { items: Item[]; notes: Record<
           aria-current={current === item.id ? "true" : undefined}
           onClick={() => setOpen(item.id)}
         >
-          <span>{item.num}</span>
-          {item.title}
+          <span className="marketing-nav-num">{item.num}</span>
+          <span className="marketing-nav-label">{item.title}</span>
+          <span className="marketing-nav-arrow" aria-hidden="true">→</span>
         </button>
       ))}
     </nav>
