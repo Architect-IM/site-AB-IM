@@ -1491,10 +1491,13 @@ main:has(.marketing-nav){overflow:visible}
 .marketing-screen .service-lead-sign span{display:block;margin-top:4px;line-height:1.45}
 .marketing-nav-dock{position:static;flex:none;margin-top:auto;padding:18px var(--side) 20px;background:var(--paper)}
 .marketing-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;position:static;z-index:40;margin-top:auto;padding:10px var(--side) 0;border-top:1px solid var(--line);background:var(--paper);align-items:end}
-.marketing-nav button{display:flex;flex-direction:row;align-items:baseline;gap:8px;min-width:0;width:100%;padding:0 0 10px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--muted);text-align:left;cursor:pointer;font:400 15px/1.2 Onest,Arial,sans-serif;white-space:nowrap}
-.marketing-nav button span{flex:none;font:11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;color:#9a9b96}
+.marketing-nav button{display:flex;flex-direction:row;align-items:baseline;gap:8px;min-width:0;width:fit-content;max-width:100%;padding:0 0 8px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--muted);text-align:left;cursor:pointer;font:400 15px/1.2 Onest,Arial,sans-serif;white-space:nowrap}
+.marketing-nav button .marketing-nav-num{flex:none;font:11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;color:#9a9b96}
+.marketing-nav button .marketing-nav-arrow{flex:none;color:#9a9b96;transition:transform .2s ease,color .2s ease}
+.marketing-nav button:hover,.marketing-nav button:focus-visible{color:var(--ink);border-bottom-color:var(--ink)}
+.marketing-nav button:hover .marketing-nav-arrow,.marketing-nav button:focus-visible .marketing-nav-arrow{color:var(--ink);transform:translateX(3px)}
 .marketing-nav button[aria-current=true]{color:var(--ink);font-weight:500;border-bottom:2px solid var(--ink)}
-.marketing-nav button[aria-current=true] span{color:var(--ink)}
+.marketing-nav button[aria-current=true] .marketing-nav-num,.marketing-nav button[aria-current=true] .marketing-nav-arrow{color:var(--ink)}
 .marketing-note{position:fixed;z-index:90;inset:var(--header-h) 0 0;display:flex;flex-direction:column;background:var(--paper)}
 .marketing-note-bar{display:flex;align-items:stretch;background:var(--paper);border-bottom:1px solid var(--line)}
 .marketing-note-bar .marketing-nav{flex:1;margin:0;padding:10px 0 0 var(--side);border-top:0}
