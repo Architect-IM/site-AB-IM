@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { sitePath } from "@/lib/site-path";
+import { MmzCover } from "./mmz-cover";
 import { productTags, projects, type ProductTagId } from "@/lib/projects";
 
 const sides = [
@@ -48,15 +49,17 @@ export function PortfolioGrid() {
       {visible.length === 0 ? <p className="portfolio-empty">Таких работ пока нет.</p> : null}
       <div className="portfolio-grid">
         {visible.map((project, index) => (
-          <article key={project.slug} className="work-card">
+          <article key={project.slug} id={`project-${project.slug}`} className="work-card">
             <a href={sitePath(`/portfolio/${project.slug}`)}>
               <div className={`work-image media-frame${project.slug === "dobrograd" ? " work-image-dobrograd" : ""}`}>
-                <img
-                  src={sitePath(`/assets/${"portfolioImage" in project ? project.portfolioImage : project.image}.jpg`)}
-                  alt={project.name}
-                  loading={index === 0 ? "eager" : "lazy"}
-                  style={{ objectPosition: "portfolioImagePosition" in project ? project.portfolioImagePosition : "imagePosition" in project ? project.imagePosition : undefined }}
-                />
+                {project.slug === "mmz" ? <MmzCover layout="card" /> : (
+                  <img
+                    src={sitePath(`/assets/${"portfolioImage" in project ? project.portfolioImage : project.image}.jpg`)}
+                    alt={project.name}
+                    loading={index === 0 ? "eager" : "lazy"}
+                    style={{ objectPosition: "portfolioImagePosition" in project ? project.portfolioImagePosition : "imagePosition" in project ? project.imagePosition : undefined }}
+                  />
+                )}
                 <span className="image-tag">{project.year ? `${project.status} · ${project.year}` : project.status}</span>
                 <span className="work-view">Смотреть</span>
               </div>

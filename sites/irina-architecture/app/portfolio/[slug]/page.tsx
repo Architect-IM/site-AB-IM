@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ClientProject } from "@/components/client-project";
 import { DobrogradProject } from "@/components/dobrograd-project";
 import { SaburovoProject } from "@/components/saburovo-project";
+import { MmzProject } from "@/components/mmz-project";
 import { GostecProject } from "@/components/gostec-project";
 import { ZharProject } from "@/components/zhar-project";
 import { RuzaProject } from "@/components/ruza-project";
@@ -29,6 +30,7 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
   if (project.slug === "pokrovskiy-pryanik") return <ClientProject project={project} next={next} />;
   if (project.slug === "saburovo") return <SaburovoProject project={project} next={next} />;
+  if (project.slug === "mmz") return <MmzProject project={project} next={next} />;
   if (project.slug === "dobrograd") return <DobrogradProject project={project} next={next} />;
   if (project.slug === "gostec") return <GostecProject project={project} next={next} />;
   if (project.slug === "zhar-ptitsa") return <ZharProject project={project} next={next} />;

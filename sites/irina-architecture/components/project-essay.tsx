@@ -1,4 +1,5 @@
 import { sitePath } from "@/lib/site-path";
+import { bureauProduct } from "@/lib/bureau-products";
 import type { projects } from "@/lib/projects";
 import { essays, type Essay } from "@/lib/essays";
 import { PhotoRail } from "@/components/photo-rail";
@@ -13,16 +14,22 @@ export function ProjectEssay({ project, next, essayOverride }: { project: Projec
   const src = (index: number) => sitePath(`/assets/portfolio/${project.slug}/${String(index + 1).padStart(2, "0")}.jpg`);
   const heroSrc = essay.heroImage ? sitePath(`/assets/${essay.heroImage}.jpg`) : src(0);
   const count = essay.alts.length;
+  const pathSrc = essay.pathImage
+    ? sitePath(`/assets/${essay.pathImage.path}.${essay.pathImage.format ?? "jpg"}`)
+    : src(count - 1);
   const rail = essay.gallery
     ? essay.gallery.map(({ path, alt, position }) => ({ src: sitePath(`/assets/${path}.jpg`), alt, position, keepVisible: true }))
     : essay.alts.slice(2, Math.max(count - 1, 2)).map((alt, index) => ({ src: src(index + 2), alt }));
   const intro = (
     <section className="pp-open">
-      <p className="pp-kicker">{project.place}</p>
+      <p className="pp-kicker">{essay.openKicker ?? project.place}</p>
       <h2>{essay.openTitle}</h2>
       <div className="pp-open-grid">
-        <p>{essay.open[0]}</p>
-        <p>{essay.open[1]}</p>
+        {essay.open.map((column, index) => Array.isArray(column) ? (
+          <div className="pp-open-column" key={index}>
+            {column.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </div>
+        ) : <p key={index}>{column}</p>)}
       </div>
     </section>
   );
@@ -33,9 +40,28 @@ export function ProjectEssay({ project, next, essayOverride }: { project: Projec
         <img src={heroSrc} alt={essay.alts[0] ?? project.name} />
         <div className="pp-hero-copy">
           <p className="section-label">{essay.label}</p>
-          <h1>{project.name}</h1>
-          <p className="pp-hero-quote">— {essay.quote}</p>
+          <h1>{essay.heroTitle ?? project.name}</h1>
+          <p className="pp-hero-quote">{essay.showQuoteDash !== false && "— "}{essay.quote}</p>
         </div>
+        {project.slug === "kadala" ? (
+          <svg className="pp-kadala-domes" viewBox="0 0 1402 1122" aria-hidden="true" focusable="false">
+            {/* Trace the original finials in photo coordinates so the title can pass behind them. */}
+            <defs>
+              <clipPath id="kadala-domes">
+                <path d="M318.6 380h1.4v3h3.5v2H320v4h8.7v2H320l.4 17 3.7 2.2-.7 1.5-3-1.7.3 8
+                  Q325 420 321.7 423.8 C323.2 437.8 342.4 443.5 342.4 456.4
+                  Q342.8 465 335.8 471L336 475.5H309V471 Q300 465 300 456.5
+                  C300 445 319 438 319.8 423.8 Q315.2 420 319 418L318.6 409
+                  316 407.7 316.6 406.2 318.6 407.2 318.4 391H308.5V389H318.5V385H315V383H318.5Z" />
+                <path d="M471.2 425h1.6v3h3.5v2h-3.5v3h7v2H473v17q4 3 0 6
+                  C475 468 485 469 485 478Q485 484 480 488V491H466V488
+                  Q461 485 461 478C461 470 470 467 471.6 458Q468 455 471.5 452
+                  L471.3 435H465V433H471.3V430H468V428H471.2Z" />
+              </clipPath>
+            </defs>
+            <image href={heroSrc} width="1402" height="1122" clipPath="url(#kadala-domes)" />
+          </svg>
+        ) : null}
       </section>
 
       {essay.keyMoveLayout ? intro : null}
@@ -82,14 +108,21 @@ export function ProjectEssay({ project, next, essayOverride }: { project: Projec
       {count > 2 ? (
         <section className="pp-path">
           <img
-            src={essay.pathImage ? sitePath(`/assets/${essay.pathImage.path}.jpg`) : src(count - 1)}
+            src={pathSrc}
             alt={essay.pathImage?.alt ?? essay.alts[count - 1]}
             style={essay.pathImage?.position ? { objectPosition: essay.pathImage.position } : undefined}
           />
+          {project.slug === "kadala" ? (
+            <span className="pp-path-scenery" aria-hidden="true">
+              <span style={{ backgroundImage: `url("${pathSrc}")` }} />
+            </span>
+          ) : null}
           <div>
             <p className="pp-kicker">{essay.pathKicker}</p>
             <h2>{essay.pathTitle}</h2>
-            <p>{essay.path}</p>
+            {Array.isArray(essay.path)
+              ? essay.path.map((paragraph) => <p key={paragraph}>{paragraph}</p>)
+              : <p>{essay.path}</p>}
           </div>
         </section>
       ) : null}
@@ -166,6 +199,35 @@ export function ProjectEssay({ project, next, essayOverride }: { project: Projec
               </figure>
             ))}
           </div>
+        </>
+      ) : null}
+
+      {essay.workSummary ? (
+        <>
+          <section className="pp-two">
+            <div>
+              <p className="pp-kicker">Что сделали</p>
+              <p>{essay.workSummary.done}</p>
+            </div>
+            <div>
+              <p className="pp-kicker">Сейчас</p>
+              <p>{essay.workSummary.now}</p>
+            </div>
+          </section>
+          <section className="pp-products">
+            <p className="pp-kicker">Из чего состояла работа</p>
+            <div>
+              {essay.workSummary.bureauServices.map((slug) => {
+                const service = bureauProduct(slug);
+                return service ? (
+                  <a key={slug} href={sitePath(`/bureau/uslugi/${slug}`)}>
+                    <span>Бюро</span>
+                    <strong>{service.title}</strong>
+                  </a>
+                ) : null;
+              })}
+            </div>
+          </section>
         </>
       ) : null}
 
