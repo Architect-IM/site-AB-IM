@@ -29,7 +29,7 @@ export function ProjectEssay({ project, next, essayOverride }: { project: Projec
 
   return (
     <main id="content" className={project.slug === "novoe" ? "inner-page pp pp-nerl" : "inner-page pp"}>
-      <section className="pp-hero">
+      <section className="pp-hero" data-project={project.slug}>
         <img src={heroSrc} alt={essay.alts[0] ?? project.name} />
         <div className="pp-hero-copy">
           <p className="section-label">{essay.label}</p>

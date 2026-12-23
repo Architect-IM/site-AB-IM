@@ -262,6 +262,7 @@ export const essays: Record<string, Essay> = {
   },
   kadala: {
     label: "Храм · Кадала",
+    heroImage: "portfolio/kadala/portfolio-aerial",
     quote: "Пять глав держат силуэт, а не украшение.",
     openTitle: "Храм, дом и дорога.",
     open: [
@@ -281,7 +282,7 @@ export const essays: Record<string, Essay> = {
       ["Дом", "Простая кровля, ниже храма."],
       ["Дорога", "Подход обходит двор, а не режет его."],
     ],
-    alts: ["Храм в Кадале", "Храм и дом", "Дорога к храму"],
+    alts: ["Деревянный храм и соседний дом в Кадале, вид сверху", "Храм и дом", "Дорога к храму"],
   },
   kalga: {
     label: "Храм · Калга",
