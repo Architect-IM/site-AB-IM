@@ -2,6 +2,7 @@ import { sitePath } from "@/lib/site-path";
 import type { projects } from "@/lib/projects";
 import { ProjectTalk } from "@/components/project-talk";
 import { NextProject } from "@/components/next-project";
+import { PlesPlan } from "@/components/ples-plan";
 
 type Project = (typeof projects)[number];
 
@@ -44,27 +45,7 @@ export function PlesProject({ project, next }: { project: Project; next: Project
         </figure>
       </div>
 
-      <section className="pp-plan">
-        <img src={shot("plan")} alt="План приёмного дома: гостиная, комнаты гостей, кабинет для приёмов и блок персонала" />
-      </section>
-
-      <section className="pp-moves">
-        <article>
-          <span>01</span>
-          <h3>Приёмы отдельно</h3>
-          <p>Кабинет со своим крыльцом со стороны усадьбы. Хозяин входит с улицы и не проходит через комнаты гостей.</p>
-        </article>
-        <article>
-          <span>02</span>
-          <h3>Четыре комнаты</h3>
-          <p>Изолированные, как просторные номера. В другую сторону от холла — гостиная со столовой и камином, и у неё свой вход.</p>
-        </article>
-        <article>
-          <span>03</span>
-          <h3>Персонал своим ходом</h3>
-          <p>Кухня, с которой накрывают стол, черновая кухня и загрузка не идут через гостиную. Из гостиной короткий выход во двор, к основной усадьбе.</p>
-        </article>
-      </section>
+      <PlesPlan />
 
       <section className="pp-two">
         <div>

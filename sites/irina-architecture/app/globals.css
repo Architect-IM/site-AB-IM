@@ -2449,8 +2449,6 @@ textarea.form-input {resize:vertical;min-height:135px}
 .pp-saburovo .pp-work h2{margin:0 0 22px;max-width:16em;font-size:clamp(28px,2.8vw,44px);font-weight:500;letter-spacing:-.04em;line-height:1.08}
 .pp-ples .pp-path{min-height:78vh}
 .pp-ples .pp-path img{min-height:60vh}
-.pp-ples .pp-plan{background:#f3f1ec;padding:36px var(--side) 8px}
-.pp-ples .pp-plan img{display:block;width:100%;height:auto;max-height:78vh;margin:0 auto;object-fit:contain;background:#f3f1ec}
 .pp-novoe .pp-hero img{object-position:center 46%}
 .pp-novoe .pp-path img{object-position:center 42%}
 .pp-saburovo a.pp-ext{text-decoration:underline;text-underline-offset:3px}
