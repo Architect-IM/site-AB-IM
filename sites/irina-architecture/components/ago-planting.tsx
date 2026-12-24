@@ -36,6 +36,7 @@ const lead =
 export function AgoPlanting({ place = "ago" }: { place?: "ago" | "case" }) {
   const [id, setId] = useState("rows");
   const [open, setOpen] = useState(false);
+  const [street, setStreet] = useState(false);
   const current = schemes.find((scheme) => scheme.id === id) ?? schemes[0];
   const headingId = place === "case" ? "dobrograd-planting" : "ago-dobrograd";
 
@@ -121,16 +122,24 @@ export function AgoPlanting({ place = "ago" }: { place?: "ago" | "case" }) {
           <p>
             В итоговом эскизе оптимальной оказалась ступенчатая посадка. Каждую следующую секцию деликатно сдвинули относительно соседней вдоль общей параллельной стены. Такое смещение позволило сохранить обе типовые планировки в неизменном виде, избавиться от клиньев и одновременно выстроить фасады и входы точно по дуге улицы. В результате двадцать таунхаусов собрались в три выразительные группы — по шесть секций вдоль внешнего радиуса проезда и восемь на внутреннем. Все парадные входы остались обращены к дороге, приватные дворики укрылись с тыльной стороны домов, а между внутренним рядом и водой сохранилась спокойная зеленая прогулочная полоса.
           </p>
-          <div className="ago-more-pair">
-            <figure>
-              <img src={sitePath(schemes[2].image)} alt={schemes[2].alt} />
-              <figcaption>Ступенчатая посадка</figcaption>
-            </figure>
-            <figure>
+          <figure>
+            <img src={sitePath(schemes[2].image)} alt={schemes[2].alt} />
+            <figcaption>Ступенчатая посадка</figcaption>
+          </figure>
+          <figure className="ago-shot">
+            <button type="button" onClick={() => setStreet(true)} aria-label="Открыть вид с проезда">
+              <img src={sitePath("/assets/portfolio/dobrograd/planting-street.jpg")} alt="" />
+            </button>
+            <figcaption>Вид с проезда</figcaption>
+          </figure>
+          {street ? (
+            <div className="ago-light" role="dialog" aria-modal="true" aria-label="Вид с проезда" onClick={(event) => { if (event.target === event.currentTarget) setStreet(false); }}>
+              <button type="button" className="ago-light-x" aria-label="Закрыть фотографию" onClick={() => setStreet(false)}>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" /></svg>
+              </button>
               <img src={sitePath("/assets/portfolio/dobrograd/planting-street.jpg")} alt="Вид таунхаусов с проезда" />
-              <figcaption>Вид с проезда</figcaption>
-            </figure>
-          </div>
+            </div>
+          ) : null}
           <button type="button" className="ago-fold" aria-expanded onClick={() => setOpen(false)}>
             Закрыть
           </button>
