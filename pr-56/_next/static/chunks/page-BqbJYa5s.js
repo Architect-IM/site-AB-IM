@@ -1,0 +1,1 @@
+import{r as e}from"./framework-Bf-Rihkr.js";import{t}from"./roadmap-redirect-CJWOIBqs.js";var n=e();function r(){return(0,n.jsx)(t,{})}export{r as default};
