@@ -30,27 +30,33 @@ const schemes = [
   },
 ];
 
-export function AgoPlanting() {
+const lead =
+  "Во второй очереди застройки на участке № 59 внутренний проезд огибает пруд, и посадка должна держать эту дугу. В основе две готовые секции: двухэтажные 117,83 м² и трёхэтажные 137,83 м², по десять домов. Прямоугольные блоки нужно собрать в ряды со смежными стенами, не ломая планировки.";
+
+export function AgoPlanting({ place = "ago" }: { place?: "ago" | "case" }) {
   const [id, setId] = useState("rows");
+  const [open, setOpen] = useState(false);
   const current = schemes.find((scheme) => scheme.id === id) ?? schemes[0];
+  const headingId = place === "case" ? "dobrograd-planting" : "ago-dobrograd";
 
   return (
-    <section className="ago-plant" aria-labelledby="ago-dobrograd">
+    <section className={`ago-plant${place === "case" ? " ago-plant-case" : ""}`} aria-labelledby={headingId}>
       <header className="ago-plant-head">
         <div>
-          <p className="ago-kicker">Доброград / участок 59</p>
-          <h2 id="ago-dobrograd">
-            <a href={sitePath("/portfolio/dobrograd")}>Фрагмент нашей работы по АГО для проекта Доброград</a>
+          <p className="ago-kicker">{place === "case" ? "Участок 59" : "Доброград / участок 59"}</p>
+          <h2 id={headingId}>
+            {place === "case" ? (
+              "Посадка таунхаусов"
+            ) : (
+              <>
+                Фрагмент нашей работы по АГО для проекта{" "}
+                <a href={sitePath("/portfolio/dobrograd")}>Доброград</a>
+              </>
+            )}
           </h2>
         </div>
-        <p>
-          Во второй очереди застройки на участке № 59 внутренний проезд огибает пруд, и посадка должна держать эту дугу. В основе две готовые секции: двухэтажные 117,83 м² и трёхэтажные 137,83 м², по десять домов. Прямоугольные блоки нужно собрать в ряды со смежными стенами, не ломая планировки.
-        </p>
-      </header>
-
-      <div className="ago-sources">
-        <p className="ago-label">Исходные секции</p>
-        <div className="ago-types">
+        <p className="ago-lead">{lead}</p>
+        <div className="ago-types" aria-label="Исходные секции">
           <figure>
             <img src={sitePath("/assets/portfolio/dobrograd/planting-type-1.jpg")} alt="Тип 1: план первого этажа, 117,83 квадратных метра, два этажа, десять секций" />
           </figure>
@@ -58,7 +64,7 @@ export function AgoPlanting() {
             <img src={sitePath("/assets/portfolio/dobrograd/planting-type-2.jpg")} alt="Тип 2: план первого этажа, 137,83 квадратных метра, три этажа, десять секций" />
           </figure>
         </div>
-      </div>
+      </header>
 
       <div className="ago-switch">
         <div className="ago-switch-copy">
@@ -89,14 +95,47 @@ export function AgoPlanting() {
         </figure>
       </div>
 
-      <div className="ago-close">
-        <p>
-          Ступенчатый сдвиг оставил обе планировки как есть, убрал клинья и собрал двадцать домов в три группы: шесть по внешнему радиусу и восемь по внутреннему. Входы обращены к дороге, дворы укрыты с тыла, между внутренним рядом и водой осталась зелёная полоса.
-        </p>
-        <figure>
-          <img src={sitePath("/assets/portfolio/dobrograd/planting-street.jpg")} alt="Вид таунхаусов с проезда" />
-        </figure>
-      </div>
+      {!open ? (
+        <button type="button" className="ago-fold" aria-expanded={false} onClick={() => setOpen(true)}>
+          Подробнее
+        </button>
+      ) : (
+        <div className="ago-more">
+          <p>
+            Во второй очереди застройки на участке № 59 в Доброграде внутренний проезд плавно огибает пруд, и архитектура должна была деликатно поддержать эту природную геометрию. В основу проекта легли две готовые типовые планировки — двухэтажные секции площадью 117,83 м² и трехэтажные площадью 137,83 м², по десять домов каждого вида. Главная задача состояла в том, чтобы органично вписать прямоугольные в плане блоки вдоль дугообразного проезда и собрать их в единые ряды с общими смежными стенами без потери конструктивной логики.
+          </p>
+          <p>
+            Поиск оптимального градостроительного решения шел через сравнение нескольких сценариев. Если бы секции выстроили в строгие прямые линии, на изгибе дороги расстояние от входных групп до проезда постоянно бы менялось, нарушая ритм улицы.
+          </p>
+          <figure>
+            <img src={sitePath(schemes[0].image)} alt={schemes[0].alt} />
+            <figcaption>Прямые ряды</figcaption>
+          </figure>
+          <p>
+            Попытка развернуть дома веером вслед за поворотом решала проблему красной линии, но неизбежно дробила застройку: между прямоугольными объемами раскрывались бы неудобные клиновидные промежутки.
+          </p>
+          <figure>
+            <img src={sitePath(schemes[1].image)} alt={schemes[1].alt} />
+            <figcaption>Веерный разворот</figcaption>
+          </figure>
+          <p>
+            В итоговом эскизе оптимальной оказалась ступенчатая посадка. Каждую следующую секцию деликатно сдвинули относительно соседней вдоль общей параллельной стены. Такое смещение позволило сохранить обе типовые планировки в неизменном виде, избавиться от клиньев и одновременно выстроить фасады и входы точно по дуге улицы. В результате двадцать таунхаусов собрались в три выразительные группы — по шесть секций вдоль внешнего радиуса проезда и восемь на внутреннем. Все парадные входы остались обращены к дороге, приватные дворики укрылись с тыльной стороны домов, а между внутренним рядом и водой сохранилась спокойная зеленая прогулочная полоса.
+          </p>
+          <div className="ago-more-pair">
+            <figure>
+              <img src={sitePath(schemes[2].image)} alt={schemes[2].alt} />
+              <figcaption>Ступенчатая посадка</figcaption>
+            </figure>
+            <figure>
+              <img src={sitePath("/assets/portfolio/dobrograd/planting-street.jpg")} alt="Вид таунхаусов с проезда" />
+              <figcaption>Вид с проезда</figcaption>
+            </figure>
+          </div>
+          <button type="button" className="ago-fold" aria-expanded onClick={() => setOpen(false)}>
+            Закрыть
+          </button>
+        </div>
+      )}
     </section>
   );
 }
