@@ -10,6 +10,7 @@ export type ProductTake = {
   imageAlt?: string;
   imagePresentation?: "calculation" | "calculation-full";
   caption?: string;
+  brief?: "ventilation";
   legend?: { tone: "high" | "low" | "void" | "shift"; label: string }[];
   caseStudy?: { title: string; paragraphs: string[]; href?: string; hrefLabel?: string };
   quote?: { text: string; name: string; role: string; image: string };
@@ -329,10 +330,10 @@ export const productTakes: Record<string, { takes: ProductTake[]; works: string[
         ],
       },
       {
-        kind: "left",
+        kind: "right",
         title: "Разработка технических заданий.",
         text: "Зачастую мы выступаем только как консультант заказчика, помогая ему наладить работу уже имеющихся подрядчиков. Лучший инструмент для этого - грамотное техническое задание. Мы поможем правильно поставить задачу на любом отрезке девелопмент-процесса - от подбора участка, до комплексного проектирования или отдельных строительных задач.",
-        image: "/assets/tz-cat.mp4",
+        brief: "ventilation",
       },
     ],
   },
