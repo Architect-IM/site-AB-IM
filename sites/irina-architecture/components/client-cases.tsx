@@ -114,7 +114,7 @@ export function ClientCases() {
               </li>
             ))}
           </ul>
-          {"image" in item ? (
+          {"image" in item && item.image ? (
             <button type="button" className="p-cases-shot" onClick={() => setPhotoOpen(true)}>
               <img src={sitePath(item.image)} alt={item.imageAlt} />
             </button>
