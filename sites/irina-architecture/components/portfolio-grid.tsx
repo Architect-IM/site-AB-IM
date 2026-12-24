@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import type { Essay } from "@/lib/essays";
 import { sitePath } from "@/lib/site-path";
 import { MmzCover } from "./mmz-cover";
 import { productTags, projects, type ProductTagId } from "@/lib/projects";
@@ -15,7 +16,9 @@ function tagOf(id: string) {
   return productTags.find((tag) => tag.id === id);
 }
 
-export function PortfolioGrid() {
+type CardIntro = Pick<Essay, "label" | "heroTitle" | "quote" | "showQuoteDash">;
+
+export function PortfolioGrid({ intros }: { intros: Partial<Record<string, CardIntro>> }) {
   const [side, setSide] = useState<(typeof sides)[number][0]>("all");
   const [tag, setTag] = useState<ProductTagId | "">("");
 
@@ -66,9 +69,9 @@ export function PortfolioGrid() {
             </a>
             <div className="work-meta">
               <div>
-                {project.tags.length === 0 ? <span className="project-kicker">{project.category} · {project.place}</span> : null}
-                <h2><a href={sitePath(`/portfolio/${project.slug}`)}>{project.name}</a></h2>
-                <p className="work-quote">— {project.caption}</p>
+                {project.tags.length === 0 ? <span className="project-kicker">{intros[project.slug]?.label ?? <>{project.category} · {project.place}</>}</span> : null}
+                <h2><a href={sitePath(`/portfolio/${project.slug}`)}>{intros[project.slug]?.heroTitle ?? project.name}</a></h2>
+                <p className="work-quote">{intros[project.slug]?.showQuoteDash !== false && "— "}{intros[project.slug]?.quote ?? project.caption}</p>
                 {project.tags.length ? (
                   <ul className="work-tags">
                     {project.tags.map((id) => {
