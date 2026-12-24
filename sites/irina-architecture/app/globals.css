@@ -1842,6 +1842,13 @@ main:has(.marketing-nav){overflow:visible}
 .p-cases-copy ul{margin:22px 0 0;padding:0;list-style:none;border-top:1px solid rgba(251,251,249,.22)}
 .p-cases-copy li{display:flex;align-items:flex-start;gap:11px;padding:12px 0;border-bottom:1px solid rgba(251,251,249,.16);font-size:16px;line-height:1.45}
 .p-cases-copy li::before{content:"";flex:none;width:7px;height:1px;margin-top:calc((1.45em - 1px) / 2);background:rgba(251,251,249,.7)}
+.p-cases-shot{display:block;width:100%;margin-top:22px;padding:0;border:0;background:transparent;cursor:zoom-in}
+.p-cases-shot img{display:block;width:100%;height:auto}
+.p-cases-light{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:48px 24px;background:rgba(10,11,13,.9)}
+.p-cases-light img{display:block;max-width:min(920px,92vw);max-height:92vh;width:auto;height:auto;object-fit:contain}
+.p-cases-light-x{position:absolute;top:18px;right:18px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid rgba(251,251,249,.45);background:transparent;color:#fbfbf9;cursor:pointer}
+.p-cases-light-x:hover,.p-cases-light-x:focus-visible{border-color:#fbfbf9}
+.p-cases-light-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4}
 @media(max-width:900px){
   .p-take,.p-take-left,.p-take-wide,.p-take-note,.p-quiet,.p-review{grid-template-columns:1fr;justify-content:stretch}
   .p-take img,.p-take-note img,.p-review img{width:100%;height:auto;max-height:none;aspect-ratio:4/3}
