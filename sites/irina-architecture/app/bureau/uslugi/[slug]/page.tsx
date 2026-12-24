@@ -148,7 +148,7 @@ export default async function BureauService({ params }: Props) {
     : product.groupId === "engineering"
       ? { name: "Андрей Стрельцов", role: "Главный конструктор бюро", image: "/assets/andrey-streltsov.jpg" }
       : product.groupId === "city"
-        ? { name: "Пётр Петров", role: "Главный градостроитель бюро", image: "/assets/planner-pyotr.jpg" }
+        ? { name: "Александра Глухова", role: "Главный архитектор проекта", image: "/assets/alexandra-glukhova.jpg" }
         : { name: "Ирина Михейкина", role: "руководитель бюро", image: "/assets/portrait.jpg" };
 
   return (
