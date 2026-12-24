@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { sitePath } from "@/lib/site-path";
 
 const cases = [
   {
@@ -115,7 +116,7 @@ export function ClientCases() {
           </ul>
           {"image" in item ? (
             <button type="button" className="p-cases-shot" onClick={() => setPhotoOpen(true)}>
-              <img src={item.image} alt={item.imageAlt} />
+              <img src={sitePath(item.image)} alt={item.imageAlt} />
             </button>
           ) : null}
         </div>
@@ -131,7 +132,7 @@ export function ClientCases() {
           <button type="button" className="p-cases-light-x" aria-label="Закрыть фотографию" onClick={() => setPhotoOpen(false)}>
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" /></svg>
           </button>
-          <img src={item.image} alt={item.imageAlt} />
+          <img src={sitePath(item.image)} alt={item.imageAlt} />
         </div>
       ) : null}
     </section>
