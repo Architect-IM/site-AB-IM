@@ -91,6 +91,9 @@ export function TzBrief() {
 
   return (
     <figure className="tz-brief">
+      <figcaption>
+        Пример части технического задания на проектирование системы вентиляции в строящийся частный дом.
+      </figcaption>
       <div className="tz-stack">
         <article className="tz-sheet" aria-label={`Лист ${page}. ${sheet.name}`}>
           <header>
@@ -109,9 +112,6 @@ export function TzBrief() {
         <span>{page} / 04 · {sheet.name}</span>
         <button type="button" onClick={() => setIndex((value) => (value + 1) % sheets.length)} aria-label="Следующий лист">Дальше</button>
       </div>
-      <figcaption>
-        Пример того, как мы помогали человеку, строящему себе каркасный дом, поставить задачу уже имеющемуся у него проектировщику системы вентиляции.
-      </figcaption>
     </figure>
   );
 }
