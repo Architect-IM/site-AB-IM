@@ -1549,7 +1549,7 @@ main:has(.marketing-nav){overflow:visible}
 .talk-band{padding:40px var(--side) 12px}
 .product-talk{display:grid;grid-template-columns:minmax(0,42rem) minmax(220px,360px);gap:32px 64px;align-items:center;padding:12px var(--side) clamp(48px,6vw,88px)}
 .product-talk figure{margin:0}
-.product-talk .lead-video img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:center 18%;filter:saturate(.55) contrast(1.04);background:#d8d6d1}
+.product-talk .lead-video img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:center;filter:saturate(.92) contrast(1.03);background:#d8d6d1}
 .product-talk .lead-play{cursor:default;width:72px;height:72px;margin:-36px 0 0 -36px}
 .product-talk .lead-play svg{width:28px;height:28px;margin-left:3px}
 .product-talk-film .lead-video video{aspect-ratio:1;object-position:center;filter:none}
