@@ -9,16 +9,32 @@ type Project = (typeof projects)[number];
 const diagram = "/assets/bureau/stage-r/stage-r-chita-thawing.webp";
 
 export function ChitaProject({ project, next }: { project: Project; next: Project }) {
+  const cover = "portfolioImage" in project ? project.portfolioImage : project.image;
+
   return (
     <main id="content" className="inner-page chita-case">
-      <section className="page-intro">
-        <p className="section-label crumb-levels">
-          <a href={sitePath("/portfolio")}>← Портфолио</a>
-          <a href={sitePath("/bureau/uslugi/stage-r")}>← Стадия Р</a>
-        </p>
-        <h1>{project.name}</h1>
-        <p>Забайкальский край. Площадка III категории: многолетнемёрзлые льдистые грунты. Основание подготовили до храма, а не оставили оттаивать под ним.</p>
+      <section className="chita-intro">
+        <div className="chita-intro-copy">
+          <p className="section-label crumb-levels">
+            <a href={sitePath("/portfolio")}>← Портфолио</a>
+            <a href={sitePath("/bureau/uslugi/stage-r")}>← Стадия Р</a>
+          </p>
+          <h1>{project.name}</h1>
+          <p>Над белыми стенами храма — синяя глава с золотыми звёздами. Внутрь ведёт невысокая сводчатая галерея. За аркой пространство раскрывается во всю высоту — от пола до купола 23,5 метра.</p>
+        </div>
+        <img
+          src={sitePath(`/assets/${cover}.jpg`)}
+          alt="Два монаха идут по дорожке на фоне Успенского храма в Чите"
+          width={2160}
+          height={1215}
+          fetchPriority="high"
+        />
       </section>
+
+      <div className="chita-copy chita-foundations">
+        <h2>Основание и фундаменты</h2>
+        <p>Площадка в Забайкальском крае относится к III категории. Здесь залегают многолетнемёрзлые льдистые грунты. Перед устройством фундаментов основание оттаяли и уплотнили.</p>
+      </div>
 
       <figure className="chita-scheme">
         <img src={sitePath(diagram)} alt="Схема предпостроечного оттаивания: контур фундамента и 87 электродов-нагревателей." />
