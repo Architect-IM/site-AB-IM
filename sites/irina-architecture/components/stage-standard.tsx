@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 import type { BureauProduct } from "@/lib/bureau-products";
 import { productStory, type ProductTake } from "@/lib/product-takes";
 import { ClientCases } from "@/components/client-cases";
+import { TzBrief } from "@/components/tz-brief";
+import { AgoPlanting } from "@/components/ago-planting";
 
 function linkedText(paragraph: string, links: { phrase: string; href: string }[]): ReactNode {
   const hits = links
@@ -41,10 +43,12 @@ const worksFor: Record<string, string> = {
 const quietLabels = ["Для кого и когда", "Что в результате?", "Как работаем", "Почему это важно", "Формат и следующий шаг"] as const;
 
 function takeClass(take: ProductTake) {
+  const solo = take.eyebrow && !take.image && !take.brief && !take.board ? " p-take-solo" : "";
+  if (take.brief) return "p-take p-take-brief";
   if (take.kind === "left") return "p-take p-take-left";
   if (take.kind === "wide") return "p-take p-take-wide";
   if (take.kind === "note") return "p-take p-take-note";
-  return "p-take";
+  return `p-take${solo}`;
 }
 
 function TakeBlock({ take }: { take: ProductTake }) {
@@ -108,6 +112,8 @@ function TakeBlock({ take }: { take: ProductTake }) {
       </section>
     );
   }
+
+  if (take.planting) return <AgoPlanting />;
 
   if (take.columns?.length) {
     return (
@@ -176,13 +182,16 @@ function TakeBlock({ take }: { take: ProductTake }) {
   const imageFirst = take.kind === "left" || take.kind === "wide";
   const copy = (
     <div>
+      {take.eyebrow ? <p className="p-take-eyebrow">{take.eyebrow}</p> : null}
       <h2>{take.title}</h2>
       {take.text.split(/\n\n+/).filter(Boolean).map((paragraph) => (
         <p key={paragraph}>{linkedText(paragraph, links)}</p>
       ))}
     </div>
   );
-  const image = take.board ? (
+  const image = take.brief === "ventilation" ? (
+    <TzBrief />
+  ) : take.board ? (
     <aside className="chita-board">
       <img src={sitePath(take.board.image)} alt={take.board.alt} />
       <div className="chita-key">
@@ -229,7 +238,7 @@ function TakeBlock({ take }: { take: ProductTake }) {
   ) : null;
 
   return (
-    <section className={`${takeClass(take)}${take.caseStudy ? " p-take-case-study" : ""}${take.board || take.link || take.links ? " p-take-exhibit" : ""}`}>
+    <section id={take.brief ? "tz" : undefined} className={`${takeClass(take)}${take.caseStudy ? " p-take-case-study" : ""}${take.board || take.link || take.links ? " p-take-exhibit" : ""}`}>
       {imageFirst ? image : copy}
       {imageFirst ? copy : image}
       {take.caseStudy ? (

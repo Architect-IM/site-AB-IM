@@ -10,6 +10,9 @@ export type ProductTake = {
   imageAlt?: string;
   imagePresentation?: "calculation" | "calculation-full";
   caption?: string;
+  eyebrow?: string;
+  planting?: boolean;
+  brief?: "ventilation";
   legend?: { tone: "high" | "low" | "void" | "shift"; label: string }[];
   caseStudy?: { title: string; paragraphs: string[]; href?: string; hrefLabel?: string };
   quote?: { text: string; name: string; role: string; image: string };
@@ -329,10 +332,10 @@ export const productTakes: Record<string, { takes: ProductTake[]; works: string[
         ],
       },
       {
-        kind: "left",
+        kind: "right",
         title: "Разработка технических заданий.",
         text: "Зачастую мы выступаем только как консультант заказчика, помогая ему наладить работу уже имеющихся подрядчиков. Лучший инструмент для этого - грамотное техническое задание. Мы поможем правильно поставить задачу на любом отрезке девелопмент-процесса - от подбора участка, до комплексного проектирования или отдельных строительных задач.",
-        image: "/assets/tz-cat.mp4",
+        brief: "ventilation",
       },
     ],
   },
@@ -353,9 +356,15 @@ export const productTakes: Record<string, { takes: ProductTake[]; works: string[
       },
       {
         kind: "right",
-        title: "Посадка раньше картинки.",
-        text: "Город смотрит, как объём встаёт в улицу. Красивый фасад, который спорит с местом, комплект не спасает.",
-        image: "/assets/vladimir-ago-temple.jpg",
+        eyebrow: "Первый шаг",
+        title: "Градостроительная логика важнее внешней картинки",
+        text: "Для города главное — как новое здание формирует улицу и взаимодействует с соседней застройкой. Красивая отделка не спасет проект, если объем нарушает масштаб улицы или спорит с окружением.",
+      },
+      {
+        kind: "right",
+        title: "Фрагмент нашей работы по АГО для проекта Доброград",
+        text: "",
+        planting: true,
       },
       {
         kind: "note",

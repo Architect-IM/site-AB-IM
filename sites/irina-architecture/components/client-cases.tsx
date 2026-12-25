@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { sitePath } from "@/lib/site-path";
 
 const cases = [
   {
@@ -34,6 +35,8 @@ const cases = [
       { value: "40 м", label: "существующая кирпичная труба" },
       { value: "II класс", label: "опасный производственный объект" },
     ],
+    image: "/assets/client/elkat-chimney.jpg",
+    imageAlt: "Монтаж металлической трубы в существующую кирпичную дымовую трубу высотой 40 метров",
     lead: "Коллеги пришли повторно: раньше для них мы уже делали проект технического перевооружения плавильного цеха. Нужно было быстро обследовать место установки трубы и завести её в существующую кирпичную дымовую трубу высотой 40 метров. После анализа исходных собрали дорожную карту со сроком на каждый этап.",
     points: [
       "В короткий срок разработали проект технического перевооружения дымовой трубы.",
@@ -49,18 +52,29 @@ const cases = [
 export function ClientCases() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [photoOpen, setPhotoOpen] = useState(false);
   const item = cases[index];
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || photoOpen) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = window.setInterval(() => {
       setIndex((current) => (current + 1) % cases.length);
     }, 10000);
     return () => window.clearInterval(id);
-  }, [paused, index]);
+  }, [paused, photoOpen, index]);
+
+  useEffect(() => {
+    if (!photoOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setPhotoOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [photoOpen]);
 
   const go = (step: number) => {
+    setPhotoOpen(false);
     setIndex((current) => (current + step + cases.length) % cases.length);
   };
 
@@ -100,6 +114,11 @@ export function ClientCases() {
               </li>
             ))}
           </ul>
+          {"image" in item && item.image ? (
+            <button type="button" className="p-cases-shot" onClick={() => setPhotoOpen(true)}>
+              <img src={sitePath(item.image)} alt={item.imageAlt} />
+            </button>
+          ) : null}
         </div>
         <div className="p-cases-copy">
           <p>{item.lead}</p>
@@ -108,6 +127,14 @@ export function ClientCases() {
           </ul>
         </div>
       </article>
+      {photoOpen && "image" in item && item.image ? (
+        <div className="p-cases-light" role="dialog" aria-modal="true" aria-label={item.imageAlt}>
+          <button type="button" className="p-cases-light-x" aria-label="Закрыть фотографию" onClick={() => setPhotoOpen(false)}>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" /></svg>
+          </button>
+          <img src={sitePath(item.image)} alt={item.imageAlt} />
+        </div>
+      ) : null}
     </section>
   );
 }
