@@ -34,7 +34,11 @@ export function ZharProject({ project, next }: { project: Project; next: Project
         </div>
       </section>
 
-      <ProjectTalk project={project} />
+      <ProjectTalk
+        project={project}
+        image={shot("presentation-poster")}
+        video="/assets/portfolio/zhar-ptitsa/presentation.mp4"
+      />
 
       <section className="pp-portrait">
         <img src={shot("entrance-preview")} alt="Центральный вход в деревянный корпус банного комплекса «Жар-Птица»" />
