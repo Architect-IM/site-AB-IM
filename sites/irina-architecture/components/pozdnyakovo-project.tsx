@@ -19,7 +19,7 @@ export function PozdnyakovoProject({ project, next }: { project: Project; next: 
           <p className="pp-hero-quote">Симметрия с четырёх сторон</p>
         </div>
         <div className={styles.shot}>
-          <img src={image("facade")} alt="Симметричный кирпичный фасад дома в Поздняково целиком" fetchPriority="high" />
+          <img src={image("hero-facade-terrace")} alt="Симметричный кирпичный фасад дома в Поздняково целиком" fetchPriority="high" />
         </div>
       </section>
 

@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import type { Essay } from "@/lib/essays";
 import { sitePath } from "@/lib/site-path";
+import { MmzCover } from "./mmz-cover";
 import { productTags, projects, type ProductTagId } from "@/lib/projects";
 
 const sides = [
@@ -14,7 +16,9 @@ function tagOf(id: string) {
   return productTags.find((tag) => tag.id === id);
 }
 
-export function PortfolioGrid() {
+type CardIntro = Pick<Essay, "label" | "heroTitle" | "quote" | "showQuoteDash">;
+
+export function PortfolioGrid({ intros }: { intros: Partial<Record<string, CardIntro>> }) {
   const [side, setSide] = useState<(typeof sides)[number][0]>("all");
   const [tag, setTag] = useState<ProductTagId | "">("");
 
@@ -48,19 +52,26 @@ export function PortfolioGrid() {
       {visible.length === 0 ? <p className="portfolio-empty">Таких работ пока нет.</p> : null}
       <div className="portfolio-grid">
         {visible.map((project, index) => (
-          <article key={project.slug} className="work-card">
+          <article key={project.slug} id={`project-${project.slug}`} className="work-card">
             <a href={sitePath(`/portfolio/${project.slug}`)}>
               <div className={`work-image media-frame${project.slug === "dobrograd" ? " work-image-dobrograd" : ""}`}>
-                <img src={sitePath(`/assets/${"portfolioImage" in project ? project.portfolioImage : project.image}.jpg`)} alt={project.name} loading={index === 0 ? "eager" : "lazy"} style={{ objectPosition: "portfolioImagePosition" in project ? project.portfolioImagePosition : "imagePosition" in project ? project.imagePosition : undefined }} />
+                {project.slug === "mmz" ? <MmzCover layout="card" /> : (
+                  <img
+                    src={sitePath(`/assets/${"portfolioImage" in project ? project.portfolioImage : project.image}.jpg`)}
+                    alt={project.name}
+                    loading={index === 0 ? "eager" : "lazy"}
+                    style={{ objectPosition: "portfolioImagePosition" in project ? project.portfolioImagePosition : "imagePosition" in project ? project.imagePosition : undefined }}
+                  />
+                )}
                 <span className="image-tag">{project.year ? `${project.status} · ${project.year}` : project.status}</span>
                 <span className="work-view">Смотреть</span>
               </div>
             </a>
             <div className="work-meta">
               <div>
-                {project.tags.length === 0 ? <span className="project-kicker">{project.category} · {project.place}</span> : null}
-                <h2><a href={sitePath(`/portfolio/${project.slug}`)}>{project.name}</a></h2>
-                <p className="work-quote">— {project.caption}</p>
+                {project.tags.length === 0 ? <span className="project-kicker">{intros[project.slug]?.label ?? <>{project.category} · {project.place}</>}</span> : null}
+                <h2><a href={sitePath(`/portfolio/${project.slug}`)}>{intros[project.slug]?.heroTitle ?? project.name}</a></h2>
+                <p className="work-quote">{intros[project.slug]?.showQuoteDash !== false && "— "}{intros[project.slug]?.quote ?? project.caption}</p>
                 {project.tags.length ? (
                   <ul className="work-tags">
                     {project.tags.map((id) => {
