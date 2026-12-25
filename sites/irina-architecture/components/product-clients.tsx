@@ -1,5 +1,6 @@
 import { sitePath } from "@/lib/site-path";
 import { projects } from "@/lib/projects";
+import { MmzCover } from "./mmz-cover";
 
 export function ProductClients({ slug, slugs }: { slug?: string; slugs?: string[] }) {
   const ids = slugs ?? (slug ? [slug] : []);
@@ -11,7 +12,9 @@ export function ProductClients({ slug, slugs }: { slug?: string; slugs?: string[
       <div>
         {shown.map((project) => (
           <a href={sitePath(`/portfolio/${project.slug}`)} key={project.slug}>
-            <img src={sitePath(`/assets/${project.image}.jpg`)} alt="" style={"imagePosition" in project && project.imagePosition ? { objectPosition: project.imagePosition } : undefined} />
+            {project.slug === "mmz" ? <MmzCover layout="client" /> : (
+              <img src={sitePath(`/assets/${project.image}.jpg`)} alt="" style={"imagePosition" in project && project.imagePosition ? { objectPosition: project.imagePosition } : undefined} />
+            )}
             <h3>{project.name}</h3>
             <p>— {project.caption}</p>
           </a>

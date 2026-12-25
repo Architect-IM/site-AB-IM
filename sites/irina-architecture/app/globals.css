@@ -1408,6 +1408,7 @@ p {text-wrap:pretty}
 .work-card:nth-child(even) .work-image {aspect-ratio:1/1.25}
 .work-card {display:block;min-width:0}
 .work-card:hover img {transform:scale(1.03);filter:saturate(.9)}
+#project-uspenskiy-chita .work-image img {transform-origin: center top}
 .work-image-dobrograd img {
   --card-focus-x:55%;--card-focus-y:58%;--card-zoom:1.9;
   position:absolute;width:calc(100% * var(--card-zoom));height:calc(100% * var(--card-zoom));max-width:none;
@@ -2413,6 +2414,42 @@ textarea.form-input {resize:vertical;min-height:135px}
 .pp-nerl .pp-hero-copy h1{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(38px,7.4vw,110px);font-weight:500;line-height:1;letter-spacing:-.025em}
 .pp-gostec .pp-hero-copy h1{font-family:"Gostec Lettering",Onest,sans-serif;font-size:clamp(76px,14vw,184px);font-weight:400;font-synthesis:none;line-height:1;letter-spacing:0;text-transform:uppercase}
 .pp-hero-quote{margin:0;font-size:clamp(22px,2.4vw,34px);line-height:1.25;letter-spacing:-.03em;max-width:16em}
+.pp-hero[data-project="kadala"]{
+  --title-top:32px;--title-size:min(7.8cqw,12.5cqh,120px);
+  container:kadala-hero / size;height:calc(100svh - var(--header-h));min-height:max(360px,37vw);
+  overflow:hidden;align-items:stretch;
+}
+/* Two registered layers of the same 1402 × 1122 photograph. The finial at y=419
+   meets the second line of type, within the limits of the available crop. */
+.pp-hero[data-project="kadala"] > img,
+.pp-kadala-domes{
+  --photo-h:max(100cqh,100cqw * 1122 / 1402);
+  --finial:calc(var(--title-top) + 27px + 1.57 * var(--title-size));
+  position:absolute;inset:auto;left:11%;translate:-11% 0;
+  width:calc(var(--photo-h) * 1402 / 1122);height:var(--photo-h);max-width:none;
+  top:clamp(100cqh - var(--photo-h),var(--finial) - var(--photo-h) * 419 / 1122,0px);
+}
+.pp-kadala-domes{z-index:1;pointer-events:none}
+.pp-hero[data-project="kadala"]::after{
+  background:linear-gradient(to bottom,rgba(22,23,27,.56),rgba(22,23,27,.34) 28%,transparent 55%,rgba(22,23,27,.72));
+}
+.pp-hero[data-project="kadala"] .pp-hero-copy{
+  display:flex;flex-direction:column;width:100%;min-width:0;max-width:none;
+  padding-top:var(--title-top);padding-bottom:min(64px,7cqh);
+}
+.pp-hero[data-project="kadala"] .section-label{line-height:17px}
+.pp-hero[data-project="kadala"] h1{
+  font-size:var(--title-size);max-width:10.5em;line-height:.94;hyphens:none;text-wrap:balance;
+}
+.pp-hero[data-project="kadala"] .pp-hero-quote{margin-top:auto}
+@media(max-width:700px){.pp-hero[data-project="kadala"]{--title-top:28px}}
+@container kadala-hero (max-aspect-ratio:1/1){
+  .pp-hero[data-project="kadala"] h1{
+    max-width:8em;font-size:min(12cqw,8.25cqh);
+    line-height:clamp(.95em,9.25cqh - 13px,1.1em);
+    margin-top:clamp(10px,37cqh - 45px - 4.1em,52px);
+  }
+}
 .pp-pokrovskiy .pp-hero-copy .pp-client-logo{
   position:static;inset:auto;z-index:auto;
   display:block;width:clamp(160px,min(22vw,28svh),260px);height:auto;
@@ -2452,12 +2489,16 @@ textarea.form-input {resize:vertical;min-height:135px}
 .pp-open h2{margin:0;max-width:9em;font-size:clamp(48px,6.4vw,92px);font-weight:500;letter-spacing:-.055em;line-height:.92}
 .pp-open-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;margin-top:36px;max-width:980px}
 .pp-open-grid p{margin:0;font-size:18px;line-height:1.55}
+.pp-open-column p + p{margin-top:1em}
+.pp-hero[data-project="kadala"] ~ .pp-open h2{text-wrap:balance}
 .pp-portrait{display:grid;grid-template-columns:.9fr 1.1fr;min-height:88vh;background:#16171b;color:#fbfbf9}
 .pp-portrait img{width:100%;height:100%;min-height:70vh;object-fit:cover;object-position:center 20%}
 .pp-portrait div{display:flex;flex-direction:column;justify-content:center;padding:48px 64px}
 .pp-portrait .pp-kicker{color:#b9b9b6}
 .pp-nerl .pp-portrait{background:#f3f1ec;color:var(--ink)}
+.pp-hero[data-project="kadala"] ~ .pp-portrait{background:#f3f1ec;color:var(--ink)}
 .pp-nerl .pp-portrait .pp-kicker{color:var(--muted)}
+.pp-hero[data-project="kadala"] ~ .pp-portrait .pp-kicker{color:var(--muted)}
 .pp-portrait p:last-child{margin:0;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(18px,1.5vw,23px);line-height:1.5;letter-spacing:0}
 .pp-photo-screen{margin:0;width:100%;height:calc(100vh - var(--header-h));height:calc(100svh - var(--header-h));overflow:hidden;scroll-margin-top:var(--header-h)}
 .pp-photo-screen img{width:100%;height:100%;object-fit:cover}
@@ -2549,6 +2590,9 @@ textarea.form-input {resize:vertical;min-height:135px}
 .pp-products a:nth-child(odd){padding-right:32px}
 .pp-products a:nth-child(even){padding-left:32px;border-left:1px solid var(--line)}
 .pp-products a:last-child{grid-column:1 / -1;border-left:0;padding-left:0}
+@media(min-width:801px){
+  .pp-hero[data-project="kadala"] ~ .pp-products a:last-child:nth-child(even){grid-column:auto;border-left:1px solid var(--line);padding-left:32px}
+}
 .pp-products span{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#686963}
 .pp-products strong{font-size:clamp(26px,2.6vw,38px);font-weight:500;letter-spacing:-.04em;line-height:1.1}
 .pp-products a:hover strong{text-decoration:underline;text-underline-offset:4px}
@@ -2562,8 +2606,55 @@ textarea.form-input {resize:vertical;min-height:135px}
 .pp-ruza .pp-work img{position:absolute;inset:0;z-index:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:center top}
 .pp-ruza .pp-work::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(251,251,249,.9) 0%,rgba(251,251,249,.62) 18%,rgba(251,251,249,0) 42%)}
 .pp-ruza .pp-work div{position:relative;z-index:2;max-width:34rem;padding:48px var(--side) 56px}
+.pp-hero[data-project="kadala"] ~ .pp-path h2,
 .pp-ruza .pp-work h2{margin:0 0 16px;max-width:8em;font-size:clamp(40px,4.4vw,68px);font-weight:500;letter-spacing:-.05em;line-height:.98;color:#16171b}
 .pp-ruza .pp-work p{max-width:28em;color:#1c1c1a}
+.pp-hero[data-project="kadala"] ~ .pp-path{
+  position:relative;isolation:isolate;overflow:hidden;container-type:inline-size;background:var(--paper);
+  display:flex;align-items:flex-end;justify-content:flex-end;
+  min-height:calc(100svh - var(--header-h));
+}
+.pp-hero[data-project="kadala"] ~ .pp-path > img{
+  position:absolute;top:0;left:0;z-index:-2;
+  height:100%;min-height:0;width:auto;max-width:none;object-fit:contain;
+  /* Preserve the left porch even when the copy increases the section height. */
+  translate:clamp(-7%,40cqw - 40%,0px) 0;
+}
+.pp-path-scenery{position:absolute;inset:0;z-index:-1;container:kadala-scenery / size;pointer-events:none}
+.pp-path-scenery > span{display:none}
+/* Keep the daylight colours consistent across the photograph and its wide-screen edge. */
+.pp-hero[data-project="kadala"] ~ .pp-path > img,
+.pp-path-scenery > span{filter:saturate(1.14)}
+/* Only extend the landscape in the right third on screens wider than the photo. */
+@container kadala-scenery (min-aspect-ratio:1672/941){
+  .pp-path-scenery > span{
+    display:block;position:absolute;inset:0 0 0 calc(100cqh * 1672 / 941 * 2 / 3);
+    background-position:right center;background-size:300% 100%;background-repeat:no-repeat;
+  }
+}
+.pp-hero[data-project="kadala"] ~ .pp-path > div{
+  position:relative;width:min(40vw,38rem);padding:min(3.5svh,48px) var(--side) min(4svh,56px) min(3vw,44px);background:transparent;
+}
+.pp-hero[data-project="kadala"] ~ .pp-path > div::before{
+  content:"";position:absolute;inset:-12svh 0 0 -7vw;z-index:-1;pointer-events:none;
+  background:linear-gradient(to left,rgba(251,251,249,.76),rgba(251,251,249,.62) 64%,transparent);
+  mask-image:linear-gradient(to bottom,transparent,#000 calc(12svh + min(3.5svh,48px)));
+}
+.pp-hero[data-project="kadala"] ~ .pp-path .pp-kicker{color:var(--ink-soft)}
+.pp-hero[data-project="kadala"] ~ .pp-path div > p:not(.pp-kicker){max-width:28em;color:#1c1c1a;font-size:18px;line-height:1.48}
+@media(max-width:650px),(max-aspect-ratio:1/1){
+  .pp-hero[data-project="kadala"] ~ .pp-portrait,
+  .pp-hero[data-project="kadala"] ~ .pp-portrait > img{min-height:0}
+}
+@media(max-width:1000px),(max-aspect-ratio:13/10){
+  .pp-hero[data-project="kadala"] ~ .pp-path{display:block;min-height:0}
+  .pp-hero[data-project="kadala"] ~ .pp-path > img{
+    position:static;translate:none;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:24% center;
+  }
+  .pp-hero[data-project="kadala"] ~ .pp-path > div{width:100%;padding:32px var(--side) 0}
+  .pp-hero[data-project="kadala"] ~ .pp-path div > p:not(.pp-kicker){max-width:38em;line-height:1.55}
+  .pp-hero[data-project="kadala"] ~ .pp-path > div::before,.pp-path-scenery{display:none}
+}
 .pp-ruza .pp-moves{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(220px,280px);grid-template-rows:minmax(0,1fr);align-items:stretch;gap:16px 18px;height:calc(100svh - var(--header-h));padding:14px var(--side)}
 .pp-ruza .pp-ruza-moves{display:flex;flex-direction:column;justify-content:space-between;gap:16px;height:100%;min-height:0}
 .pp-ruza .pp-moves h3{margin:10px 0 0;font-size:clamp(20px,1.5vw,26px);line-height:1.12}
@@ -2579,8 +2670,6 @@ textarea.form-input {resize:vertical;min-height:135px}
 .pp-saburovo .pp-work h2{margin:0 0 22px;max-width:16em;font-size:clamp(28px,2.8vw,44px);font-weight:500;letter-spacing:-.04em;line-height:1.08}
 .pp-ples .pp-path{min-height:78vh}
 .pp-ples .pp-path img{min-height:60vh}
-.pp-ples .pp-plan{background:#f3f1ec;padding:36px var(--side) 8px}
-.pp-ples .pp-plan img{display:block;width:100%;height:auto;max-height:78vh;margin:0 auto;object-fit:contain;background:#f3f1ec}
 .pp-novoe .pp-hero img{object-position:center 46%}
 .pp-novoe .pp-path img{object-position:center 42%}
 .pp-saburovo a.pp-ext{text-decoration:underline;text-underline-offset:3px}
