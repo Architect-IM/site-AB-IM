@@ -1731,8 +1731,8 @@ main:has(.marketing-nav){overflow:visible}
 }
 .p-take-wide img{aspect-ratio:3/2;max-height:440px}
 .p-take-wide video{max-height:440px}
-.chita-intro{display:grid;grid-template-columns:clamp(34vw,61svh,43vw) minmax(0,1fr);align-items:center;gap:6vw;padding-right:var(--side)}
-.chita-intro img{grid-area:1/1;display:block;width:100%;height:clamp(50vw,calc(100svh - var(--header-h)),68vw);object-fit:cover;object-position:50% 50%}
+.chita-intro{display:grid;grid-template-columns:minmax(0,1fr) clamp(34vw,61svh,43vw);align-items:center;gap:6vw;padding-left:var(--side)}
+.chita-intro img{display:block;width:100%;height:clamp(50vw,calc(100svh - var(--header-h)),68vw);object-fit:cover;object-position:50% 50%}
 .chita-intro-copy{padding-block:40px}
 .chita-intro h1{margin:clamp(40px,5vw,80px) 0 clamp(24px,3vw,48px);font-size:clamp(60px,8.7vw,172px);font-weight:500;letter-spacing:-.07em;line-height:1.02;text-wrap:balance}
 .chita-intro-copy>p:last-child{margin:0;max-width:25em;font-size:clamp(18px,1.55vw,26px);line-height:1.5;text-wrap:pretty}
