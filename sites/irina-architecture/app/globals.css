@@ -1408,6 +1408,7 @@ p {text-wrap:pretty}
 .work-card:nth-child(even) .work-image {aspect-ratio:1/1.25}
 .work-card {display:block;min-width:0}
 .work-card:hover img {transform:scale(1.03);filter:saturate(.9)}
+#project-uspenskiy-chita .work-image img {transform-origin: center top}
 .work-image-dobrograd img {
   --card-focus-x:55%;--card-focus-y:58%;--card-zoom:1.9;
   position:absolute;width:calc(100% * var(--card-zoom));height:calc(100% * var(--card-zoom));max-width:none;
