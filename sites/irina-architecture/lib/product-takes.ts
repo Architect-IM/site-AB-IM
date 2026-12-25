@@ -1,4 +1,4 @@
-export type TakeKind = "right" | "left" | "wide" | "note" | "reel" | "review" | "moves" | "route" | "pairs" | "sheets" | "forks" | "duo";
+export type TakeKind = "vault" | "right" | "left" | "wide" | "note" | "reel" | "review" | "moves" | "route" | "pairs" | "sheets" | "forks" | "duo";
 
 export type TakeFrame = { src: string; wide?: boolean; narrow?: boolean };
 
@@ -8,12 +8,10 @@ export type ProductTake = {
   kind: TakeKind;
   image?: string;
   imageAlt?: string;
-  imagePresentation?: "calculation" | "calculation-full";
   caption?: string;
   eyebrow?: string;
   planting?: boolean;
   brief?: "ventilation";
-  legend?: { tone: "high" | "low" | "void" | "shift"; label: string }[];
   caseStudy?: { title: string; paragraphs: string[]; href?: string; hrefLabel?: string };
   quote?: { text: string; name: string; role: string; image: string };
   link?: { phrase: string; href: string };
@@ -57,6 +55,18 @@ const customerReview: ProductTake = {
   logo: "/assets/dobrograd-logo.png",
   sign: "Верещагин Вадим Сергеевич",
   signMeta: "Руководитель проектов",
+};
+
+const chitaTemple = "Успенском храме в Чите";
+
+export const chitaCalculation: ProductTake = {
+  kind: "vault",
+  title: "Расчётное обоснование",
+  text: [
+    "Каждое сечение и узел приняты расчётом. Нормы уже держат свой запас — сверх него не перезакладываем: лишняя прочность не делает объект надёжнее, она делает его тяжелее и дороже. Спецификация полная, на площадке ставят то, что посчитано.",
+    `В ${chitaTemple} кирпичный барабан под куполом опирается на восемь железобетонных арок. Толщина кладки — 1,16 м. Мы собрали арки, своды и колонны в одной модели и проверили, как они работают вместе. Учли вес конструкций, снег на кровле и три направления ветра.`,
+    "Сколько арматуры нужно для свода толщиной 200 мм? Смотря где. На анимации видно, что у края круглого проёма и в середине пролёта усилия разные. Для каждого участка мы рассчитали верхнее и нижнее армирование в двух направлениях. Так мы можем усилить отдельные участки, не добавляя лишнюю сталь по всей площади свода.",
+  ].join("\n\n"),
 };
 
 export const productTakes: Record<string, { takes: ProductTake[]; works: string[] }> = {
@@ -106,19 +116,8 @@ export const productTakes: Record<string, { takes: ProductTake[]; works: string[
     works: works.stageR,
     takes: [
       {
-        kind: "right",
-        title: "Расчётное обоснование",
-        text: "Каждое сечение и узел приняты расчётом. Нормы уже держат свой запас — сверх него не перезакладываем: лишняя прочность не делает объект надёжнее, она делает его тяжелее и дороже. Спецификация полная, на площадке ставят то, что посчитано.",
-        image: "/assets/bureau/stage-r/central-vaults.gif",
-        imageAlt: "Анимация расчётной модели центральных сводов",
-        imagePresentation: "calculation",
-        caption: "Центральные своды · расчётная модель (SCAD Office)",
-        legend: [
-          { tone: "low", label: "Светлее — усилие ниже" },
-          { tone: "high", label: "Темнее — усилие выше" },
-          { tone: "void", label: "Белое поле — проём" },
-          { tone: "shift", label: "Смена оттенка — другое сочетание нагрузок" },
-        ],
+        ...chitaCalculation,
+        link: { phrase: chitaTemple, href: "/portfolio/uspenskiy-chita/#calculation" },
       },
       {
         kind: "reel",

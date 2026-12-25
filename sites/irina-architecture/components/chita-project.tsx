@@ -1,4 +1,6 @@
 import { sitePath } from "@/lib/site-path";
+import { chitaCalculation } from "@/lib/product-takes";
+import { TakeBlock } from "@/components/stage-standard";
 import { NextProject } from "@/components/next-project";
 import type { projects } from "@/lib/projects";
 
@@ -39,6 +41,8 @@ export function ChitaProject({ project, next }: { project: Project; next: Projec
           <p>Андрей Стрельцов<span>Главный конструктор бюро</span></p>
         </figcaption>
       </figure>
+
+      <TakeBlock take={chitaCalculation} />
 
       <NextProject next={next} />
     </main>

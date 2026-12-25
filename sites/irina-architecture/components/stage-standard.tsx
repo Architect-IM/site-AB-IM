@@ -3,6 +3,7 @@ import { projects } from "@/lib/projects";
 import type { ReactNode } from "react";
 import type { BureauProduct } from "@/lib/bureau-products";
 import { productStory, type ProductTake } from "@/lib/product-takes";
+import { ChitaVault } from "@/components/chita-vault";
 import { ClientCases } from "@/components/client-cases";
 import { TzBrief } from "@/components/tz-brief";
 import { AgoPlanting } from "@/components/ago-planting";
@@ -51,7 +52,7 @@ function takeClass(take: ProductTake) {
   return `p-take${solo}`;
 }
 
-function TakeBlock({ take }: { take: ProductTake }) {
+export function TakeBlock({ take }: { take: ProductTake }) {
   if ((take.kind === "route" || take.kind === "pairs" || take.kind === "sheets" || take.kind === "forks") && take.steps) {
     return (
       <section className={`p-city p-${take.kind}`} aria-label={take.title}>
@@ -189,7 +190,10 @@ function TakeBlock({ take }: { take: ProductTake }) {
       ))}
     </div>
   );
-  const image = take.brief === "ventilation" ? (
+  const vault = take.kind === "vault";
+  const image = vault ? (
+    <ChitaVault />
+  ) : take.brief === "ventilation" ? (
     <TzBrief />
   ) : take.board ? (
     <aside className="chita-board">
@@ -215,30 +219,15 @@ function TakeBlock({ take }: { take: ProductTake }) {
     <figure className="p-take-media">
       {take.image.endsWith(".mp4") ? (
         <video src={sitePath(take.image)} autoPlay muted loop playsInline />
-      ) : take.imagePresentation ? (
-        <div className={`p-take-calculation${take.imagePresentation === "calculation-full" ? " p-take-calculation--full" : ""}`}>
-          <img src={sitePath(take.image)} alt={take.imageAlt ?? ""} />
-        </div>
       ) : (
         <img src={sitePath(take.image)} alt={take.imageAlt ?? ""} />
       )}
-      {take.caption || take.legend ? (
-        <figcaption className={take.legend ? "calc-key" : undefined}>
-          {take.caption ? <strong>{take.caption}</strong> : null}
-          {take.legend ? (
-            <ul>
-              {take.legend.map((item) => (
-                <li key={item.label}><i className={`is-${item.tone}`} /><span>{item.label}</span></li>
-              ))}
-            </ul>
-          ) : null}
-        </figcaption>
-      ) : null}
+      {take.caption ? <figcaption><strong>{take.caption}</strong></figcaption> : null}
     </figure>
   ) : null;
 
   return (
-    <section id={take.brief ? "tz" : undefined} className={`${takeClass(take)}${take.caseStudy ? " p-take-case-study" : ""}${take.board || take.link || take.links ? " p-take-exhibit" : ""}`}>
+    <section id={vault ? "calculation" : take.brief ? "tz" : undefined} className={`${takeClass(take)}${take.caseStudy ? " p-take-case-study" : ""}${vault || take.board || take.link || take.links ? " p-take-exhibit" : ""}`}>
       {imageFirst ? image : copy}
       {imageFirst ? copy : image}
       {take.caseStudy ? (
