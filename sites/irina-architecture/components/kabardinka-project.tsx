@@ -11,7 +11,7 @@ const shot = (name: string) => sitePath(`/assets/portfolio/kabardinka/${name}.jp
 const products = [
   ["Визионерская концепция туристического комплекса", "Архитектор", "/napravleniya/hospitality/vision"],
   ["Маркетинг", "Бюро", "/bureau/uslugi/marketing"],
-  ["АГО — комплект под градсовет", "Бюро", "/bureau/uslugi/ago"],
+  ["АГО для согласований", "Бюро", "/bureau/uslugi/ago"],
 ] as const;
 
 export function KabardinkaProject({ project, next }: { project: Project; next: Project }) {

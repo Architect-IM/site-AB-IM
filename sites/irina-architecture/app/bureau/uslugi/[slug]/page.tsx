@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { FinanceExample } from "@/components/finance-example";
 import { BrandPath } from "@/components/brand-path";
-import { MarketingNavOffset } from "@/components/marketing-nav-offset";
+import { MarketingStage } from "@/components/marketing-stage";
 import { ProductLead } from "@/components/product-lead";
 import { ProductClients } from "@/components/product-clients";
 import { StagePlace } from "@/components/stage-place";
@@ -61,7 +61,7 @@ function MarketingObject() {
   const comms = bureauProduct("comms")!;
 
   return (
-    <main id="content" className="inner-page bureau-page service-page">
+    <main id="content" className="inner-page bureau-page service-page marketing-screen">
       <section className="page-intro marketing-intro">
         <p className="section-label crumb-levels"><a href={sitePath("/")}>← На главную</a><a href={sitePath("/bureau#marketing")}>← Бюро</a></p>
       </section>
@@ -71,53 +71,56 @@ function MarketingObject() {
         name="Михаил Лункин"
         role="маркетолог бюро"
         image="/assets/finance-voice.jpg"
+        still
       />
 
-      <nav className="marketing-nav" aria-label="Три продукта">
-        <MarketingNavOffset />
-        <a href="#brand" aria-current="true"><span>01</span>{brand.title}</a>
-        <a href="#finance"><span>02</span>{finance.title}</a>
-        <a href="#comms"><span>03</span>{comms.title}</a>
-      </nav>
-
-      <article className="marketing-chapter" id="brand">
-        <section className="page-intro">
-          <p className="section-label">01</p>
-          <h2>{brand.title}</h2>
-          <p className="service-essence">{brand.essence}</p>
-        </section>
-        <section className="finance-method brand-method">
-          <h2>Как это делаем мы</h2>
-        </section>
-        <BrandPath />
-        <ProductClients slug="brand" />
-      </article>
-
-      <article className="marketing-chapter" id="finance">
-        <section className="page-intro">
-          <p className="section-label">02</p>
-          <h2>{finance.title}</h2>
-          <p className="service-essence">{finance.essence}</p>
-        </section>
-        <section className="finance-method">
-          <h2>Как это делается</h2>
-          <p>Мы проводим все необходимые интервью и расчёты: что за объект, какие решения уже есть, откуда берутся деньги и доход. Потом собираем все цифры в таблицы, перепроверяем их на достоверность и полноту. После этого показываем результат инфографикой на закрытом сайте проекта, который мы делаем для каждого заказчика и храним там этот архив всех данных по его проекту.</p>
-          <p className="finance-method-next">Ниже — пример простого расчёта эффективности модели бизнеса. Его можно делать сколь угодно подробно, но нельзя делать слабее. А часто нет и такого, даже когда инвестиции уже идут. Мы предлагаем считать.</p>
-        </section>
-        <FinanceExample />
-        <ProductClients slug="finance" />
-      </article>
-
-      <article className="marketing-chapter" id="comms">
-        <section className="page-intro">
-          <p className="section-label">03</p>
-          <h2>{comms.title}</h2>
-          <p className="service-essence">{comms.essence}</p>
-        </section>
-        <CommsSheet product={comms} />
-        <ProductClients slug="comms" />
-      </article>
-      <ProductClients slug="marketing" />
+      <MarketingStage
+        items={[
+          { id: "brand", num: "01", title: brand.title },
+          { id: "finance", num: "02", title: finance.title },
+          { id: "comms", num: "03", title: comms.title },
+        ]}
+        notes={{
+          brand: (
+            <article className="marketing-chapter" id="brand">
+              <section className="page-intro">
+                <p className="section-label">01</p>
+                <h2>{brand.title}</h2>
+                <p className="service-essence">{brand.essence}</p>
+              </section>
+              <section className="finance-method brand-method">
+                <h2>Как это делаем мы</h2>
+              </section>
+              <BrandPath />
+            </article>
+          ),
+          finance: (
+            <article className="marketing-chapter" id="finance">
+              <section className="page-intro">
+                <p className="section-label">02</p>
+                <h2>{finance.title}</h2>
+                <p className="service-essence">{finance.essence}</p>
+              </section>
+              <section className="finance-method">
+                <h2>Как это делается</h2>
+                <p>Мы проводим все необходимые интервью и расчёты: что за объект, какие решения уже есть, откуда берутся деньги и доход. Потом собираем все цифры в таблицы, перепроверяем их на достоверность и полноту. После этого показываем результат инфографикой на закрытом сайте проекта, который мы делаем для каждого заказчика и храним там этот архив всех данных по его проекту.</p>
+                <p className="finance-method-next">Ниже — пример простого расчёта эффективности модели бизнеса. Его можно делать сколь угодно подробно, но нельзя делать слабее. А часто нет и такого, даже когда инвестиции уже идут. Мы предлагаем считать.</p>
+              </section>
+              <FinanceExample />
+            </article>
+          ),
+          comms: (
+            <article className="marketing-chapter" id="comms">
+              <section className="page-intro">
+                <p className="section-label">03</p>
+                <h2>{comms.title}</h2>
+                <p className="service-essence">{comms.essence}</p>
+              </section>
+              <CommsSheet product={comms} />
+            </article>
+          ),
+        }}
+      />
     </main>
   );
 }
@@ -140,6 +143,14 @@ export default async function BureauService({ params }: Props) {
 
   const story = productStory(product.slug);
 
+  const lead = slug === "client" || slug === "general-designer"
+    ? { name: "Юрий Шелудько", role: "старший менеджер бюро", image: "/assets/yuri-sheludko.jpg" }
+    : product.groupId === "engineering"
+      ? { name: "Андрей Стрельцов", role: "Главный конструктор бюро", image: "/assets/andrey-streltsov.jpg" }
+      : product.groupId === "city"
+        ? { name: "Александра Глухова", role: "Главный архитектор проекта", image: "/assets/alexandra-glukhova.jpg" }
+        : { name: "Ирина Михейкина", role: "руководитель бюро", image: "/assets/portrait.jpg" };
+
   return (
     <main id="content" className={`inner-page bureau-page service-page${story ? " stage-page" : ""}`}>
       <section className="page-intro">
@@ -148,9 +159,9 @@ export default async function BureauService({ params }: Props) {
       <ProductLead
         title={product.title}
         quote={product.essence}
-        name={product.groupId === "engineering" ? "Иван Иванов" : product.groupId === "city" ? "Пётр Петров" : "Ирина Михейкина"}
-        role={product.groupId === "engineering" ? "Главный конструктор бюро" : product.groupId === "city" ? "Главный градостроитель бюро" : "руководитель бюро"}
-        image={product.groupId === "engineering" ? "/assets/constructor-ivan.jpg" : product.groupId === "city" ? "/assets/planner-pyotr.jpg" : "/assets/portrait.jpg"}
+        name={lead.name}
+        role={lead.role}
+        image={lead.image}
         featured={Boolean(story)}
       />
       {story ? <StagePlace title={product.title} /> : null}

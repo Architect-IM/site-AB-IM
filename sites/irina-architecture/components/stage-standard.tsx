@@ -1,7 +1,30 @@
 import { sitePath } from "@/lib/site-path";
 import { projects } from "@/lib/projects";
+import type { ReactNode } from "react";
 import type { BureauProduct } from "@/lib/bureau-products";
 import { productStory, type ProductTake } from "@/lib/product-takes";
+import { ChitaVault } from "@/components/chita-vault";
+import { ClientCases } from "@/components/client-cases";
+import { TzBrief } from "@/components/tz-brief";
+import { AgoPlanting } from "@/components/ago-planting";
+
+function linkedText(paragraph: string, links: { phrase: string; href: string }[]): ReactNode {
+  const hits = links
+    .map((link) => ({ link, at: paragraph.indexOf(link.phrase) }))
+    .filter((hit) => hit.at >= 0)
+    .sort((a, b) => a.at - b.at);
+  if (!hits.length) return paragraph;
+  const nodes: ReactNode[] = [];
+  let cursor = 0;
+  hits.forEach(({ link, at }) => {
+    if (at < cursor) return;
+    nodes.push(paragraph.slice(cursor, at));
+    nodes.push(<a key={`${link.phrase}-${at}`} href={sitePath(link.href)}>{link.phrase}</a>);
+    cursor = at + link.phrase.length;
+  });
+  nodes.push(paragraph.slice(cursor));
+  return nodes;
+}
 
 const worksFor: Record<string, string> = {
   "stage-p": "Стадия П",
@@ -10,11 +33,10 @@ const worksFor: Record<string, string> = {
   spatial: "Объёмно-планировочные решения",
   feasibility: "ТЭО",
   sketch: "Эскизная концепция",
-  analysis: "Предпроектный анализ",
-  brief: "Разработка ТЗ",
   ago: "АГО",
-  consulting: "Консалтинг",
+  roadmap: "Дорожная карта",
   client: "Технический заказчик",
+  "general-designer": "Генеральный проектировщик",
   cm: "Управление строительством",
   supervision: "Авторский надзор",
 };
@@ -22,13 +44,15 @@ const worksFor: Record<string, string> = {
 const quietLabels = ["Для кого и когда", "Что в результате?", "Как работаем", "Почему это важно", "Формат и следующий шаг"] as const;
 
 function takeClass(take: ProductTake) {
+  const solo = take.eyebrow && !take.image && !take.brief && !take.board ? " p-take-solo" : "";
+  if (take.brief) return "p-take p-take-brief";
   if (take.kind === "left") return "p-take p-take-left";
   if (take.kind === "wide") return "p-take p-take-wide";
   if (take.kind === "note") return "p-take p-take-note";
-  return "p-take";
+  return `p-take${solo}`;
 }
 
-function TakeBlock({ take }: { take: ProductTake }) {
+export function TakeBlock({ take }: { take: ProductTake }) {
   if ((take.kind === "route" || take.kind === "pairs" || take.kind === "sheets" || take.kind === "forks") && take.steps) {
     return (
       <section className={`p-city p-${take.kind}`} aria-label={take.title}>
@@ -90,13 +114,28 @@ function TakeBlock({ take }: { take: ProductTake }) {
     );
   }
 
+  if (take.planting) return <AgoPlanting />;
+
+  if (take.columns?.length) {
+    return (
+      <section className="p-take p-take-columns" aria-label={take.title}>
+        <h2>{take.title}</h2>
+        <div>
+          {take.columns.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        </div>
+      </section>
+    );
+  }
+
   if (take.kind === "reel") {
     return (
-      <section className="p-reel" aria-label={take.title}>
-        <div className="p-reel-copy">
-          <h2>{take.title}</h2>
-          {take.text ? <p>{take.text}</p> : null}
-        </div>
+      <section className={`p-reel${take.title || take.text ? "" : " p-reel-bare"}`} aria-label={take.title || "Кадры"}>
+        {take.title || take.text ? (
+          <div className="p-reel-copy">
+            {take.title ? <h2>{take.title}</h2> : null}
+            {take.text ? <p>{take.text}</p> : null}
+          </div>
+        ) : null}
         <div className="p-reel-track">
           {take.frames?.map((frame) => (
             <img
@@ -140,28 +179,75 @@ function TakeBlock({ take }: { take: ProductTake }) {
     );
   }
 
+  const links = take.links ?? (take.link ? [take.link] : []);
   const imageFirst = take.kind === "left" || take.kind === "wide";
   const copy = (
     <div>
+      {take.eyebrow ? <p className="p-take-eyebrow">{take.eyebrow}</p> : null}
       <h2>{take.title}</h2>
-      {take.text ? <p>{take.text}</p> : null}
+      {take.text.split(/\n\n+/).filter(Boolean).map((paragraph) => (
+        <p key={paragraph}>{linkedText(paragraph, links)}</p>
+      ))}
     </div>
   );
-  const image = take.image ? (
+  const vault = take.kind === "vault";
+  const image = vault ? (
+    <ChitaVault />
+  ) : take.brief === "ventilation" ? (
+    <TzBrief />
+  ) : take.board ? (
+    <aside className="chita-board">
+      <img src={sitePath(take.board.image)} alt={take.board.alt} />
+      <div className="chita-key">
+        <div className="chita-modes">
+          <span>{take.board.modesLabel}</span>
+          <p>{take.board.modes[0]}<i>→</i>{take.board.modes[1]}</p>
+        </div>
+      </div>
+      <div className="chita-notes">
+        <dl>
+          {take.board.stats.map((stat) => (
+            <div key={stat.value}>
+              <dt>{stat.value}</dt>
+              <dd>{stat.label}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </aside>
+  ) : take.image ? (
     <figure className="p-take-media">
       {take.image.endsWith(".mp4") ? (
         <video src={sitePath(take.image)} autoPlay muted loop playsInline />
       ) : (
-        <img src={sitePath(take.image)} alt="" />
+        <img src={sitePath(take.image)} alt={take.imageAlt ?? ""} />
       )}
-      {take.caption ? <figcaption>{take.caption}</figcaption> : null}
+      {take.caption ? <figcaption><strong>{take.caption}</strong></figcaption> : null}
     </figure>
   ) : null;
 
   return (
-    <section className={takeClass(take)}>
+    <section id={vault ? "calculation" : take.brief ? "tz" : undefined} className={`${takeClass(take)}${take.caseStudy ? " p-take-case-study" : ""}${vault || take.board || take.link || take.links ? " p-take-exhibit" : ""}`}>
       {imageFirst ? image : copy}
       {imageFirst ? copy : image}
+      {take.caseStudy ? (
+        <div className="p-take-case-note">
+          <h3>{take.caseStudy.title}</h3>
+          {take.caseStudy.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          {take.caseStudy.href ? (
+            <a className="p-take-case-link" href={sitePath(take.caseStudy.href)}>{take.caseStudy.hrefLabel}</a>
+          ) : null}
+        </div>
+      ) : null}
+      {take.quote ? (
+        <figure className="p-take-case-quote">
+          <img src={sitePath(take.quote.image)} alt="" />
+          <figcaption>
+            <blockquote>{take.quote.text}</blockquote>
+            <p>{take.quote.name}<span>{take.quote.role}</span></p>
+          </figcaption>
+        </figure>
+      ) : null}
     </section>
   );
 }
@@ -206,7 +292,7 @@ export function StageStandard({ product }: { product: BureauProduct }) {
       }
     });
     nodes.push({ key: "quiet-next", label: "Формат и следующий шаг", text: product.next });
-  } else if (product.slug === "feasibility" || product.slug === "sketch" || product.slug === "analysis" || product.slug === "brief" || product.slug === "ago" || product.slug === "consulting") {
+  } else if (product.slug === "feasibility" || product.slug === "sketch" || product.slug === "roadmap" || product.slug === "ago") {
     const quiets = [
       { label: "Для кого и когда", text: product.who },
       { label: "Что в результате?", text: product.gets },
@@ -249,10 +335,26 @@ export function StageStandard({ product }: { product: BureauProduct }) {
     }
   }
 
-  const visible = product.slug === "brief" ? nodes.filter((node) => node.label !== "Что в результате?") : nodes;
-  if (product.slug === "brief") {
+  const visible = nodes
+    .filter((node) => !(product.slug === "client" && node.label === "Формат и следующий шаг"))
+    .filter((node) => !(product.slug === "general-designer" && node.label === "Формат и следующий шаг"))
+    .filter((node) => !(product.slug === "roadmap" && node.label === "Формат и следующий шаг"))
+    .filter((node) => !(product.slug === "cm" && (node.label === "Как работаем" || node.label === "Формат и следующий шаг")));
+  if (product.slug === "client" || product.slug === "general-designer") {
     const whoAt = visible.findIndex((node) => node.label === "Для кого и когда");
     if (whoAt > 0) visible.unshift(visible.splice(whoAt, 1)[0]);
+  }
+  if (product.slug === "client") {
+    const pick = (match: (node: (typeof visible)[number]) => boolean) => visible.find(match);
+    const lead = [
+      pick((node) => node.label === "Для кого и когда"),
+      pick((node) => node.take?.title === "Весь комплект на месте."),
+      pick((node) => node.take?.kind === "reel"),
+      pick((node) => node.label === "Что в результате?"),
+      pick((node) => node.take?.kind === "sheets"),
+    ].filter((node) => node !== undefined);
+    const rest = visible.filter((node) => !lead.includes(node));
+    visible.splice(0, visible.length, ...lead, ...rest);
   }
   const shown = story.works
     .map((slug) => projects.find((item) => item.slug === slug))
@@ -270,6 +372,7 @@ export function StageStandard({ product }: { product: BureauProduct }) {
           </section>
         ),
       )}
+      {shown.length > 0 ? (
       <section className="p-works" aria-label="Проекты">
         <h2>{worksFor[product.slug] ?? product.title} для:</h2>
         <div>
@@ -283,6 +386,8 @@ export function StageStandard({ product }: { product: BureauProduct }) {
           ))}
         </div>
       </section>
+      ) : null}
+      {product.slug === "client" ? <ClientCases /> : null}
     </>
   );
 }

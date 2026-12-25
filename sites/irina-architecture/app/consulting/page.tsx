@@ -49,7 +49,7 @@ export default function Consulting() {
       </section>
 
       <section className={styles.panorama} aria-labelledby="audit-title">
-        <img className={styles.panoramaImage} src={sitePath("/assets/territory.jpg")} alt="Территория у реки: застройка, рельеф и ландшафт" loading="lazy" />
+        <img className={styles.panoramaImage} src={sitePath("/assets/vladimir-assumption-context.jpg")} alt="Успенский собор и панорама Владимира" loading="lazy" />
         <div className={styles.panoramaInner}>
           <div className={styles.copy}>
             <p className={styles.eyebrow}>02 / Увидеть риски. Найти возможности.</p>

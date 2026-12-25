@@ -41,7 +41,7 @@ export function ZharProject({ project, next }: { project: Project; next: Project
       />
 
       <section className="pp-portrait">
-        <img src={shot("existing")} alt="Действующий корпус «Жар-Птицы»" />
+        <img src={shot("entrance-preview")} alt="Центральный вход в деревянный корпус банного комплекса «Жар-Птица»" />
         <div>
           <p className="pp-kicker">Бюро</p>
           <h2>Четыре модуля за короткий срок.</h2>

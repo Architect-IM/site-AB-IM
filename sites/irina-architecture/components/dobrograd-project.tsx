@@ -2,6 +2,7 @@ import { sitePath } from "@/lib/site-path";
 import type { projects } from "@/lib/projects";
 import { ProjectTalk } from "@/components/project-talk";
 import { NextProject } from "@/components/next-project";
+import { AgoPlanting } from "@/components/ago-planting";
 
 type Project = (typeof projects)[number];
 type Part = "houses" | "restaurant";
@@ -9,7 +10,7 @@ type Part = "houses" | "restaurant";
 const photo = (name: string) => sitePath(`/assets/portfolio/dobrograd/${name}.jpg`);
 
 const houseProducts = [
-  ["АГО — комплект под градсовет", "Бюро", "/bureau/uslugi/ago"],
+  ["АГО для согласований", "Бюро", "/bureau/uslugi/ago"],
   ["Проектная документация — стадия П", "Бюро", "/bureau/uslugi/stage-p"],
   ["Рабочая документация — стадия Р", "Бюро", "/bureau/uslugi/stage-r"],
   ["Сопровождение строительства", "Бюро", "/bureau/uslugi/supervision"],
@@ -142,6 +143,8 @@ function Houses({ project }: { project: Project }) {
           <p>Провели композиционный анализ, получалось три дома. Для каждого дома подобрали свой ритм перепада по рельефу, чтобы это было мягко и органично. Самым сложным оказался дом по внутреннему радиусу улицы, на восемь секций, так как он внутренним фасадом выходил к пруду и активно просматривался с главной улицы посёлка.</p>
         </div>
       </section>
+
+      <AgoPlanting place="case" />
 
       <section className="pp-path">
         <img src={photo("01")} alt="Построенные дома второй очереди зимой" />
