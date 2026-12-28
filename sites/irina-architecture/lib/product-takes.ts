@@ -52,7 +52,7 @@ const works = {
 export const znamenieScan = {
   image: "/assets/survey-orbit.mp4",
   caption: "Лазерное сканирование храма иконы Божией Матери «Знамение»",
-  captionNote: "По облаку из 220 млн точек подготовили обмерный план, фасады и разрезы храма.",
+  captionNote: "По облаку из 220 млн точек мы подготовили обмерный план, фасады и разрезы храма.",
 };
 
 const customerReview: ProductTake = {
