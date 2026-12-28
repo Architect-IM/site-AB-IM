@@ -1,4 +1,4 @@
-export type TakeKind = "vault" | "right" | "left" | "wide" | "note" | "reel" | "review" | "moves" | "route" | "pairs" | "sheets" | "forks" | "duo" | "aleksandrov";
+export type TakeKind = "vault" | "right" | "left" | "wide" | "note" | "reel" | "review" | "moves" | "route" | "pairs" | "sheets" | "forks" | "duo" | "aleksandrov" | "chocolate";
 
 export type TakeFrame = { src: string; wide?: boolean; narrow?: boolean };
 
@@ -221,6 +221,11 @@ export const productTakes: Record<string, { takes: ProductTake[]; works: string[
         kind: "aleksandrov",
         title: "Нормативная экспертиза.",
         text: "Техникой дело не кончается, и часто она и не главное. С удовольствием поможем разобрать правовой статус: земля, обременения, охранная зона, что можно перестроить, чем можно а чем нельзя пользоваться. Смотрим экономику — ремонт, усиление или новый функционал, и что из этого тянет деньги, а что их возвращает. Художественную ценность оцениваем не по строчке в реестре: сохранять иногда стоит то, чего в документах нет. Тогда понятно что не «соответствует нормам», а что с объектом позволено и что в нём есть смысл делать.",
+      },
+      {
+        kind: "chocolate",
+        title: "Шоколадная фабрика в Нагорном",
+        text: "В одной половине бывшего овощехранилища уже делали конфеты, вторая стояла закрытой. Нам предстояло вернуть её в работу и открыть фабрику для экскурсий.",
       },
     ],
   },

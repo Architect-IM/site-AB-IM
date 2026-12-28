@@ -87,7 +87,7 @@ export function ClientProject({ project, next }: { project: Project; next: Proje
         <figure><img src={photo("img_0415")} alt="Лесная тропа на территории" /><figcaption>Тропа, с которой начнётся парк</figcaption></figure>
       </div>
 
-      <section className="pp-turn">
+      <section className="pp-turn" id="chocolate">
         <p className="pp-kicker">Дальше — наша работа</p>
         <h2>Бывшее овощехранилище. Теперь шоколадная фабрика.</h2>
         <p className="pp-facts">Нагорный · 830 м² · 2023 · работает</p>
