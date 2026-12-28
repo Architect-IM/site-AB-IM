@@ -1,7 +1,6 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
-import { Maximize2, X } from "lucide-react";
+import { useState, type KeyboardEvent } from "react";
 import { sitePath } from "@/lib/site-path";
 import styles from "./znamenka-case.module.css";
 
@@ -41,15 +40,6 @@ const drawings = [
 
 function Drawings() {
   const [index, setIndex] = useState(0);
-  const dialog = useRef<HTMLDialogElement>(null);
-  const viewport = useRef<HTMLDivElement>(null);
-  const current = drawings[index];
-
-  function expand() {
-    dialog.current?.showModal();
-    const area = viewport.current;
-    if (area) area.scrollTo((area.scrollWidth - area.clientWidth) / 2, 0);
-  }
 
   function navigate(event: KeyboardEvent<HTMLDivElement>) {
     const count = drawings.length;
@@ -68,38 +58,20 @@ function Drawings() {
 
   return (
     <div className={styles.drawings}>
-      <div className={styles.bar}>
-        <div role="tablist" aria-label="Материалы обследования" onKeyDown={navigate}>
-          {drawings.map(({ id, title }, i) => (
-            <button type="button" role="tab" key={id} id={`zn-tab-${id}`} aria-controls={`zn-${id}`}
-              aria-selected={i === index} tabIndex={i === index ? 0 : -1} onClick={() => setIndex(i)}>
-              {title}
-            </button>
-          ))}
-        </div>
-        <button className={styles.icon} type="button" aria-label="Увеличить чертёж" aria-haspopup="dialog" onClick={expand}>
-          <Maximize2 size={18} aria-hidden="true" />
-        </button>
+      <div role="tablist" aria-label="Материалы обследования" onKeyDown={navigate}>
+        {drawings.map(({ id, title }, i) => (
+          <button type="button" role="tab" key={id} id={`zn-tab-${id}`} aria-controls={`zn-${id}`}
+            aria-selected={i === index} tabIndex={i === index ? 0 : -1} onClick={() => setIndex(i)}>
+            {title}
+          </button>
+        ))}
       </div>
       {drawings.map(({ id, src, alt, caption }, i) => (
         <figure key={id} role="tabpanel" id={`zn-${id}`} aria-labelledby={`zn-tab-${id}`} hidden={i !== index}>
-          <button type="button" className={styles.sheet} aria-haspopup="dialog" onClick={expand}>
-            <img src={src} alt={alt} loading="lazy" />
-          </button>
+          <img className={styles.sheet} src={src} alt={alt} loading="lazy" />
           <figcaption>{caption}</figcaption>
         </figure>
       ))}
-      <dialog ref={dialog} className={styles.modal} aria-label={current.title}
-        onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
-        <form method="dialog">
-          <button className={styles.icon} aria-label="Закрыть чертёж"><X size={22} aria-hidden="true" /></button>
-        </form>
-        <div ref={viewport} className={styles.pan} role="region" aria-label="Чертёж крупным планом" tabIndex={0}>
-          <button type="button" onClick={() => dialog.current?.close()}>
-            <img src={current.src} alt={current.alt} loading="lazy" />
-          </button>
-        </div>
-      </dialog>
     </div>
   );
 }
@@ -108,8 +80,7 @@ export function ZnamenkaCase() {
   return (
     <article id="znamenka" className={styles.case} aria-labelledby="zn-title">
       <header className={styles.lead}>
-        <p className={styles.place}>Село Знаменка <span>·</span> Забайкальский край</p>
-        <h3 id="zn-title">Храм «Знамение»</h3>
+        <h3 id="zn-title">Забайкальский храм</h3>
         <p>Кирпичный храм построили в 1804 году. В августе 2026 года над одним из окон обнаружили трещину шириной 20 мм. Можно ли вернуть храму купол и колокольню без усиления фундамента?</p>
       </header>
       <Drawings />

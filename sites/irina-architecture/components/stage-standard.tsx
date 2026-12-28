@@ -119,7 +119,7 @@ export function TakeBlock({ take }: { take: ProductTake }) {
 
   if (take.columns?.length) {
     return (
-      <section className="p-take p-take-columns" aria-label={take.title}>
+      <section id={take.example === "znamenka" ? "calculation" : undefined} className="p-take p-take-columns" aria-label={take.title}>
         <h2>{take.title}</h2>
         <div>
           {take.columns.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
