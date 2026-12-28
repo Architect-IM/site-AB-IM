@@ -37,7 +37,7 @@ export type ProductTake = {
 const works = {
   stageP: ["pokrovskiy-pryanik", "dobrograd", "saburovo", "kabardinka"],
   stageR: ["uspenskiy-chita", "dobrograd", "saburovo", "pokrovskiy-pryanik", "lomonosova", "ksk", "novoe"],
-  survey: ["lomonosova", "monastyr", "dobrograd", "saburovo", "pokrovskiy-pryanik"],
+  survey: ["znamenie", "lomonosova", "monastyr", "dobrograd", "saburovo", "pokrovskiy-pryanik"],
   spatial: ["zagoryansky", "novoe", "dobrograd", "kabardinka"],
   feasibility: ["pokrovskiy-pryanik", "altai", "gostec", "hatminki", "dobrograd"],
   sketch: ["barmino", "ivan-zaitsev", "agalarov", "novoe"],
@@ -47,6 +47,12 @@ const works = {
   general: ["dobrograd", "saburovo", "pokrovskiy-pryanik", "kabardinka", "novoe"],
   cm: ["saburovo", "dobrograd", "ksk", "lomonosova", "pokrovskiy-pryanik"],
   supervision: ["saburovo", "dobrograd", "lomonosova", "ivan-zaitsev", "pokrovskiy-pryanik"],
+};
+
+export const znamenieScan = {
+  image: "/assets/survey-orbit.mp4",
+  caption: "Лазерное сканирование храма иконы Божией Матери «Знамение»",
+  captionNote: "По облаку из 220 млн точек подготовили обмерный план, фасады и разрезы храма.",
 };
 
 const customerReview: ProductTake = {
@@ -199,9 +205,7 @@ export const productTakes: Record<string, { takes: ProductTake[]; works: string[
         kind: "wide",
         title: "Техническая вооружённость.",
         text: "Используем широкий парк современного диагностического оборудования и технологий — под любую задачу. Если результаты разнятся, удобную цифру не выбираем: измеряем ещё раз, другим способом, результаты фиксируем в заключении. Особо сложные или узкие вопросы с удовольствием отдаём проверенным экспертам на субподряд. Тогда в дело ложится его протокол, а не наш пересказ.",
-        image: "/assets/survey-orbit.mp4",
-        caption: "Лазерное сканирование храма иконы Божией Матери «Знамение»",
-        captionNote: "По облаку из 220 млн точек подготовили обмерный план, фасады и разрезы храма.",
+        ...znamenieScan,
       },
       {
         kind: "review",

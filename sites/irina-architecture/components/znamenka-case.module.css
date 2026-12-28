@@ -12,7 +12,7 @@
 .case h3,.case p,.case figure,.case dl,.case dd{margin:0}
 .lead,.study{grid-column:1;font-size:clamp(17px,1.3vw,18px);max-width:31em;text-wrap:pretty}
 .kicker{font:400 12px/1.4 'JetBrains Mono',Consolas,monospace;letter-spacing:.105em;text-transform:uppercase;color:var(--muted)}
-.case h3{font-size:clamp(33px,2.9vw,44px);font-weight:500;letter-spacing:-.043em;line-height:1.1;margin:10px 0 16px}
+.case h2,.case h3{font-size:clamp(33px,2.9vw,44px);font-weight:500;letter-spacing:-.043em;line-height:1.1;margin:10px 0 16px}
 .study{margin-top:14px}
 .case .values{display:grid;grid-template-columns:auto auto;gap:18px;padding:17px 0 19px;margin:24px 0 20px;border-block:1px solid var(--line)}
 .values div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:5px}
@@ -49,7 +49,7 @@
   .case figcaption{min-height:0}
 }
 @media(max-width:580px){
-  .case h3{margin:9px 0 14px;font-size:32px}
+  .case h2,.case h3{margin:9px 0 14px;font-size:32px}
   .kicker{font-size:11px;letter-spacing:.08em}
   .case [role=tablist]{font-size:clamp(12px,3.5vw,14px);gap:clamp(11px,4vw,19px)}
   .sheet{margin:22px auto 18px}

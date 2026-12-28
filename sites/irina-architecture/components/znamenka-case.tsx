@@ -76,13 +76,22 @@ function Drawings() {
   );
 }
 
-export function ZnamenkaCase() {
+export function ZnamenkaCase({ portfolio = false }: { portfolio?: boolean }) {
   return (
     <article id="znamenka" className={styles.case} aria-labelledby="zn-title">
       <header className={styles.lead}>
-        <p className={styles.kicker}>Забайкальский храм</p>
-        <h3 id="zn-title">Храм «Знамение»</h3>
-        <p>Кирпичный храм построили в 1804 году. В августе 2026 года над одним из окон обнаружили трещину шириной 20 мм. Можно ли вернуть храму купол и колокольню без усиления фундамента?</p>
+        {portfolio ? (
+          <>
+            <h2 id="zn-title">Обследование и расчёт</h2>
+            <p>Над одним из окон трещина раскрылась на 20 мм. Чтобы понять, выдержит ли основание дополнительную нагрузку, нужно было проверить всю конструкцию от свода до фундамента.</p>
+          </>
+        ) : (
+          <>
+            <p className={styles.kicker}>Забайкальский храм</p>
+            <h3 id="zn-title">Храм «Знамение»</h3>
+            <p>Кирпичный храм построили в 1804 году. В августе 2026 года над одним из окон обнаружили трещину шириной 20 мм. Можно ли вернуть храму купол и колокольню без усиления фундамента?</p>
+          </>
+        )}
       </header>
       <Drawings />
       <div className={styles.study}>
