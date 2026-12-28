@@ -80,7 +80,8 @@ export function ZnamenkaCase() {
   return (
     <article id="znamenka" className={styles.case} aria-labelledby="zn-title">
       <header className={styles.lead}>
-        <h3 id="zn-title">Забайкальский храм</h3>
+        <p className={styles.kicker}>Забайкальский храм</p>
+        <h3 id="zn-title">Храм «Знамение»</h3>
         <p>Кирпичный храм построили в 1804 году. В августе 2026 года над одним из окон обнаружили трещину шириной 20 мм. Можно ли вернуть храму купол и колокольню без усиления фундамента?</p>
       </header>
       <Drawings />
