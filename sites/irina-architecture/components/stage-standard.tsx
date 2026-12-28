@@ -7,6 +7,7 @@ import { ChitaVault } from "@/components/chita-vault";
 import { ClientCases } from "@/components/client-cases";
 import { TzBrief } from "@/components/tz-brief";
 import { AgoPlanting } from "@/components/ago-planting";
+import { ChocolateCase } from "@/components/chocolate-case";
 
 function linkedText(paragraph: string, links: { phrase: string; href: string }[]): ReactNode {
   const hits = links
@@ -53,6 +54,10 @@ function takeClass(take: ProductTake) {
 }
 
 export function TakeBlock({ take }: { take: ProductTake }) {
+  if (take.kind === "chocolate") {
+    return <ChocolateCase title={take.title} text={take.text} />;
+  }
+
   if ((take.kind === "route" || take.kind === "pairs" || take.kind === "sheets" || take.kind === "forks") && take.steps) {
     return (
       <section className={`p-city p-${take.kind}`} aria-label={take.title}>
