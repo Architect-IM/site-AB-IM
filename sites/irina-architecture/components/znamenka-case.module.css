@@ -31,6 +31,9 @@
 .legend{display:grid;grid-template-columns:max-content 1fr;gap:6px 28px}
 .legend span{display:flex;align-items:baseline;gap:8px}
 .legend i,.legend svg{display:inline-block;width:15px;height:9px;flex-shrink:0}
+.red{background:#ff797d}
+.yellow{background:#ffc62b}
+.violet{background:#9b7fea}
 .green{background:repeating-linear-gradient(-45deg,#008000 0 1px,transparent 1px 3px)}
 .blue{background:repeating-linear-gradient(-45deg,#0000ff 0 1px,transparent 1px 5px),repeating-linear-gradient(45deg,#0000ff 0 1px,transparent 1px 5px)}
 
