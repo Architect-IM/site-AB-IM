@@ -119,7 +119,7 @@ export function TakeBlock({ take }: { take: ProductTake }) {
 
   if (take.columns?.length) {
     return (
-      <section id={take.example === "znamenka" ? "calculation" : undefined} className="p-take p-take-columns" aria-label={take.title}>
+      <section className="p-take p-take-columns" aria-label={take.title}>
         <h2>{take.title}</h2>
         <div>
           {take.columns.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
@@ -233,7 +233,7 @@ export function TakeBlock({ take }: { take: ProductTake }) {
   ) : null;
 
   return (
-    <section id={vault ? "calculation" : take.brief ? "tz" : undefined} className={`${takeClass(take)}${take.caseStudy ? " p-take-case-study" : ""}${vault || take.board || take.link || take.links ? " p-take-exhibit" : ""}`}>
+    <section id={vault || take.example === "znamenka" ? "calculation" : take.brief ? "tz" : undefined} className={`${takeClass(take)}${take.caseStudy ? " p-take-case-study" : ""}${vault || take.board || take.link || take.links ? " p-take-exhibit" : ""}`}>
       {imageFirst ? image : copy}
       {imageFirst ? copy : image}
       {take.caseStudy ? (
