@@ -4,26 +4,13 @@ import { useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { sitePath } from "@/lib/site-path";
 import styles from "./aleksandrov-case.module.css";
 
-const scheme = {
-  id: "scheme",
-  title: "Цех в Александрове",
-  alt: "Кран на кирпичной колонне, опоры под перекрытием и два станка за границей подвала.",
-  caption: "Перепланировка цеха в Александрове. Условная схема участка в осях 3–7.",
-};
-
 // 01/23-АС.1, лист 27. 01/23-АС.2, листы 3, 6, 9 и 20.
 const drawings = [
   {
-    id: "plan",
-    title: "План цеха",
-    alt: "Над подвалом в осях 2–6 показана зона работы крана. Оба станка с ЧПУ стоят за осью 6.",
-    caption: (
-      <span className={styles.legend}>
-        <span><i className={styles.basement} />Перекрытие над подвалом</span>
-        <span><i className={styles.crane} />Зона работы крана</span>
-        <span><i className={styles.machines} />Станки с ЧПУ</span>
-      </span>
-    ),
+    id: "scheme",
+    title: "Аксонометрия",
+    alt: "Консольный кран на усиленной колонне, опоры под перекрытием и два станка за границей подвала.",
+    caption: "Фрагмент первого этажа в осях 3–7. Под перекрытием показаны опоры в подвале.",
   },
   {
     id: "floor",
@@ -145,12 +132,11 @@ function Drawings() {
 export function AleksandrovCase({ title, text }: { title: string; text: string }) {
   return (
     <section id="aleksandrov" className={styles.block} aria-labelledby="aleksandrov-heading">
-      <div className={styles.intro}>
+      <div className="p-take">
         <div>
           <h2 id="aleksandrov-heading">{title}</h2>
           <p>{text}</p>
         </div>
-        <figure className={styles.model}><Picture drawing={scheme} /></figure>
       </div>
       <article className={styles.case} aria-labelledby="aleksandrov-title">
         <header className={styles.lead}>
