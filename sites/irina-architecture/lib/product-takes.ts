@@ -37,7 +37,7 @@ export type ProductTake = {
 const works = {
   stageP: ["pokrovskiy-pryanik", "dobrograd", "saburovo", "kabardinka"],
   stageR: ["uspenskiy-chita", "dobrograd", "saburovo", "pokrovskiy-pryanik", "lomonosova", "ksk", "novoe"],
-  survey: ["znamenie", "lomonosova", "monastyr", "dobrograd", "saburovo", "pokrovskiy-pryanik"],
+  survey: ["znamenie", "dobrograd", "pokrovskiy-pryanik", "kadala"],
   spatial: ["zagoryansky", "novoe", "dobrograd", "kabardinka"],
   feasibility: ["pokrovskiy-pryanik", "altai", "gostec", "hatminki", "dobrograd"],
   sketch: ["barmino", "ivan-zaitsev", "agalarov", "novoe"],
@@ -77,7 +77,7 @@ export const chitaCalculation: ProductTake = {
   ].join("\n\n"),
 };
 
-export const productTakes: Record<string, { takes: ProductTake[]; works: string[] }> = {
+export const productTakes: Record<string, { takes: ProductTake[]; works: string[]; workTitles?: Partial<Record<string, string>> }> = {
   "stage-p": {
     works: works.stageP,
     takes: [
@@ -194,6 +194,10 @@ export const productTakes: Record<string, { takes: ProductTake[]; works: string[
   },
   survey: {
     works: works.survey,
+    workTitles: {
+      znamenie: "Храм Знамения",
+      kadala: "Храм Дмитрия Солунского",
+    },
     takes: [
       {
         kind: "right",
