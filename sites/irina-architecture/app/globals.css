@@ -1712,6 +1712,8 @@ main:has(.marketing-nav){overflow:visible}
 .p-take .p-take-calculation img{position:absolute;top:-7.5%;left:-7.6923077%;width:115.3846154%;height:auto;max-width:none;max-height:none;aspect-ratio:4/3;clip-path:inset(0 0 17% 0);filter:none;mix-blend-mode:normal}
 .p-take-media{margin:0}
 .p-take-media figcaption{margin:10px 0 0;font-size:13px;font-weight:400;letter-spacing:.01em;line-height:1.35;color:var(--muted)}
+.p-take-media figcaption strong + span{display:block;margin-top:4px}
+.p-take-media video[src$="/survey-orbit.mp4"]{mix-blend-mode:multiply}
 .p-take .p-take-calculation img[hidden]{display:none}
 .chita-case #calculation{padding-top:0;scroll-margin-top:24px}
 .chita-vault{margin:0;width:100%;max-width:640px;align-self:center}

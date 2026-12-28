@@ -1,9 +1,10 @@
 import { sitePath } from "@/lib/site-path";
 import { projects } from "@/lib/projects";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import type { BureauProduct } from "@/lib/bureau-products";
 import { productStory, type ProductTake } from "@/lib/product-takes";
 import { ChitaVault } from "@/components/chita-vault";
+import { ZnamenkaCase } from "@/components/znamenka-case";
 import { ClientCases } from "@/components/client-cases";
 import { TzBrief } from "@/components/tz-brief";
 import { AgoPlanting } from "@/components/ago-planting";
@@ -218,11 +219,16 @@ export function TakeBlock({ take }: { take: ProductTake }) {
   ) : take.image ? (
     <figure className="p-take-media">
       {take.image.endsWith(".mp4") ? (
-        <video src={sitePath(take.image)} autoPlay muted loop playsInline />
+        <video src={sitePath(take.image)} aria-label={take.caption} autoPlay muted loop playsInline />
       ) : (
         <img src={sitePath(take.image)} alt={take.imageAlt ?? ""} />
       )}
-      {take.caption ? <figcaption><strong>{take.caption}</strong></figcaption> : null}
+      {take.caption ? (
+        <figcaption>
+          <strong>{take.caption}</strong>
+          {take.captionNote ? <span>{take.captionNote}</span> : null}
+        </figcaption>
+      ) : null}
     </figure>
   ) : null;
 
@@ -364,7 +370,10 @@ export function StageStandard({ product }: { product: BureauProduct }) {
     <>
       {visible.map((node) =>
         node.take ? (
-          <TakeBlock key={node.key} take={node.take} />
+          <Fragment key={node.key}>
+            <TakeBlock take={node.take} />
+            {node.take.example === "znamenka" ? <ZnamenkaCase /> : null}
+          </Fragment>
         ) : (
           <section className="p-quiet" key={node.key}>
             <h2>{node.label}</h2>
