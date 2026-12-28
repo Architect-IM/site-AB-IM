@@ -19,8 +19,8 @@ export function ZnamenieProject({ project, next }: { project: Project; next: Pro
             <a href={sitePath("/bureau/uslugi/survey")}>← Обследование зданий</a>
           </p>
           <h1>{project.name}</h1>
-          <p className={styles.lead}>Кирпичный храм построили в 1804 году. Нашему бюро предстояло выяснить, можно ли вернуть ему утраченные купол и колокольню без усиления фундамента.</p>
-          <p className={styles.place}>{project.place} · Август {project.year}</p>
+          <p className={styles.lead}>От колокольни храма 1804 года сохранился первый ярус, от барабана под куполом — основание. Наше бюро разработало проект реконструкции, чтобы вернуть храму исторический силуэт.</p>
+          <p className={styles.place}>{project.place} · Стадия П · Декабрь {project.year}</p>
         </div>
         <img
           src={sitePath(`/assets/${project.image}.jpg`)}
@@ -31,11 +31,23 @@ export function ZnamenieProject({ project, next }: { project: Project; next: Pro
         />
       </header>
 
-      <section className={styles.scan} aria-labelledby="scan-title">
+      <section className={styles.spread} aria-labelledby="archive-title">
+        <div className={styles.summary}>
+          <h2 id="archive-title">Пропорции по фотографии</h2>
+          <p>На старом снимке видны и глава храма, и колокольня со шпилем. Мы сопоставили их с частями здания, которые можно измерить сегодня.</p>
+          <p>По соотношению размеров на снимке определили высоту восьмигранного барабана. Для колокольни учли перспективу фотографии и восстановили на чертеже пропорции двух утраченных ярусов.</p>
+        </div>
+        <figure className={styles.plate}>
+          <img src={sitePath(`${photos}/archive.jpg`)} alt="Храм с двумя главами и людьми у ограды на старинной фотографии" width={960} height={583} loading="lazy" />
+          <figcaption>Знаменская церковь в конце XIX — начале XX века. Снимок из материалов эскизного проекта.</figcaption>
+        </figure>
+      </section>
+
+      <section className={styles.reversed} aria-labelledby="scan-title">
         <div className={styles.summary}>
           <h2 id="scan-title">Лазерное сканирование</h2>
           <p>По облаку из 220 млн точек мы восстановили геометрию стен и оконных проёмов. Подготовили обмерный план храма, вычертили четыре фасада и три сечения.</p>
-          <p>Размеры здания в осях — 19 × 12,8 м.</p>
+          <p>Размеры храма в осях до реконструкции — 19 × 12,8 м.</p>
         </div>
         <div className={styles.model}>
           <ProjectMotionVideo source={znamenieScan.image} poster={`${photos}/scan.jpg`} label={znamenieScan.caption} />
@@ -55,11 +67,49 @@ export function ZnamenieProject({ project, next }: { project: Project; next: Pro
 
       <ZnamenkaCase portfolio />
 
-      <div className={styles.conclusion}>
-        <h2>Что мы предложили восстановить</h2>
-        <p>По результатам обследования храм в целом признан ограниченно работоспособным. Мы рекомендовали капитально отремонтировать крышу, несущие стены и полы, восстановить участок свода над проёмом и вернуть храму утраченную паперть.</p>
-        <small>Фотографии и материалы обследования из технического отчёта ООО «Экспертпроект», 2026 год.</small>
-      </div>
+      <section className={styles.spread} id="reconstruction" aria-labelledby="design-title">
+        <div className={styles.summary}>
+          <h2 id="design-title">Проект реконструкции</h2>
+          <p>В проекте мы предусмотрели ремонт сводов и восстановление кладки кирпичом исторического размера. Над сводом храма запроектировали восьмигранный барабан с главой, над первым ярусом колокольни — полуярус и открытый ярус звона.</p>
+          <p>На эскизах мы сравнили два варианта кровли — зелёную и медную. В декабрьском проекте остановились на сочетании белых стен и небесно-синей фальцевой кровли.</p>
+          <div className={styles.variants}>
+            <figure>
+              <img src={sitePath(`${photos}/sketch-green.jpg`)} alt="Эскиз храма с зелёными крышами и главами" width={1254} height={1254} loading="lazy" />
+              <figcaption>Эскиз с зелёной кровлей</figcaption>
+            </figure>
+            <figure>
+              <img src={sitePath(`${photos}/sketch-copper.jpg`)} alt="Вариант храма с медной кровлей с той же точки" width={1254} height={1254} loading="lazy" />
+              <figcaption>Эскиз с медной кровлей</figcaption>
+            </figure>
+          </div>
+        </div>
+        <figure className={styles.plate}>
+          <img src={sitePath(`${photos}/south.png`)} alt="Южный фасад по проекту. Слева притвор и колокольня со шпилем, в центре глава на восьмигранном барабане" width={1645} height={1393} loading="lazy" />
+          <figcaption>Южный фасад, стадия П. Цвет кровли — небесно-синий, RAL 5015.</figcaption>
+        </figure>
+      </section>
+
+      <section className={styles.reversed} aria-labelledby="plan-title">
+        <div className={styles.summary}>
+          <h2 id="plan-title">Два придела в одном зале</h2>
+          <p>В храме нет внутренних столбов. Из общего зала две широкие арки ведут к алтарям. Южный придел посвящён иконе Божией Матери «Знамение», северный — святителю Николаю.</p>
+          <p>С запада мы вернули в план утраченный притвор. Через него и нижний ярус колокольни проходит главный вход в храм.</p>
+          <dl className={styles.facts}>
+            <div><dt>Общая площадь</dt><dd>197,4 м²</dd></div>
+            <div><dt>Вместимость</dt><dd>120 человек</dd></div>
+          </dl>
+        </div>
+        <figure className={styles.plate}>
+          <img src={sitePath(`${photos}/plan.png`)} alt="План первого этажа. Слева западный притвор, справа два алтаря, сверху дополнительный вход с севера" width={2044} height={1326} loading="lazy" />
+          <figcaption>План первого этажа. С притвором размеры храма в осях составят 22 × 12,8 м.</figcaption>
+        </figure>
+      </section>
+
+      <section className={styles.conclusion}>
+        <h2>Вокруг храма</h2>
+        <p>Для крестного хода мы спроектировали мощёную дорожку шириной не менее 3 м. У северного входа и со стороны алтарей она расширяется до 6 м. От стоянки за оградой можно будет пройти к северному входу. Здесь мы предусмотрели кнопку вызова сотрудника, который установит переносной пандус.</p>
+        <small>Эскизы и проект реконструкции — архитектурное бюро Ирины Михейкиной, 2026 год. Фотографии обследования и расчёты — из технического отчёта ООО «Экспертпроект».</small>
+      </section>
 
       <NextProject next={next} />
     </main>
