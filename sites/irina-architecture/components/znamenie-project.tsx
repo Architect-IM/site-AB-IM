@@ -84,7 +84,14 @@ export function ZnamenieProject({ project, next }: { project: Project; next: Pro
           </div>
         </div>
         <figure className={styles.plate}>
-          <img src={sitePath(`${photos}/south.png`)} alt="Южный фасад по проекту. Слева притвор и колокольня со шпилем, в центре глава на восьмигранном барабане" width={1645} height={1393} loading="lazy" />
+          <img
+            className={styles.southFacade}
+            src={sitePath(`${photos}/south-illustration.png`)}
+            alt="Иллюстрация южного фасада храма с белыми стенами, голубой кровлей и колокольней со шпилем"
+            width={3840}
+            height={2160}
+            loading="lazy"
+          />
           <figcaption>Южный фасад, стадия П. Цвет кровли — небесно-синий, RAL 5015.</figcaption>
         </figure>
       </section>

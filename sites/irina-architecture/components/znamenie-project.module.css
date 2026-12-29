@@ -53,6 +53,11 @@
 .plate, .variants figure { margin: 0; }
 .plate img, .variants img { height: auto; }
 .plate img, .model { mix-blend-mode: multiply; }
+.southFacade {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
 .variants {
   display: grid;
   grid-template-columns: 1fr 1fr;
