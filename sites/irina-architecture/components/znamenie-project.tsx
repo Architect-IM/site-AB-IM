@@ -1,4 +1,5 @@
 import { NextProject } from "@/components/next-project";
+import { FigureTabs } from "@/components/figure-tabs";
 import { ProjectMotionVideo } from "@/components/project-motion-video";
 import { ZnamenkaCase } from "@/components/znamenka-case";
 import { znamenieScan } from "@/lib/product-takes";
@@ -8,6 +9,27 @@ import styles from "./znamenie-project.module.css";
 
 type Project = (typeof projects)[number];
 const photos = "/assets/portfolio/znamenie";
+const facadeImageHeight = 2160;
+// Вершина шпиля или креста совпадает на всех исходниках. Масштабируем вокруг неё до общей кромки цоколя.
+const towerTop = 142;
+const facadeViews = [
+  { id: "south", title: "Южный фасад", alt: "Южный фасад храма с колокольней слева", plinthTop: 1966 },
+  { id: "north", title: "Северный фасад", alt: "Северный фасад храма с боковым входом и колокольней справа", plinthTop: 1959 },
+  { id: "west", title: "Западный фасад", alt: "Западный фасад храма с главным входом под колокольней", plinthTop: 1959 },
+  { id: "east", title: "Восточный фасад", alt: "Восточный фасад храма с алтарными выступами и двумя главами по центру", plinthTop: 1983 },
+];
+const alignedPlinth = Math.max(...facadeViews.map(({ plinthTop }) => plinthTop));
+const facades = facadeViews.map(({ plinthTop, ...facade }) => ({
+  ...facade,
+  src: sitePath(`${photos}/facade-${facade.id}.png`),
+  caption: `${facade.title}, стадия П. Цвет кровли — небесно-синий, RAL 5015.`,
+  width: 3840,
+  height: facadeImageHeight,
+  imageStyle: {
+    transformOrigin: `50% ${towerTop / facadeImageHeight * 100}%`,
+    transform: `scale(${(alignedPlinth - towerTop) / (plinthTop - towerTop)})`,
+  },
+}));
 
 export function ZnamenieProject({ project, next }: { project: Project; next: Project }) {
   return (
@@ -83,17 +105,8 @@ export function ZnamenieProject({ project, next }: { project: Project; next: Pro
             </figure>
           </div>
         </div>
-        <figure className={styles.plate}>
-          <img
-            className={styles.southFacade}
-            src={sitePath(`${photos}/south-illustration.png`)}
-            alt="Иллюстрация южного фасада храма с белыми стенами, голубой кровлей и колокольней со шпилем"
-            width={3840}
-            height={2160}
-            loading="lazy"
-          />
-          <figcaption>Южный фасад, стадия П. Цвет кровли — небесно-синий, RAL 5015.</figcaption>
-        </figure>
+        <FigureTabs tabs={facades} idPrefix="zn-facades" label="Фасады храма"
+          className={styles.facadeGallery} frameClassName={styles.facadeFrame} />
       </section>
 
       <section className={styles.reversed} aria-labelledby="plan-title">
