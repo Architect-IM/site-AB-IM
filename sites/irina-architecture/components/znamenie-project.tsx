@@ -46,7 +46,7 @@ const groundsTabs = [
     title: "Движение потоков",
     media: (
       <ProjectMotionVideo
-        source={`${photos}/masterplan-flows.mp4`}
+        source={`${photos}/masterplan-flows.mp4?v=rounded-routes`}
         poster={groundsPlan}
         label="Анимация крестного хода, пожарного проезда и маршрутов посетителей, в том числе на колясках"
         width={2176}
