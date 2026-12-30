@@ -30,6 +30,32 @@ const facades = facadeViews.map(({ plinthTop, ...facade }) => ({
     transform: `scale(${(alignedPlinth - towerTop) / (plinthTop - towerTop)})`,
   },
 }));
+const groundsPlan = `${photos}/masterplan-close.webp`;
+const groundsTabs = [
+  {
+    id: "plan",
+    title: "Генплан",
+    src: sitePath(groundsPlan),
+    alt: "Церковь «Знамение» в окружении села. Вокруг здания проходит дорожка крестного хода, за северной оградой показана стоянка",
+    caption: "Генплан с благоустройством и прилегающими дворами села Знаменка.",
+    width: 3840,
+    height: 3614,
+  },
+  {
+    id: "circulation",
+    title: "Движение потоков",
+    media: (
+      <ProjectMotionVideo
+        source={`${photos}/masterplan-flows.mp4`}
+        poster={groundsPlan}
+        label="Анимация крестного хода, пожарного проезда и маршрутов посетителей, в том числе на колясках"
+        width={2176}
+        height={2048}
+      />
+    ),
+    caption: "Крестный ход, пожарный проезд, пути посетителей и маршруты для посетителей на колясках.",
+  },
+];
 
 export function ZnamenieProject({ project, next }: { project: Project; next: Project }) {
   return (
@@ -142,10 +168,15 @@ export function ZnamenieProject({ project, next }: { project: Project; next: Pro
         </figure>
       </section>
 
-      <section className={styles.conclusion}>
-        <h2>Вокруг храма</h2>
-        <p>Для крестного хода мы спроектировали мощёную дорожку шириной не менее 3 м. У северного входа и со стороны алтарей она расширяется до 6 м. От стоянки за оградой можно будет пройти к северному входу. Здесь мы предусмотрели кнопку вызова сотрудника, который установит переносной пандус.</p>
-        <small>Эскизы и проект реконструкции — архитектурное бюро Ирины Михейкиной, 2026 год. Фотографии обследования и расчёты — из технического отчёта ООО «Экспертпроект».</small>
+      <section className={styles.spread} id="grounds" aria-labelledby="grounds-title">
+        <div className={styles.summary}>
+          <h2 id="grounds-title">Вокруг храма</h2>
+          <p>Путь от парадных ворот ведёт к главному входу через западный притвор. Вокруг храма проходит мощёная дорожка крестного хода шириной не менее 3 м. У северного входа и со стороны алтарей она расширяется до 6 м.</p>
+          <p>За оградой предусмотрена стоянка на 13 мест. Два места для посетителей на колясках связаны с санблоком и маршрутом через калитку к северному входу. У входа можно вызвать сотрудника, который установит переносной пандус.</p>
+          <small className={styles.groundsCredit}>Эскизы и проект реконструкции — архитектурное бюро Ирины Михейкиной, 2026 год. Фотографии обследования и расчёты — из технического отчёта ООО «Экспертпроект».</small>
+        </div>
+        <FigureTabs tabs={groundsTabs} idPrefix="zn-grounds" label="Территория храма"
+          className={styles.groundsGallery} frameClassName={styles.groundsFrame} />
       </section>
 
       <NextProject next={next} />

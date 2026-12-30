@@ -6,13 +6,16 @@ import styles from "./figure-tabs.module.css";
 type FigureTab = {
   id: string;
   title: string;
+  caption: ReactNode;
+} & ({
   src: string;
   alt: string;
-  caption: ReactNode;
   width?: number;
   height?: number;
   imageStyle?: CSSProperties;
-};
+} | {
+  media: ReactNode;
+});
 
 export function FigureTabs({ tabs, idPrefix, label, className, frameClassName }: {
   tabs: readonly FigureTab[];
@@ -47,13 +50,20 @@ export function FigureTabs({ tabs, idPrefix, label, className, frameClassName }:
           </button>
         ))}
       </div>
-      {tabs.map(({ id, src, alt, caption, width, height, imageStyle }, i) => {
-        const image = <img src={src} alt={alt} width={width} height={height} style={imageStyle} loading="lazy" />;
+      {tabs.map((tab, i) => {
+        const { id, caption } = tab;
+        const active = i === index;
+        let figureMedia: ReactNode;
+        if ("media" in tab) {
+          figureMedia = active ? tab.media : null;
+        } else {
+          figureMedia = <img src={tab.src} alt={tab.alt} width={tab.width} height={tab.height} style={tab.imageStyle} loading="lazy" />;
+        }
         return (
           <div key={id} role="tabpanel" id={`${idPrefix}-${id}`} aria-labelledby={`${idPrefix}-tab-${id}`}
-            tabIndex={0} hidden={i !== index}>
+            tabIndex={0} hidden={!active}>
             <figure className={styles.figure}>
-              {frameClassName ? <div className={frameClassName}>{image}</div> : image}
+              {frameClassName ? <div className={frameClassName}>{figureMedia}</div> : figureMedia}
               <figcaption>{caption}</figcaption>
             </figure>
           </div>
