@@ -201,6 +201,7 @@ export const essays: Record<string, Essay> = {
   },
   monastyr: {
     label: "Монастырь",
+    heroImage: "portfolio/monastyr/hero-main-church",
     quote: "Храм, кельи и гостиница — один двор.",
     openTitle: "Не один купол. Целое хозяйство.",
     open: [
