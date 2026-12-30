@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type KeyboardEvent } from "react";
+import { FigureTabs } from "@/components/figure-tabs";
 import { sitePath } from "@/lib/site-path";
 import styles from "./znamenka-case.module.css";
 
@@ -60,40 +60,8 @@ function Drawings({ portfolio }: { portfolio: boolean }) {
     { id: "facade", title: "Карта дефектов", ...(portfolio ? portfolioMap : surveyMap) },
     ...sharedDrawings,
   ];
-  const [index, setIndex] = useState(0);
-
-  function navigate(event: KeyboardEvent<HTMLDivElement>) {
-    const count = drawings.length;
-    let next: number;
-    switch (event.key) {
-      case "ArrowLeft": next = (index + count - 1) % count; break;
-      case "ArrowRight": next = (index + 1) % count; break;
-      case "Home": next = 0; break;
-      case "End": next = count - 1; break;
-      default: return;
-    }
-    event.preventDefault();
-    setIndex(next);
-    event.currentTarget.querySelectorAll("button")[next].focus();
-  }
-
   return (
-    <div className={styles.drawings}>
-      <div role="tablist" aria-label="Материалы обследования" onKeyDown={navigate}>
-        {drawings.map(({ id, title }, i) => (
-          <button type="button" role="tab" key={id} id={`zn-tab-${id}`} aria-controls={`zn-${id}`}
-            aria-selected={i === index} tabIndex={i === index ? 0 : -1} onClick={() => setIndex(i)}>
-            {title}
-          </button>
-        ))}
-      </div>
-      {drawings.map(({ id, src, alt, caption }, i) => (
-        <figure key={id} role="tabpanel" id={`zn-${id}`} aria-labelledby={`zn-tab-${id}`} hidden={i !== index}>
-          <img className={styles.sheet} src={src} alt={alt} loading="lazy" />
-          <figcaption>{caption}</figcaption>
-        </figure>
-      ))}
-    </div>
+    <FigureTabs tabs={drawings} idPrefix="zn" label="Материалы обследования" className={styles.drawings} />
   );
 }
 

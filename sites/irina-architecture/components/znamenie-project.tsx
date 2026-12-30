@@ -1,4 +1,5 @@
 import { NextProject } from "@/components/next-project";
+import { FigureTabs } from "@/components/figure-tabs";
 import { ProjectMotionVideo } from "@/components/project-motion-video";
 import { ZnamenkaCase } from "@/components/znamenka-case";
 import { znamenieScan } from "@/lib/product-takes";
@@ -8,6 +9,53 @@ import styles from "./znamenie-project.module.css";
 
 type Project = (typeof projects)[number];
 const photos = "/assets/portfolio/znamenie";
+const facadeImageHeight = 2160;
+// Вершина шпиля или креста совпадает на всех исходниках. Масштабируем вокруг неё до общей кромки цоколя.
+const towerTop = 142;
+const facadeViews = [
+  { id: "south", title: "Южный фасад", alt: "Южный фасад храма с колокольней слева", plinthTop: 1966 },
+  { id: "north", title: "Северный фасад", alt: "Северный фасад храма с боковым входом и колокольней справа", plinthTop: 1959 },
+  { id: "west", title: "Западный фасад", alt: "Западный фасад храма с главным входом под колокольней", plinthTop: 1959 },
+  { id: "east", title: "Восточный фасад", alt: "Восточный фасад храма с алтарными выступами и двумя главами по центру", plinthTop: 1983 },
+];
+const alignedPlinth = Math.max(...facadeViews.map(({ plinthTop }) => plinthTop));
+const facades = facadeViews.map(({ plinthTop, ...facade }) => ({
+  ...facade,
+  src: sitePath(`${photos}/facade-${facade.id}.png`),
+  caption: `${facade.title}, стадия П. Цвет кровли — небесно-синий, RAL 5015.`,
+  width: 3840,
+  height: facadeImageHeight,
+  imageStyle: {
+    transformOrigin: `50% ${towerTop / facadeImageHeight * 100}%`,
+    transform: `scale(${(alignedPlinth - towerTop) / (plinthTop - towerTop)})`,
+  },
+}));
+const groundsPlan = `${photos}/masterplan-close.webp?v=parking-connection`;
+const groundsTabs = [
+  {
+    id: "plan",
+    title: "Генплан",
+    src: sitePath(groundsPlan),
+    alt: "Церковь «Знамение» в окружении села. Вокруг здания проходит дорожка крестного хода, за северной оградой показана стоянка",
+    caption: "Генплан с благоустройством и прилегающими дворами села Знаменка.",
+    width: 3840,
+    height: 3614,
+  },
+  {
+    id: "circulation",
+    title: "Движение потоков",
+    media: (
+      <ProjectMotionVideo
+        source={`${photos}/masterplan-flows.mp4?v=parking-connection`}
+        poster={groundsPlan}
+        label="Анимация крестного хода, пожарного проезда и маршрутов посетителей, в том числе на колясках"
+        width={2176}
+        height={2048}
+      />
+    ),
+    caption: "Крестный ход, пожарный проезд, пути посетителей и маршруты для посетителей на колясках.",
+  },
+];
 
 export function ZnamenieProject({ project, next }: { project: Project; next: Project }) {
   return (
@@ -83,13 +131,11 @@ export function ZnamenieProject({ project, next }: { project: Project; next: Pro
             </figure>
           </div>
         </div>
-        <figure className={styles.plate}>
-          <img src={sitePath(`${photos}/south.png`)} alt="Южный фасад по проекту. Слева притвор и колокольня со шпилем, в центре глава на восьмигранном барабане" width={1645} height={1393} loading="lazy" />
-          <figcaption>Южный фасад, стадия П. Цвет кровли — небесно-синий, RAL 5015.</figcaption>
-        </figure>
+        <FigureTabs tabs={facades} idPrefix="zn-facades" label="Фасады храма"
+          className={styles.facadeGallery} frameClassName={styles.facadeFrame} />
       </section>
 
-      <section className={styles.reversed} aria-labelledby="plan-title">
+      <section className={styles.spread} aria-labelledby="plan-title">
         <div className={styles.summary}>
           <h2 id="plan-title">Два придела в одном зале</h2>
           <p>В храме нет внутренних столбов. Из общего зала две широкие арки ведут к алтарям. Южный придел посвящён иконе Божией Матери «Знамение», северный — святителю Николаю.</p>
@@ -100,15 +146,37 @@ export function ZnamenieProject({ project, next }: { project: Project; next: Pro
           </dl>
         </div>
         <figure className={styles.plate}>
-          <img src={sitePath(`${photos}/plan.png`)} alt="План первого этажа. Слева западный притвор, справа два алтаря, сверху дополнительный вход с севера" width={2044} height={1326} loading="lazy" />
+          <div className={styles.floorPlan}>
+            <img
+              className={styles.floorPlanDrawing}
+              src={sitePath(`${photos}/plan-first-floor-white.jpg`)}
+              alt="План первого этажа. Слева западный притвор, справа два алтаря, сверху дополнительный вход с севера"
+              width={3840}
+              height={2491}
+              loading="lazy"
+            />
+            <img
+              className={styles.northMarker}
+              src={sitePath(`${photos}/north-marker.png`)}
+              alt="Север — вверху плана"
+              width={156}
+              height={215}
+              loading="lazy"
+            />
+          </div>
           <figcaption>План первого этажа. С притвором размеры храма в осях составят 22 × 12,8 м.</figcaption>
         </figure>
       </section>
 
-      <section className={styles.conclusion}>
-        <h2>Вокруг храма</h2>
-        <p>Для крестного хода мы спроектировали мощёную дорожку шириной не менее 3 м. У северного входа и со стороны алтарей она расширяется до 6 м. От стоянки за оградой можно будет пройти к северному входу. Здесь мы предусмотрели кнопку вызова сотрудника, который установит переносной пандус.</p>
-        <small>Эскизы и проект реконструкции — архитектурное бюро Ирины Михейкиной, 2026 год. Фотографии обследования и расчёты — из технического отчёта ООО «Экспертпроект».</small>
+      <section className={styles.spread} id="grounds" aria-labelledby="grounds-title">
+        <div className={styles.summary}>
+          <h2 id="grounds-title">Вокруг храма</h2>
+          <p>Путь от парадных ворот ведёт к главному входу через западный притвор. Вокруг храма проходит мощёная дорожка крестного хода шириной не менее 3 м. У северного входа и со стороны алтарей она расширяется до 6 м.</p>
+          <p>За оградой предусмотрена стоянка на 13 мест. Два места для посетителей на колясках связаны с санблоком и маршрутом через калитку к северному входу. У входа можно вызвать сотрудника, который установит переносной пандус.</p>
+          <small className={styles.groundsCredit}>Эскизы и проект реконструкции — архитектурное бюро Ирины Михейкиной, 2026 год. Фотографии обследования и расчёты — из технического отчёта ООО «Экспертпроект».</small>
+        </div>
+        <FigureTabs tabs={groundsTabs} idPrefix="zn-grounds" label="Территория храма"
+          className={styles.groundsGallery} frameClassName={styles.groundsFrame} />
       </section>
 
       <NextProject next={next} />

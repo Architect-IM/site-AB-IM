@@ -20,13 +20,7 @@
 .values dd{font-size:clamp(29px,2.55vw,38px);line-height:1.1;letter-spacing:-.05em;font-weight:500}
 .values dd span{font-size:.62em;letter-spacing:-.035em}
 .drawings{grid-column:2;grid-row:1/3;align-self:start;min-width:0}
-.case button{color:inherit;border:0;cursor:pointer;padding:0;background:transparent;display:flex;align-items:center;justify-content:center;font:inherit;letter-spacing:-.01em}
-.case button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-.case [role=tablist]{display:flex;gap:clamp(17px,2.1vw,36px);font-size:15px;border-bottom:1px solid var(--line)}
-.case [role=tab]{position:relative;min-height:44px;line-height:1.25;color:var(--muted);font-weight:500}
-.case [role=tab]:hover,.case [role=tab][aria-selected=true]{color:var(--ink)}
-.case [role=tab][aria-selected=true]:after{content:'';position:absolute;left:0;right:0;bottom:-1px;border-bottom:2px solid}
-.sheet{width:100%;margin:clamp(20px,2vw,32px) auto 21px;aspect-ratio:1.56;object-fit:contain;mix-blend-mode:multiply}
+.drawings img{width:100%;margin:clamp(20px,2vw,32px) auto 21px;aspect-ratio:1.56;object-fit:contain;mix-blend-mode:multiply}
 .case figcaption{font-size:13px;line-height:1.45;color:var(--muted);text-wrap:pretty;min-height:2.9em}
 .legend{display:grid;grid-template-columns:max-content 1fr;gap:6px 28px}
 .legend span{display:flex;align-items:baseline;gap:8px}
@@ -53,8 +47,7 @@
 @media(max-width:580px){
   .case h2,.case h3{margin:9px 0 14px;font-size:32px}
   .kicker{font-size:11px;letter-spacing:.08em}
-  .case [role=tablist]{font-size:clamp(12px,3.5vw,14px);gap:clamp(11px,4vw,19px)}
-  .sheet{margin:22px auto 18px}
+  .drawings img{margin:22px auto 18px}
   .legend{grid-template-columns:1fr 1.08fr;gap:5px 10px}
   .legend span{gap:7px}
   .legend span:nth-child(n+3){grid-column:1/-1}
@@ -66,5 +59,4 @@
 @media(max-width:360px){
   .legend span{gap:5px}
   .legend i,.legend svg{width:11px}
-  .case [role=tablist]{gap:10px}
 }
