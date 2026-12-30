@@ -109,7 +109,7 @@ export function ZnamenieProject({ project, next }: { project: Project; next: Pro
           className={styles.facadeGallery} frameClassName={styles.facadeFrame} />
       </section>
 
-      <section className={styles.reversed} aria-labelledby="plan-title">
+      <section className={styles.spread} aria-labelledby="plan-title">
         <div className={styles.summary}>
           <h2 id="plan-title">Два придела в одном зале</h2>
           <p>В храме нет внутренних столбов. Из общего зала две широкие арки ведут к алтарям. Южный придел посвящён иконе Божией Матери «Знамение», северный — святителю Николаю.</p>
@@ -119,14 +119,25 @@ export function ZnamenieProject({ project, next }: { project: Project; next: Pro
             <div><dt>Вместимость</dt><dd>120 человек</dd></div>
           </dl>
         </div>
-        <figure className={`${styles.plate} ${styles.floorPlan}`}>
-          <img
-            src={sitePath(`${photos}/plan-first-floor.png`)}
-            alt="План первого этажа. Слева западный притвор, справа два алтаря, сверху дополнительный вход с севера"
-            width={3840}
-            height={2491}
-            loading="lazy"
-          />
+        <figure className={styles.plate}>
+          <div className={styles.floorPlan}>
+            <img
+              className={styles.floorPlanDrawing}
+              src={sitePath(`${photos}/plan-first-floor-white.jpg`)}
+              alt="План первого этажа. Слева западный притвор, справа два алтаря, сверху дополнительный вход с севера"
+              width={3840}
+              height={2491}
+              loading="lazy"
+            />
+            <img
+              className={styles.northMarker}
+              src={sitePath(`${photos}/north-marker.png`)}
+              alt="Север — вверху плана"
+              width={156}
+              height={215}
+              loading="lazy"
+            />
+          </div>
           <figcaption>План первого этажа. С притвором размеры храма в осях составят 22 × 12,8 м.</figcaption>
         </figure>
       </section>

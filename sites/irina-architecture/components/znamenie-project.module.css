@@ -53,10 +53,18 @@
 .plate, .variants figure { margin: 0; }
 .plate img, .variants img { height: auto; }
 .plate img, .model { mix-blend-mode: multiply; }
-/* Ширина листа подобрана по габаритам стен на прежнем плане. */
-.floorPlan {
-  width: 88.3%;
+.floorPlan { position: relative; }
+/* Ширина листа в правой колонке сохраняет масштаб прежнего плана. */
+.floorPlan .floorPlanDrawing {
+  width: 92.715%;
   margin-inline: auto;
+}
+.floorPlan .northMarker {
+  position: absolute;
+  top: 13.5%;
+  left: max(3.5%, 15px);
+  width: clamp(24px, 4.5%, 46px);
+  transform: translate(-50%, -50%);
 }
 .facadeGallery { min-width: 0; }
 .facadeFrame {
@@ -144,6 +152,7 @@
   .intro img { height: auto; }
   .model { margin: 30px 0 0; }
   .plate, .facadeGallery { margin-top: 32px; }
+  .floorPlan .floorPlanDrawing { width: 88.3%; }
   .variants { max-width: none; }
   .summary p { max-width: none; }
 }
