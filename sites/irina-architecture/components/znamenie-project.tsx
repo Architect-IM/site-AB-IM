@@ -119,8 +119,14 @@ export function ZnamenieProject({ project, next }: { project: Project; next: Pro
             <div><dt>Вместимость</dt><dd>120 человек</dd></div>
           </dl>
         </div>
-        <figure className={styles.plate}>
-          <img src={sitePath(`${photos}/plan.png`)} alt="План первого этажа. Слева западный притвор, справа два алтаря, сверху дополнительный вход с севера" width={2044} height={1326} loading="lazy" />
+        <figure className={`${styles.plate} ${styles.floorPlan}`}>
+          <img
+            src={sitePath(`${photos}/plan-first-floor.png`)}
+            alt="План первого этажа. Слева западный притвор, справа два алтаря, сверху дополнительный вход с севера"
+            width={3840}
+            height={2491}
+            loading="lazy"
+          />
           <figcaption>План первого этажа. С притвором размеры храма в осях составят 22 × 12,8 м.</figcaption>
         </figure>
       </section>

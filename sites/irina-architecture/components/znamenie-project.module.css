@@ -53,6 +53,11 @@
 .plate, .variants figure { margin: 0; }
 .plate img, .variants img { height: auto; }
 .plate img, .model { mix-blend-mode: multiply; }
+/* Ширина листа подобрана по габаритам стен на прежнем плане. */
+.floorPlan {
+  width: 88.3%;
+  margin-inline: auto;
+}
 .facadeGallery { min-width: 0; }
 .facadeFrame {
   position: relative;
