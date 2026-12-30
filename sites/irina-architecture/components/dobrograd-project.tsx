@@ -9,6 +9,8 @@ type Part = "houses" | "restaurant";
 
 const photo = (name: string) => sitePath(`/assets/portfolio/dobrograd/${name}.jpg`);
 
+const restaurantQuote = "Ресторан в Доброграде уже работал, однако ему требовалась масштабная реконструкция: его нужно было увеличить за счёт остекления веранды, высота витражей на которой — от трёх до восьми метров. Мы полностью подготовили стадию П (реконструкция регистрировалась), подключились к работе дизайнеров и выполнили все архитектурно-строительные решения. Уже реконструированный ресторан был забронирован под проведение мероприятия, срок на всё про всё был менее пяти месяцев, мы успели, свадьбу провели в срок.";
+
 const houseProducts = [
   ["АГО для согласований", "Бюро", "/bureau/uslugi/ago"],
   ["Проектная документация — стадия П", "Бюро", "/bureau/uslugi/stage-p"],
@@ -124,17 +126,21 @@ export function DobrogradProject({ project, next, part = "houses", selected = fa
         <p className="pp-hero-quote">{quote}</p>
       </header>
       {selected ? <SelectedProject part={part} /> : <Switch part={part} />}
-      {part === "restaurant" ? <Restaurant project={project} /> : <Houses project={project} />}
+      <ProjectTalk
+        project={project}
+        quote={part === "restaurant" ? restaurantQuote : undefined}
+        image={selected ? photo("presentation-poster") : undefined}
+        video={selected ? "/assets/portfolio/dobrograd/presentation.mp4" : undefined}
+      />
+      {part === "restaurant" ? <Restaurant /> : <Houses />}
       <NextProject next={next} />
     </main>
   );
 }
 
-function Houses({ project }: { project: Project }) {
+function Houses() {
   return (
     <>
-      <ProjectTalk project={project} />
-
       <section className="pp-open">
         <p className="pp-kicker">Улица Цветочная · 20 домов · 2800 м² · 2020</p>
         <h2 className="pp-street-title">Вторая очередь таунхаусов на улице со сложным изгибом и рельефом.</h2>
@@ -190,15 +196,9 @@ function Houses({ project }: { project: Project }) {
   );
 }
 
-function Restaurant({ project }: { project: Project }) {
+function Restaurant() {
   return (
     <>
-      <ProjectTalk
-        project={project}
-        image={photo("restaurant")}
-        quote="Ресторан в Доброграде уже работал, однако ему требовалась масштабная реконструкция: его нужно было увеличить за счёт остекления веранды, высота витражей на которой — от трёх до восьми метров. Мы полностью подготовили стадию П (реконструкция регистрировалась), подключились к работе дизайнеров и выполнили все архитектурно-строительные решения. Уже реконструированный ресторан был забронирован под проведение мероприятия, срок на всё про всё был менее пяти месяцев, мы успели, свадьбу провели в срок."
-      />
-
       <section className="pp-open pp-rest-open">
         <p className="pp-kicker">2021 · 680 м² → 790 м²</p>
         <div className="pp-open-row">
