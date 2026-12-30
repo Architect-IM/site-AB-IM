@@ -30,7 +30,7 @@ const facades = facadeViews.map(({ plinthTop, ...facade }) => ({
     transform: `scale(${(alignedPlinth - towerTop) / (plinthTop - towerTop)})`,
   },
 }));
-const groundsPlan = `${photos}/masterplan-close.webp`;
+const groundsPlan = `${photos}/masterplan-close.webp?v=parking-connection`;
 const groundsTabs = [
   {
     id: "plan",
@@ -46,7 +46,7 @@ const groundsTabs = [
     title: "Движение потоков",
     media: (
       <ProjectMotionVideo
-        source={`${photos}/masterplan-flows.mp4?v=rounded-routes`}
+        source={`${photos}/masterplan-flows.mp4?v=parking-connection`}
         poster={groundsPlan}
         label="Анимация крестного хода, пожарного проезда и маршрутов посетителей, в том числе на колясках"
         width={2176}
