@@ -4,7 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import { sitePath } from "@/lib/site-path";
 import styles from "./project-motion-video.module.css";
 
-export function ProjectMotionVideo({ source, poster, label, controls = true }: { source: string; poster: string; label: string; controls?: boolean }) {
+export function ProjectMotionVideo({ source, poster, label, controls = true, width = 1920, height = 1080 }: {
+  source: string;
+  poster: string;
+  label: string;
+  controls?: boolean;
+  width?: number;
+  height?: number;
+}) {
   const video = useRef<HTMLVideoElement>(null);
   const [motionAllowed, setMotionAllowed] = useState(false);
   const [near, setNear] = useState(false);
@@ -65,8 +72,8 @@ export function ProjectMotionVideo({ source, poster, label, controls = true }: {
       disablePictureInPicture
       disableRemotePlayback
       preload={loaded ? "auto" : "none"}
-      width={1920}
-      height={1080}
+      width={width}
+      height={height}
       aria-label={label}
       onCanPlay={() => setReady(true)}
       onError={() => setFailed(true)}
