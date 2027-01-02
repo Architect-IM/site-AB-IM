@@ -9,6 +9,8 @@ export type ProductTake = {
   image?: string;
   imageAlt?: string;
   caption?: string;
+  captionNote?: string;
+  example?: "znamenka";
   eyebrow?: string;
   planting?: boolean;
   brief?: "ventilation";
@@ -35,7 +37,7 @@ export type ProductTake = {
 const works = {
   stageP: ["pokrovskiy-pryanik", "dobrograd", "saburovo", "kabardinka"],
   stageR: ["uspenskiy-chita", "dobrograd", "saburovo", "pokrovskiy-pryanik", "lomonosova", "ksk", "novoe"],
-  survey: ["lomonosova", "monastyr", "dobrograd", "saburovo", "pokrovskiy-pryanik"],
+  survey: ["znamenie", "dobrograd", "pokrovskiy-pryanik", "kadala"],
   spatial: ["zagoryansky", "novoe", "dobrograd", "kabardinka"],
   feasibility: ["pokrovskiy-pryanik", "altai", "gostec", "hatminki", "dobrograd"],
   sketch: ["barmino", "ivan-zaitsev", "agalarov", "novoe"],
@@ -45,6 +47,12 @@ const works = {
   general: ["dobrograd", "saburovo", "pokrovskiy-pryanik", "kabardinka", "novoe"],
   cm: ["saburovo", "dobrograd", "ksk", "lomonosova", "pokrovskiy-pryanik"],
   supervision: ["saburovo", "dobrograd", "lomonosova", "ivan-zaitsev", "pokrovskiy-pryanik"],
+};
+
+export const znamenieScan = {
+  image: "/assets/survey-orbit.mp4",
+  caption: "Лазерное сканирование храма иконы Божией Матери «Знамение»",
+  captionNote: "По облаку из 220 млн точек мы подготовили обмерный план, фасады и разрезы храма.",
 };
 
 const customerReview: ProductTake = {
@@ -69,7 +77,7 @@ export const chitaCalculation: ProductTake = {
   ].join("\n\n"),
 };
 
-export const productTakes: Record<string, { takes: ProductTake[]; works: string[] }> = {
+export const productTakes: Record<string, { takes: ProductTake[]; works: string[]; workTitles?: Partial<Record<string, string>> }> = {
   "stage-p": {
     works: works.stageP,
     takes: [
@@ -186,19 +194,22 @@ export const productTakes: Record<string, { takes: ProductTake[]; works: string[
   },
   survey: {
     works: works.survey,
+    workTitles: {
+      znamenie: "Храм Знамения",
+      kadala: "Храм Дмитрия Солунского",
+    },
     takes: [
       {
         kind: "right",
         title: "Обосновано расчётами.",
+        example: "znamenka",
         text: "Обследование по ГОСТ 31937 и СП 13-102 начинается со сплошного осмотра и им не кончается: дальше вскрытия, фактические сечения, прочность и армирование. Архивный чертёж — гипотеза, пока его не подтвердили на месте. Все дефекты попадают в ведомость не только с указанием размеров и привязок, но и чётким выводом и рекомендацией. Категорию общего технического состояния даёт поверочный расчёт по фактической схеме и нагрузкам, а не ширина трещины на глаз. Из заключения видно, что оставить, что ограничить и что усиливать.",
-        image: "/assets/house.jpg",
       },
       {
         kind: "wide",
         title: "Техническая вооружённость.",
         text: "Используем широкий парк современного диагностического оборудования и технологий — под любую задачу. Если результаты разнятся, удобную цифру не выбираем: измеряем ещё раз, другим способом, результаты фиксируем в заключении. Особо сложные или узкие вопросы с удовольствием отдаём проверенным экспертам на субподряд. Тогда в дело ложится его протокол, а не наш пересказ.",
-        image: "/assets/survey-orbit.mp4",
-        caption: "3D-сканирование зданий и сооружений",
+        ...znamenieScan,
       },
       {
         kind: "review",
